@@ -17,7 +17,7 @@ class Forge {
  static void Generate(){
  var index=Read(Data+"/Nations.json");var options=index["opts"];var people=index["people"];
  var customs=File.Exists(Profile+"/Designs.json")?Read(Profile+"/Designs.json"):null;
- Write(Mod+"/orion.mod.json",new {id=Id,name="Humanity Scattered",author="Humanity Scattered",description="Fifty human successor states. Independent political charters, new founders, flags and traditions.",version="0.1.0",gameVersion="0.3.2",modApiVersion="1.0.0",contentPath="content"});
+ Write(Mod+"/orion.mod.json",new {id=Id,name="Humanity Scattered",author="Humanity Scattered",description="Fifty human successor states. Independent political charters, new founders, flags and traditions.",version="0.2.0-foundation.1",gameVersion="0.3.2",modApiVersion="1.0.0",contentPath="content"});
  var order=new[]{Id};Write(Profile+"/orion_mods.json",new{EnabledModIds=order,LoadOrder=order,KnownModIds=order});
  foreach(string dir in new[]{"Politics/Governments","Politics/Policies","Politics/Doctrines","Ethics","Politics/Faiths"}){
  foreach(var p in Directory.GetFiles(Def+dir,"*.json")){

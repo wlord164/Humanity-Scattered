@@ -77,6 +77,7 @@ class Setup {
         });
         string fonts=target+"Resources/Fonts/Clay/";
         File.Copy(fonts+"Jersey10-Regular.ttf",fonts+"ChakraPetch-SemiBold.ttf");
+        Interface.Apply(game,target);
     }
     static string Run(string tool,string args) {
         var p=new ProcessStartInfo(Environment.ProcessPath,"\""+Stage+"/Integration/bin/"+tool+".dll\" "+args){
@@ -91,7 +92,7 @@ class Setup {
     }
     static int Main(string[] args) {
         try {
-            Console.WriteLine("HUMANITY SCATTERED   /   0.1.0   /   Windows x64");
+            Console.WriteLine("HUMANITY SCATTERED   /   0.2.0-foundation.1   /   STATE AND FLEET   /   Windows x64");
             if (Directory.Exists(Dest)||File.Exists(Dest))throw new Exception("An installation already exists. Use a fresh folder. Your profile was left intact.");
             if (!Environment.Is64BitProcess)throw new Exception("Install the Windows x64 .NET 10 runtime.");
             string steam=Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam","SteamPath",null) as string;

@@ -14,7 +14,7 @@ using System.Collections.Generic;
 [assembly: AssemblyProduct("Humanity Scattered")]
 [assembly: AssemblyDescription("Humanity Scattered • ORION launcher")]
 class Home:Form {
- static readonly Color Mint=Color.FromArgb(197,255,222);
+ static readonly Color Mint=Color.FromArgb(155,233,169);
  static readonly string Root=Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,".."));
  static readonly Dictionary<char,string> glyphs=new Dictionary<char,string>{
  {'H',"10001100011000111111100011000110001"},
@@ -58,7 +58,7 @@ class Home:Form {
   if(!File.Exists(path)){MessageBox.Show("File missing. Use Update mod to repair HS.","Humanity Scattered");return;}
   Process.Start(new ProcessStartInfo(path){UseShellExecute=true,WorkingDirectory=Root});
  }
- 
+
  static string Profile=Path.Combine(Root,"Profile"),Play=Path.Combine(Root,"Play"),Temp=Path.Combine(Root,"Cache");
  static string Q(string s){return "\""+s+"\"";}
  static ProcessStartInfo Info(string exe,string args){
@@ -88,8 +88,8 @@ class Home:Form {
  }
  Label status;
  void ButtonAt(string text,int x,int y,int width,Action action,bool primary=false){
-  var b=new Button{Text=text,Left=x,Top=y,Width=width,Height=primary?59:44,TextAlign=ContentAlignment.MiddleCenter,FlatStyle=FlatStyle.Flat,ForeColor=primary?Color.Black:Mint,BackColor=primary?Mint:Color.FromArgb(8,15,12),Cursor=Cursors.Hand,Font=new Font("Consolas",primary?14f:10.5f,primary?FontStyle.Bold:FontStyle.Regular)};
-  b.FlatAppearance.BorderColor=Color.FromArgb(54,85,71);b.FlatAppearance.MouseOverBackColor=primary?Color.White:Color.FromArgb(25,49,39);
+  var b=new Button{Text=text,Left=x,Top=y,Width=width,Height=primary?59:44,TextAlign=ContentAlignment.MiddleCenter,FlatStyle=FlatStyle.Flat,ForeColor=primary?Color.Black:Color.FromArgb(234,236,226),BackColor=primary?Mint:Color.FromArgb(16,19,16),Cursor=Cursors.Hand,Font=new Font("Consolas",primary?15f:11f,primary?FontStyle.Bold:FontStyle.Regular)};
+  b.FlatAppearance.MouseDownBackColor=primary?Color.Wheat:Color.FromArgb(52,71,48);b.FlatAppearance.BorderColor=Color.FromArgb(62,72,60);b.FlatAppearance.MouseOverBackColor=primary?Color.White:Color.FromArgb(38,58,39);
   b.Click+=delegate{try{action();}catch(Exception ex){Error(ex);}};Controls.Add(b);
  }
  static void Error(Exception ex){MessageBox.Show(ex.Message,"Humanity Scattered",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
@@ -98,6 +98,30 @@ class Home:Form {
   Enabled=false;status.Text=wait;try{await Task.Run(action);status.Text=ok;}
   catch(Exception ex){status.Text="Check failed. See Profile / LastCheck.txt";Error(ex);}finally{Enabled=true;}
  }
+ void Flight(){
+  string path=Path.Combine(Root,"Flight.ini");
+  var lines=File.ReadAllLines(path).ToList();
+  using(var dialog=new Form{Text="Humanity Scattered  /  Fleet settings",ClientSize=new Size(650,421),StartPosition=FormStartPosition.CenterParent,BackColor=Color.FromArgb(13,18,17),ForeColor=Color.White,Font=new Font("Consolas",10),FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false}){
+   dialog.Controls.Add(new Label{Text="FLIGHT CONTROL    /    CAMPAIGN PACE",Left=24,Top=22,Width=600,Height=28,ForeColor=Mint,Font=new Font("Consolas",14,FontStyle.Bold)});
+   var choices=new ComboBox{Left=24,Top=65,Width=596,DropDownStyle=ComboBoxStyle.DropDownList};
+   choices.Items.AddRange(new object[]{"Original rates","Moderate  /  75% transit speed","Deliberate  /  50% transit speed"});
+   int mode=1;int pos=lines.FindIndex(x=>x.StartsWith("Preset="));if(pos>=0)int.TryParse(lines[pos].Substring(7),out mode);
+   choices.SelectedIndex=Math.Max(0,Math.Min(2,mode));dialog.Controls.Add(choices);
+   dialog.Controls.Add(new Label{Text="                       Original   Moderate  Deliberate\r\n\r\nSystem transit             100%        75%         50%\r\nJump preparation           100%       150%        200%\r\nJump travel                100%       150%        300%\r\nBattery reload             100%       165%        300%",Left=24,Top=112,Width=600,Height=124,Font=new Font("Consolas",12)});
+   dialog.Controls.Add(new Label{Text="All modes use inertia. Calendar speed stays the same.\r\nCustom rates in Flight.ini override the selected preset.\r\nKeep the same settings throughout a campaign.",Left=24,Top=258,Width=600,Height=70,ForeColor=Color.FromArgb(231,199,145)});
+   var apply=new Button{Text="Apply pace",Left=435,Top=350,Width=185,Height=45,BackColor=Mint,ForeColor=Color.Black,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.OK};
+   var guide=new Button{Text="Operations guide",Left=24,Top=350,Width=182,Height=45,FlatStyle=FlatStyle.Flat};
+   guide.Click+=delegate{OpenPage("Fleet-Orders.txt");};
+   var custom=new Button{Text="Edit Flight.ini",Left=224,Top=350,Width=192,Height=45,FlatStyle=FlatStyle.Flat};
+   custom.Click+=delegate{dialog.Close();OpenPage("Flight.ini");};
+   dialog.Controls.AddRange(new Control[]{apply,guide,custom});
+   if(dialog.ShowDialog(this)!=DialogResult.OK)return;
+   string preset="Preset="+choices.SelectedIndex;
+   if(pos>=0)lines[pos]=preset;else lines.Add(preset);
+   File.WriteAllLines(path+".new",lines.ToArray());File.Replace(path+".new",path,path+".previous");
+   status.Text="Campaign pace saved. "+choices.Text;
+  }
+ }
  void Restore(){
   Idle();Directory.CreateDirectory(Profile+"\\History");
   using(var pick=new OpenFileDialog{InitialDirectory=Profile+"\\History",Filter="HS roster history|*.json",Title="Restore a previous roster by date and time"}){
@@ -105,23 +129,35 @@ class Home:Form {
   if(!String.Equals(Path.GetDirectoryName(file),Profile+"\\History",StringComparison.OrdinalIgnoreCase))throw new Exception("Choose an HS history file.");
   TaskRun(()=>Run("Forge","restore "+Q(file)),"Checking earlier roster…","Roster restored. Your previous choices are in history.");}
  }
+ Image schematic;
+ protected override void Dispose(bool disposing){if(disposing&&schematic!=null)schematic.Dispose();base.Dispose(disposing);}
  Home(){
-  Text="Humanity Scattered";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);BackColor=Color.Black;ClientSize=new Size(616,530);DoubleBuffered=true;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
-  status=new Label{Left=40,Top=459,Width=536,Height=48,Text="Separate HS profile   /   Single player   /   Steam required",Font=new Font("Consolas",10f),ForeColor=Color.FromArgb(173,204,187)};Controls.Add(status);
-  ButtonAt("▶   PLAY HUMANITY SCATTERED",40,157,536,delegate{Idle();TaskRun(()=>{Run("Forge","");StartGame();},"Validating nations and laws…","ORION started. Choose HS / New Campaign.");},true);
-  ButtonAt("Empire and flag workshop",40,232,260,delegate{Idle();new Studio(0,false).ShowDialog(this);});
-  ButtonAt("Nations and beliefs",316,232,260,()=>OpenPage("Reference.html"));
-  ButtonAt("Leaders and flags",40,286,260,()=>OpenPage("Gallery.html"));
-  ButtonAt("Roster history",316,286,260,Restore);
-  ButtonAt("Update mod",40,340,260,delegate{Idle();TaskRun(()=>{Run("Weave","core client");File.Copy(Play+"\\AppDependencies\\ChronosSimulationCore.dll",Root+"\\Integration\\bin\\ChronosSimulationCore.dll",true);Run("Forge","build");},"Applying local HS build to ORION 0.3.2…","Local mod updated and validated.");});
-  ButtonAt("Update launcher",316,340,260,delegate{Idle();var p=Info(Root+"\\Launcher\\Update.exe",Process.GetCurrentProcess().Id.ToString());p.WorkingDirectory=Root+"\\Launcher";Process.Start(p);Close();});
-  ButtonAt("Verify installation",40,394,260,delegate{Idle();TaskRun(()=>Run("Forge","test"),"Testing 50 nations and a save round trip…","50 nations verified. Campaign save and reload passed.");});
-  ButtonAt("Open HS profile",316,394,260,delegate{Process.Start(new ProcessStartInfo(Profile){UseShellExecute=true});});
+  string plate=Root+@"\Integration\Interface\UIAssets\UI\Art\HS\hull.png";
+  if(File.Exists(plate))using(var art=Image.FromFile(plate))schematic=new Bitmap(art);
+  Text="Humanity Scattered  /  0.2.0-foundation.1";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);BackColor=Color.Black;ClientSize=new Size(780,530);DoubleBuffered=true;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+  status=new Label{Left=28,Top=463,Width=725,Height=48,Text="Separate HS profile   /   Single player   /   Steam required",Font=new Font("Consolas",10f),ForeColor=Color.FromArgb(173,204,187)};Controls.Add(status);
+  ButtonAt("PLAY HUMANITY SCATTERED",28,145,724,delegate{Idle();TaskRun(()=>{Run("Forge","");StartGame();},"Validating nations and laws…","ORION started. Choose HS / New Campaign.");},true);
+  ButtonAt("Empire and flag workshop",28,260,351,delegate{Idle();new Studio(0,false).ShowDialog(this);});
+  ButtonAt("Nations and beliefs",28,358,351,()=>OpenPage("Reference.html"));
+  ButtonAt("Leaders and flags",28,309,351,()=>OpenPage("Gallery.html"));
+  ButtonAt("Roster history",28,407,351,Restore);
+  ButtonAt("Update mod",399,309,353,delegate{Idle();TaskRun(()=>{Run("Weave","core client");File.Copy(Play+"\\AppDependencies\\ChronosSimulationCore.dll",Root+"\\Integration\\bin\\ChronosSimulationCore.dll",true);Run("Forge","build");},"Applying local HS build to ORION 0.3.2…","Local mod updated and validated.");});
+  ButtonAt("Update launcher",399,358,353,delegate{Idle();var p=Info(Root+"\\Launcher\\Update.exe",Process.GetCurrentProcess().Id.ToString());p.WorkingDirectory=Root+"\\Launcher";Process.Start(p);Close();});
+  ButtonAt("Verify installation",399,260,353,delegate{Idle();TaskRun(()=>Run("Forge","test"),"Testing 50 nations and a save round trip…","50 nations verified. Campaign save and reload passed.");});
+  ButtonAt("Fleet settings",399,407,171,delegate{Idle();Flight();});
+  ButtonAt("HS profile",578,407,174,delegate{Process.Start(new ProcessStartInfo(Profile){UseShellExecute=true});});
  }
  protected override void OnPaint(PaintEventArgs e){
-  base.OnPaint(e);var g=e.Graphics;Pixel(g,"HS",40,43,10);Pixel(g,"HUMANITY SCATTERED",192,57,3);
-  using(var f=new Font("Consolas",10f))using(var br=new SolidBrush(Color.FromArgb(160,183,175)))g.DrawString("ORION   0.3.2      /      HS   0.1.0",f,br,189,91);
-  using(var p=new Pen(Color.FromArgb(54,0,0,0)))for(int i=0;i<137;i+=4)g.DrawLine(p,0,i,Width,i);
+  base.OnPaint(e);var g=e.Graphics;
+  Pixel(g,"HS",28,37,9);Pixel(g,"HUMANITY SCATTERED",157,45,3);
+  if(schematic!=null)g.DrawImage(schematic,501,24,251,88);
+  using(var f=new Font("Consolas",10.5f))using(var br=new SolidBrush(Color.FromArgb(255,191,104))){
+    g.DrawString("STATE AND FLEET / 0.2.0-foundation.1",f,br,155,80);
+    g.DrawString("NATIONS AND FLAGS",f,br,26,229);
+    g.DrawString("INSTALLATION    /    ORION 0.3.2",f,br,397,229);
+  }
+  using(var p=new Pen(Color.FromArgb(42,0,0,0)))for(int i=0;i<119;i+=4)g.DrawLine(p,0,i,Width,i);
+  using(var p=new Pen(Color.FromArgb(58,71,54)))g.DrawLine(p,28,125,752,125);
  }
  class Studio:Form{
   WebView2 view=new WebView2{Dock=DockStyle.Fill};int slot;bool ingame,applying,qa;

@@ -7,7 +7,7 @@ using Mono.Cecil.Cil;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 class Weave{
- static string home=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../..")),play=home+"/Play",game=File.ReadAllText(home+"/SteamPath.txt").Trim();
+ static string home=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../..")),play=home+"/Play"; static string game=>File.ReadAllText(home+"/SteamPath.txt").Trim();
  static MethodDefinition Meth(Mono.Cecil.ModuleDefinition m,string type,string name,int count=-1)=>m.GetType(type).Methods.Single(x=>x.Name==name&&(count<0||x.Parameters.Count==count));
  static void Guard(string path,string expected){using var f=File.OpenRead(path);if(Convert.ToHexString(SHA256.HashData(f))!=expected)throw new Exception("ORION build changed. Stopping before modifying the HS copy.");}
  static void Core(){
@@ -30,7 +30,7 @@ class Weave{
  Put(il.Create(OpCodes.Ldloc,ps));Array();Put(il.Create(OpCodes.Ldc_I4_1));Put(il.Create(OpCodes.Ldelem_I4));Put(il.Create(OpCodes.Stfld,faith));
  Put(il.Create(OpCodes.Ldloc,ps));Array();Put(il.Create(OpCodes.Ldc_I4_2));Put(il.Create(OpCodes.Ldelem_I4));Put(il.Create(OpCodes.Stfld,charter));
  var ignored=Meth(m,"ContentKeys",".cctor").Body.Instructions.FirstOrDefault(o=>o.Operand as string=="StartingPolicies");if(ignored!=null)ignored.Operand="BudgetCostRates";
- m.Write(play+rel+".next");File.Move(play+rel+".next",play+rel,true);
+ Integrate.Core(m);m.Write(play+rel+".next");File.Move(play+rel+".next",play+rel,true);
  }
  static void Client(bool qa){
  string rel="/AssetPack.cap";Guard(game+rel,"265D567450ABDE42C77DD4BB4E35E78183FCF9083387476F3431D8A18A9AEB2B");
@@ -41,6 +41,15 @@ class Weave{
  using var m=Mono.Cecil.ModuleDefinition.ReadModule(new MemoryStream(reader.ReadBytes((int)size-8)),new ReaderParameters{AssemblyResolver=resolver});
  using var helper=Mono.Cecil.ModuleDefinition.ReadModule(AppContext.BaseDirectory+"/Bridge.dll");
  MethodDefinition M(string t,string n,int count=-1)=>Meth(m,"OrionPort."+t,n,count);
+ // Give the built-in width/density calculation the full name for ordinary rosters.
+ // Only the display copy is abbreviated. Guard this exact instruction sequence.
+ var hud=M("ResourceHud","RefreshCards").Body.Instructions;
+ int hudAt=hud.IndexOf(hud.Single(i=>i.OpCode==OpCodes.Ldstr&&(string)i.Operand=="topbar_empire_name"&&i.Previous.OpCode!=OpCodes.Nop&&hud.Skip(hud.IndexOf(i)+1).Take(3).Any(j=>j.Operand is MethodReference r&&r.Name=="SetText")));
+ var fragment=hud.Take(hudAt).TakeLast(19).ToList();
+ Instruction Clip(int n)=>fragment.Single(i=>i.OpCode==OpCodes.Ldc_I4_S&&Convert.ToInt32(i.Operand)==n);
+ Clip(22).Operand=(sbyte)34;Clip(21).Operand=(sbyte)33;
+ fragment.Single(i=>i.OpCode==OpCodes.Ldstr&&(string)i.Operand==".").Operand="…";
+
  var upload=M("OrionModArtwork","Upload");if(qa)upload.IsAssembly=true;
  var tools=new TypeDefinition("HumanityScattered","Workshop",TypeAttributes.Abstract|TypeAttributes.Sealed|TypeAttributes.Public,m.TypeSystem.Object);m.Types.Add(tools);
  MethodDefinition Import(string name){
@@ -161,13 +170,14 @@ class Weave{
  gen.InsertBefore(before,gen.Create(OpCodes.Ldstr,key+i+".png"));gen.InsertBefore(before,gen.Create(OpCodes.Call,find));gen.InsertBefore(before,gen.Create(OpCodes.Call,M("OrionModArtwork","Upload")));gen.InsertBefore(before,gen.Create(OpCodes.Pop));}
  gen.InsertBefore(before,gen.Create(OpCodes.Ldstr,"HS QA roster loaded"));gen.InsertBefore(before,gen.Create(OpCodes.Call,(MethodReference)log.Next.Operand));
  }
- using var ms=new MemoryStream();m.Write(ms);var data=ms.ToArray();
+ Integrate.Client(m);using var ms=new MemoryStream();m.Write(ms);var data=ms.ToArray();
  using var pack=new FileStream(play+rel,FileMode.Open,FileAccess.ReadWrite,FileShare.None);
  using var writer=new BinaryWriter(pack);var length=source.Length;pack.Position=length;writer.Write((long)data.Length);writer.Write(data);pack.SetLength(pack.Position);pack.Position=16;writer.Write(length);writer.Write(data.Length+8L);Console.WriteLine("HS client "+data.Length);
  foreach(string file in Directory.EnumerateFiles(home+"/Integration/Interface","*",SearchOption.AllDirectories)){
  var relpath=Path.GetRelativePath(home+"/Integration/Interface",file);
+ Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(play,relpath)));
  File.Copy(file,Path.Combine(play,relpath),true);
  }
  }
- static void Main(string[] args){if(args.Contains("client"))Client(args.Contains("qa"));if(args.Contains("core"))Core();}
+ static void Main(string[] args){if(args[0]=="reference"){Link.Reference(args[1]+"/AssetPack.cap",args[2]+"/Api.dll",true);Link.Reference(args[1]+"/AppDependencies/ChronosSimulationCore.dll",args[2]+"/Sim.dll",false);return;}if(args.Contains("client"))Client(args.Contains("qa"));if(args.Contains("core"))Core();}
 }

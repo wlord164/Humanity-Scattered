@@ -56,13 +56,13 @@ footer{justify-content:space-between;padding:19px 0}#warning{color:#ffd58c;margi
 #picker #marks svg{width:90px;max-width:90px;max-height:90px}#picker #marks span{font:14px/1.22 'Segoe UI',sans-serif;color:#f0f5f4;overflow-wrap:anywhere}
 #picker #marks button[hidden]{display:none}#picker #marks button:focus-visible{outline-offset:-3px}#picker #marks .none{font-size:30px}#picker .row{gap:5px}
 @media(max-width:570px){#picker{padding:10px}#picker #marks{grid-template-columns:repeat(2,1fr)}#tabs button{font-size:12px;padding:6px}}
-</style></head>
-<body><main>
-<header><div id="logo"></div><div><div id="word"></div><small>ORION &nbsp; / &nbsp; TOTAL OVERHAUL CONCEPT</small></div><a class="tag" href="Gallery.html">Leaders &amp; flags ↗</a></header>
+</style><link rel="stylesheet" href="Interface.css"></head>
+<body class="hs-editor"><main>
+<header><div id="logo"></div><div><div id="word"></div><small>ORION &nbsp; / &nbsp; STATE AND FLEET</small></div><a class="tag" href="Gallery.html">Leaders &amp; flags ↗</a><nav id="jump" aria-label="Workshop sections"><a href="#nations">Nations</a><a href="#heraldry">Flag</a><a href="#charter">Charter</a></nav></header>
 <div class="bar"><div><div class="minor" id="serial"></div><h1 id="headline"></h1></div><button id="reset">↺ Reset this nation</button></div>
 <div class="grid">
-<aside><h2>01 / Human nations</h2><input type="search" id="find" placeholder="Find nation or ideology" aria-label="Find a nation or ideology"><div id="list"></div><p id="baseline" class="muted">Try a founding charter, then change any choice. Each nation's draft stays here until you close or reload the page.</p></aside>
-<section><h2>02 / National flag</h2><div id="flag"></div>
+<aside id="nations"><h2>01 / Human nations</h2><input type="search" id="find" placeholder="Find nation or ideology" aria-label="Find a nation or ideology"><div id="list"></div><p id="baseline" class="muted">Try a founding charter, then change any choice. Each nation's draft stays here until you close or reload the page.</p></aside>
+<section id="heraldry"><h2>02 / National flag</h2><div id="flag"></div>
 <div class="two"><label>Shape<select id="cut"></select></label><label>Width ÷ height<input type="number" step=".05" id="ratio"></label></div><div class="two"><label>Field design<select id="layout"></select></label><label>Move emblem to<select id="place"></select></label></div>
 <div id="palette"></div><div id="selection"><select id="layer" aria-label="Active layer"></select><button id="duplicate">+ Layer</button></div>
 <div id="tools"><button id="down">Lower</button><button id="up">Raise</button><button id="remove">Remove</button><button id="import">Import</button></div>
@@ -80,7 +80,7 @@ footer{justify-content:space-between;padding:19px 0}#warning{color:#ffd58c;margi
 <div class="row"><button class="action" id="save">Export flag ↓ SVG</button><button id="invert">Swap field colours</button></div>
 <div id="warning" role="status"></div><div class="summary"><div class="minor">Founding history</div><p id="story"></p></div>
 </section>
-<section><h2>03 / Founding charter</h2><div class="row" id="official"><a id="fullpic" target="_blank" rel="noopener"><img id="face" alt="Leader"></a><div><div id="office" class="minor"></div><strong id="person"></strong><div id="school" class="sub"></div></div></div><label>Leader portrait<select id="portrait"></select></label><label>Leader name<input id="ruler"></label><label>Office title<input id="title"></label><label>State name<input id="nation"></label>
+<section id="charter"><h2>03 / Founding charter</h2><div class="row" id="official"><a id="fullpic" target="_blank" rel="noopener"><img id="face" alt="Leader"></a><div><div id="office" class="minor"></div><strong id="person"></strong><div id="school" class="sub"></div></div></div><label>Leader portrait<select id="portrait"></select></label><label>Leader name<input id="ruler"></label><label>Office title<input id="title"></label><label>State name<input id="nation"></label>
 <label>Political tradition<select id="idea"></select></label>
 <div class="two"><label>Territorial structure<select id="structure"></select></label><label>Public authority<select id="power"></select></label></div>
 <label>Ownership<select id="owner"></select></label><label>Economic coordination<select id="market"></select></label>

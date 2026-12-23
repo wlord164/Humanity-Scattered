@@ -1,0 +1,76 @@
+HUMANITY SCATTERED     /     STATE AND FLEET     /     0.2.0-foundation.1
+
+Use a new campaign in this private copy. The new save records require this
+build. Keep earlier profiles separate. Use the same Flight.ini on reload.
+The launcher offers three rates under Fleet settings. Moderate is the default.
+Original restores the old clock rates while retaining new combat behaviour.
+
+Ship handling
+Free Flight is the default for mobile warships engaging another fleet.
+Each pilot pursues a contact inside the fleet selected by the commander.
+Corvettes can cross the line, break away and re-engage. Destroyers intercept
+small craft. Heavy ships use slower, wider firing passes. A damaged ship
+can extend the range. Friendly and hostile pilots in free flight predict
+close approaches, then separate. A second clearance check works on the
+visible hulls. There is no ramming damage or vertical manoeuvring.
+
+The fleet still owns contact eligibility and screening. Pilots choose a ship
+to track and check the range of their own guns. Damage is shared within the
+target group under ORION's rules. A pilot cannot guarantee a kill on one hull.
+
+System view
+Flight.ini controls the display scale. Restart after changing it. ShipScale
+100 gives a corvette, destroyer, battleship and mothership lengths of 0.095,
+0.155, 0.245 and 0.43 map units. Try 50 for smaller ships or 150 for larger.
+StarScale 200 and PlanetScale 145 multiply original diameters by 2 and 1.45.
+The stock habitat ring limits the star inside it. Stations, megastructures
+and unknown hull types keep their own dimensions. Zoom closer to inspect a
+ship. Distant contacts use the existing icons. Range and travel are unchanged.
+
+Fleet combat panel
+Cycle Formation to choose Line, Wedge, Column, Spread, Screen, Escort,
+Wings, Reserve, Echelon, Ring or Free Flight. The ten ordered formations
+keep native group positions and use visual hull stations. Cycle back to
+Free Flight to release the pilots. Clear any Hold, Protect, Flank or direct
+move order as well. Retreat, staging and direct orders take priority.
+Stand-off, screen and evasive styles restrict pursuit. An immobile or
+disengaged fleet cannot fly an attack run. The AI can order a formation too.
+
+Operations
+Create a plan with a staging base and destination. Use Defend System. Enter
+one keyword as the first word of the plan name. Assign forces, save, stage
+and explicitly begin. The following names show optional standing orders.
+
+  RENDEZVOUS Atlas      Gather at the target. Pause once assembled.
+  ESCORT Lantern F=35   Cover assigned cargo on its way to the target.
+  PATROL Meridian       Alternate between staging and the target system.
+  RAID Dusk L=15        Make a single visit and return after contact clears.
+  BLOCKADE Vale P=12    Stay near the arrival point and engage local threats.
+  HOLD Passage P=0      Hold the arrival point.
+  RESUPPLY Meridian     Return to staging and draw available freight.
+  REPAIR Meridian       Return to staging. Choose a base with a shipyard.
+
+L sets acceptable hull loss in percent, F sets reserve fuel in percent and P
+limits pursuit in local map units. Set global defaults in Flight.ini.
+A diverted force follows your direct orders. Ordinary plan names and planet
+invasions use the original rules. Escort requires a transport or a group
+containing freight. Raid and blockade use the existing combat and access
+rules. Neither grants income nor automatically declares war.
+
+The operation report shows ready forces, percentages of fuel, ammunition and
+repair stores, the last convoy's estimated return, a route estimate in ticks,
+the slowest ship ID and its approximate stopping distance. These are estimates.
+A lost base pauses a plan. Change staging if cut off. Insufficient fuel, low
+ammunition or unacceptable losses recall assigned forces when routes allow.
+
+Freighters that visit their source and then their destination supply the
+destination depot. The ledger measures operational readiness separately from
+the economy. There is no second resource tax. Low stores affect named plans.
+Direct orders remain available. Repair still needs a working native shipyard.
+
+Mounts.csv maps shipset number, hull type and slot 0 through 7 to offsets
+relative to mesh centre in fractions of local size. Local +Z points forward.
+An exact shipset takes priority over *. Unknown types use native sockets.
+The last two values are the half arc and tracking speed in degrees per second.
+The visual director can pick a better facing mount. Combat resolves on the
+simulation tick. Displayed projectiles never deal a second hit.

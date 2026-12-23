@@ -1,6 +1,8 @@
-# Humanity Scattered 0.1.0
+# Humanity Scattered 0.2.0-foundation.1 · State and Fleet
 
 This single-player build targets ORION 0.3.2, Steam build 27602014. The HS launcher runs a separate copy at **Play/ORION.exe** with the local mod enabled. Keep Steam running. The original Steam installation and its campaigns remain separate. Use the launcher for HS so the game receives the right save directory.
+
+Read [Fleet orders](Fleet-Orders.txt) for pace, formations, operations and supply. Use a fresh campaign. Keep previous saves in the earlier installation.
 
 ## Start a campaign
 
