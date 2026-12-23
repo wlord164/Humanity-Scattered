@@ -1,0 +1,2419 @@
+{
+  "drafts": [
+    {
+      "nation": "Union of Socialist Republics",
+      "portrait": 0,
+      "ruler": "Mira Valen",
+      "title": "First Secretary",
+      "belief": 6,
+      "church": 0,
+      "idea": 0,
+      "structure": 0,
+      "power": 0,
+      "owner": 0,
+      "market": 0,
+      "policy": 0,
+      "layout": 0,
+      "ratio": 2,
+      "place": 4,
+      "mark": 0,
+      "colors": [
+        "#cc1024",
+        "#72172c",
+        "#ffb900",
+        "#ffd34e"
+      ],
+      "story": "Eleven republics pooled their oxygen refineries when a private supply fleet failed. Their emergency commission now drafts a five-year plan for the Federal Party Congress.",
+      "x": 16,
+      "y": 25,
+      "size": 34,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 0,
+          "x": 16,
+          "y": 25,
+          "size": 34,
+          "rot": 0,
+          "ink": "#ffd34e"
+        }
+      ]
+    },
+    {
+      "nation": "Socialist Republic of Altair",
+      "portrait": 1,
+      "ruler": "Amara Bako",
+      "title": "Prime Minister",
+      "belief": 0,
+      "church": 0,
+      "idea": 1,
+      "structure": 0,
+      "power": 1,
+      "owner": 1,
+      "market": 1,
+      "policy": 1,
+      "layout": 19,
+      "ratio": 1.8,
+      "place": 4,
+      "mark": 65,
+      "colors": [
+        "#ae0c2d",
+        "#fff3db",
+        "#086f57",
+        "#ffd451"
+      ],
+      "story": "Flood defences brought three elected valley assemblies together. Public utilities and independent workshops now negotiate one investment budget.",
+      "x": 31,
+      "y": 39,
+      "size": 69,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 65,
+          "x": 31,
+          "y": 39,
+          "size": 69,
+          "rot": 0,
+          "ink": "#ffd451"
+        }
+      ]
+    },
+    {
+      "nation": "Workers’ Commonwealth of Portus",
+      "portrait": 2,
+      "ruler": "Tomas Ibarra",
+      "title": "Federal Speaker",
+      "belief": 5,
+      "church": 0,
+      "idea": 2,
+      "structure": 2,
+      "power": 2,
+      "owner": 2,
+      "market": 2,
+      "policy": 3,
+      "layout": 3,
+      "ratio": 1.85,
+      "place": 4,
+      "mark": 66,
+      "colors": [
+        "#153d73",
+        "#08254d",
+        "#fffbed",
+        "#112c57"
+      ],
+      "story": "Dockworkers bought the abandoned transit stations one berth at a time. Every port sends one delegate regardless of cargo volume.",
+      "x": 17,
+      "y": 50,
+      "size": 52,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 66,
+          "x": 17,
+          "y": 50,
+          "size": 52,
+          "rot": 0,
+          "ink": "#112c57"
+        }
+      ]
+    },
+    {
+      "nation": "Federal Republic of Vega",
+      "portrait": 3,
+      "ruler": "Luis Navarro",
+      "title": "President",
+      "belief": 7,
+      "church": 0,
+      "idea": 3,
+      "structure": 1,
+      "power": 3,
+      "owner": 1,
+      "market": 2,
+      "policy": 4,
+      "layout": 11,
+      "ratio": 1.65,
+      "place": 4,
+      "mark": 67,
+      "colors": [
+        "#193f81",
+        "#ffffff",
+        "#bd1937",
+        "#193f81"
+      ],
+      "story": "The first observatory defined the local calendar. Its archives became a rallying point for elected government and universal schooling.",
+      "x": 50,
+      "y": 50,
+      "size": 70,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 67,
+          "x": 50,
+          "y": 50,
+          "size": 70,
+          "rot": 0,
+          "ink": "#193f81"
+        }
+      ]
+    },
+    {
+      "nation": "Kingdom of Aurelia",
+      "portrait": 4,
+      "ruler": "Elowen IV",
+      "title": "Queen",
+      "belief": 0,
+      "church": 0,
+      "idea": 4,
+      "structure": 0,
+      "power": 4,
+      "owner": 1,
+      "market": 2,
+      "policy": 2,
+      "layout": 0,
+      "ratio": 1.67,
+      "place": 4,
+      "mark": 68,
+      "colors": [
+        "#411456",
+        "#522a70",
+        "#f9d22c",
+        "#fdd25c"
+      ],
+      "story": "Six valleys kept a hereditary arbiter to settle water disputes. Provincial assemblies still vote the budget and can refuse a royal levy.",
+      "x": 50,
+      "y": 51,
+      "size": 88,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 68,
+          "x": 50,
+          "y": 51,
+          "size": 88,
+          "rot": 0,
+          "ink": "#fdd25c"
+        }
+      ]
+    },
+    {
+      "nation": "Republic of Keid",
+      "portrait": 5,
+      "ruler": "Hana Eom",
+      "title": "Chief Director",
+      "belief": 6,
+      "church": 0,
+      "idea": 5,
+      "structure": 1,
+      "power": 5,
+      "owner": 0,
+      "market": 0,
+      "policy": 4,
+      "layout": 13,
+      "ratio": 1.7,
+      "place": 4,
+      "mark": 69,
+      "colors": [
+        "#214b78",
+        "#ffffff",
+        "#214b78",
+        "#0d3c70"
+      ],
+      "story": "Navigator schools inherited a failing climate grid. Their engineers publish every repair order. They have yet to publish a succession schedule.",
+      "x": 50,
+      "y": 50,
+      "size": 45,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 69,
+          "x": 50,
+          "y": 50,
+          "size": 45,
+          "rot": 0,
+          "ink": "#0d3c70"
+        }
+      ]
+    },
+    {
+      "nation": "Mercantile Republic of Spica",
+      "portrait": 6,
+      "ruler": "Rohan Sen",
+      "title": "First Minister",
+      "belief": 7,
+      "church": 0,
+      "idea": 6,
+      "structure": 1,
+      "power": 6,
+      "owner": 3,
+      "market": 3,
+      "policy": 3,
+      "layout": 17,
+      "ratio": 1.75,
+      "place": 4,
+      "mark": 70,
+      "colors": [
+        "#012c50",
+        "#ffc346",
+        "#fff4de",
+        "#ffd572"
+      ],
+      "story": "A convoy insurer paid rescue crews in voting shares. Its shareholders control the relay chain and residents without contracts want a vote.",
+      "x": 57,
+      "y": 47,
+      "size": 72,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 70,
+          "x": 57,
+          "y": 47,
+          "size": 72,
+          "rot": 0,
+          "ink": "#ffd572"
+        }
+      ]
+    },
+    {
+      "nation": "Free Communes of Viridia",
+      "portrait": 7,
+      "ruler": "Aino Ranta",
+      "title": "Convenor",
+      "belief": 1,
+      "church": 0,
+      "idea": 7,
+      "structure": 2,
+      "power": 2,
+      "owner": 4,
+      "market": 4,
+      "policy": 5,
+      "layout": 5,
+      "ratio": 1.65,
+      "place": 4,
+      "mark": 71,
+      "colors": [
+        "#007148",
+        "#172220",
+        "#f8ce4e",
+        "#fff8df"
+      ],
+      "story": "Seed banks carried across the dark still belong to the villages that saved them. The land cannot be sold. New families earn a plot by working a harvest.",
+      "x": 24,
+      "y": 30,
+      "size": 45,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 71,
+          "x": 24,
+          "y": 30,
+          "size": 45,
+          "rot": 0,
+          "ink": "#fff8df"
+        }
+      ]
+    },
+    {
+      "nation": "Commonwealth of Alhena",
+      "portrait": 8,
+      "ruler": "Samir Qadir",
+      "title": "Custodian",
+      "belief": 0,
+      "church": 1,
+      "idea": 8,
+      "structure": 1,
+      "power": 7,
+      "owner": 1,
+      "market": 1,
+      "policy": 2,
+      "layout": 0,
+      "ratio": 1.9,
+      "place": 4,
+      "mark": 72,
+      "colors": [
+        "#055a4f",
+        "#ffffff",
+        "#125540",
+        "#f3cd68"
+      ],
+      "story": "An order of travelling judges kept the peace between scattered cistern towns. Its descendants now oversee the water courts.",
+      "x": 50,
+      "y": 50,
+      "size": 80,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 72,
+          "x": 50,
+          "y": 50,
+          "size": 80,
+          "rot": 0,
+          "ink": "#f3cd68"
+        }
+      ]
+    },
+    {
+      "nation": "Ecclesiastical Republic of Lucerna",
+      "portrait": 9,
+      "ruler": "Ilyana Serat",
+      "title": "Primate",
+      "belief": 0,
+      "church": 1,
+      "idea": 8,
+      "structure": 1,
+      "power": 7,
+      "owner": 2,
+      "market": 1,
+      "policy": 1,
+      "layout": 14,
+      "ratio": 1.62,
+      "place": 4,
+      "mark": 73,
+      "colors": [
+        "#471533",
+        "#f6e7c7",
+        "#b4974a",
+        "#fff0ce"
+      ],
+      "story": "Local parishes once voted on who would maintain the emergency transmitters. Those votes gradually became a constitution.",
+      "x": 18,
+      "y": 48,
+      "size": 49,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 73,
+          "x": 18,
+          "y": 48,
+          "size": 49,
+          "rot": 0,
+          "ink": "#fff0ce"
+        }
+      ]
+    },
+    {
+      "nation": "Monastic Republic of Ananda",
+      "portrait": 10,
+      "ruler": "Thao Minh",
+      "title": "Elder",
+      "belief": 2,
+      "church": 1,
+      "idea": 8,
+      "structure": 1,
+      "power": 7,
+      "owner": 2,
+      "market": 4,
+      "policy": 5,
+      "layout": 1,
+      "ratio": 1.6,
+      "place": 4,
+      "mark": 74,
+      "colors": [
+        "#c24c15",
+        "#ffe9b3",
+        "#941635",
+        "#8c1a26"
+      ],
+      "story": "Houses of contemplation held farmland in trust for families placed in suspended animation. The first sleepers are waking.",
+      "x": 50,
+      "y": 50,
+      "size": 30,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 74,
+          "x": 50,
+          "y": 50,
+          "size": 30,
+          "rot": 0,
+          "ink": "#8c1a26"
+        }
+      ]
+    },
+    {
+      "nation": "Federal Republic of Mizan",
+      "portrait": 11,
+      "ruler": "Esra Temir",
+      "title": "First Jurist",
+      "belief": 0,
+      "church": 1,
+      "idea": 8,
+      "structure": 0,
+      "power": 7,
+      "owner": 1,
+      "market": 2,
+      "policy": 4,
+      "layout": 18,
+      "ratio": 1.9,
+      "place": 4,
+      "mark": 75,
+      "colors": [
+        "#01594c",
+        "#f8da94",
+        "#112f53",
+        "#fff8e7"
+      ],
+      "story": "After a century of contradictory navigation rulings, the provinces founded a court with authority over every pilot guild.",
+      "x": 16,
+      "y": 50,
+      "size": 40,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 75,
+          "x": 16,
+          "y": 50,
+          "size": 40,
+          "rot": 0,
+          "ink": "#fff8e7"
+        }
+      ]
+    },
+    {
+      "nation": "Holy See of Caelum",
+      "portrait": 12,
+      "ruler": "Malek Aram",
+      "title": "Patriarch",
+      "belief": 0,
+      "church": 1,
+      "idea": 8,
+      "structure": 1,
+      "power": 7,
+      "owner": 0,
+      "market": 0,
+      "policy": 5,
+      "layout": 11,
+      "ratio": 1.67,
+      "place": 4,
+      "mark": 76,
+      "colors": [
+        "#661431",
+        "#f8dca8",
+        "#661431",
+        "#741435"
+      ],
+      "story": "Refugees built their sanctuary inside a disused observatory. Its custodians still open every public hearing by reading a passenger name.",
+      "x": 50,
+      "y": 50,
+      "size": 72,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 76,
+          "x": 50,
+          "y": 50,
+          "size": 72,
+          "rot": 0,
+          "ink": "#741435"
+        }
+      ]
+    },
+    {
+      "nation": "Covenant Republic of Fides",
+      "portrait": 13,
+      "ruler": "Solomon Adey",
+      "title": "Prelate",
+      "belief": 3,
+      "church": 1,
+      "idea": 8,
+      "structure": 0,
+      "power": 7,
+      "owner": 0,
+      "market": 1,
+      "policy": 1,
+      "layout": 5,
+      "ratio": 1.67,
+      "place": 4,
+      "mark": 77,
+      "colors": [
+        "#232d56",
+        "#b53520",
+        "#ebc249",
+        "#fbecce"
+      ],
+      "story": "Monasteries mapped the highland aquifers and became guarantors of village loans. A new canal is testing that settlement.",
+      "x": 23,
+      "y": 32,
+      "size": 49,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 77,
+          "x": 23,
+          "y": 32,
+          "size": 49,
+          "rot": 0,
+          "ink": "#fbecce"
+        }
+      ]
+    },
+    {
+      "nation": "Sacred Union of Anila",
+      "portrait": 14,
+      "ruler": "Indira Basu",
+      "title": "Keeper",
+      "belief": 1,
+      "church": 1,
+      "idea": 8,
+      "structure": 2,
+      "power": 7,
+      "owner": 4,
+      "market": 1,
+      "policy": 5,
+      "layout": 19,
+      "ratio": 1.85,
+      "place": 4,
+      "mark": 78,
+      "colors": [
+        "#842739",
+        "#ffc744",
+        "#e08721",
+        "#ffc958"
+      ],
+      "story": "The first agreement among the floating towns recognized a river as a legal party. Its elected guardian can delay new diversions.",
+      "x": 50,
+      "y": 40,
+      "size": 67,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 78,
+          "x": 50,
+          "y": 40,
+          "size": 67,
+          "rot": 0,
+          "ink": "#ffc958"
+        }
+      ]
+    },
+    {
+      "nation": "Imamate of Suhail",
+      "portrait": 15,
+      "ruler": "Tarek Darzi",
+      "title": "Imam",
+      "belief": 0,
+      "church": 1,
+      "idea": 8,
+      "structure": 1,
+      "power": 7,
+      "owner": 1,
+      "market": 2,
+      "policy": 3,
+      "layout": 2,
+      "ratio": 1.7,
+      "place": 4,
+      "mark": 79,
+      "colors": [
+        "#0d4a70",
+        "#fffbea",
+        "#008370",
+        "#025d64"
+      ],
+      "story": "The scholars who copied the first legal code trained a generation of merchants. Port tolls still pay for free schooling.",
+      "x": 50,
+      "y": 50,
+      "size": 50,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 79,
+          "x": 50,
+          "y": 50,
+          "size": 50,
+          "rot": 0,
+          "ink": "#025d64"
+        }
+      ]
+    },
+    {
+      "nation": "Kingdom of Regulus",
+      "portrait": 16,
+      "ruler": "Kwame Ado III",
+      "title": "King",
+      "belief": 3,
+      "church": 0,
+      "idea": 4,
+      "structure": 1,
+      "power": 4,
+      "owner": 1,
+      "market": 2,
+      "policy": 1,
+      "layout": 13,
+      "ratio": 1.65,
+      "place": 4,
+      "mark": 80,
+      "colors": [
+        "#004632",
+        "#edbd3f",
+        "#841427",
+        "#0f322a"
+      ],
+      "story": "A succession pact between rival metalworking houses ended a blockade. The reigning house must foster children of both rivals.",
+      "x": 50,
+      "y": 51,
+      "size": 48,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 80,
+          "x": 50,
+          "y": 51,
+          "size": 48,
+          "rot": 0,
+          "ink": "#0f322a"
+        }
+      ]
+    },
+    {
+      "nation": "Empire of Tianyuan",
+      "portrait": 17,
+      "ruler": "Meilin Zhen",
+      "title": "Empress",
+      "belief": 5,
+      "church": 0,
+      "idea": 9,
+      "structure": 1,
+      "power": 4,
+      "owner": 0,
+      "market": 0,
+      "policy": 2,
+      "layout": 0,
+      "ratio": 1.56,
+      "place": 4,
+      "mark": 81,
+      "colors": [
+        "#f2b333",
+        "#e1831c",
+        "#a61525",
+        "#08284c"
+      ],
+      "story": "A seal cut from the colony’s first ceramic heat shield passes to each sovereign. The archives keep the history of every time it cracked.",
+      "x": 49,
+      "y": 50,
+      "size": 82,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 81,
+          "x": 49,
+          "y": 50,
+          "size": 82,
+          "rot": 0,
+          "ink": "#08284c"
+        }
+      ]
+    },
+    {
+      "nation": "Sultanate of Zafir",
+      "portrait": 18,
+      "ruler": "Nadir VII",
+      "title": "Sultan",
+      "belief": 0,
+      "church": 0,
+      "idea": 9,
+      "structure": 0,
+      "power": 4,
+      "owner": 1,
+      "market": 3,
+      "policy": 3,
+      "layout": 15,
+      "ratio": 1.67,
+      "place": 4,
+      "mark": 82,
+      "colors": [
+        "#8c1730",
+        "#edbf53",
+        "#063944",
+        "#ffe19e"
+      ],
+      "story": "The travelling court changes planets every six years. New railways and hospitals tend to follow it.",
+      "x": 50,
+      "y": 50,
+      "size": 60,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 82,
+          "x": 50,
+          "y": 50,
+          "size": 60,
+          "rot": 0,
+          "ink": "#ffe19e"
+        }
+      ]
+    },
+    {
+      "nation": "Kingdom of Bellatrix",
+      "portrait": 19,
+      "ruler": "Ines II",
+      "title": "Queen",
+      "belief": 4,
+      "church": 0,
+      "idea": 4,
+      "structure": 0,
+      "power": 4,
+      "owner": 1,
+      "market": 2,
+      "policy": 1,
+      "layout": 11,
+      "ratio": 1.85,
+      "place": 4,
+      "mark": 83,
+      "colors": [
+        "#a60d37",
+        "#fff9df",
+        "#a60d37",
+        "#982037"
+      ],
+      "story": "The crown survived a strike by giving each island a permanent vote on taxation. The small islands guard that bargain.",
+      "x": 50,
+      "y": 52,
+      "size": 83,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 83,
+          "x": 50,
+          "y": 52,
+          "size": 83,
+          "rot": 0,
+          "ink": "#982037"
+        }
+      ]
+    },
+    {
+      "nation": "Grand Duchy of Corvinia",
+      "portrait": 20,
+      "ruler": "Maksim IV",
+      "title": "Grand Duke",
+      "belief": 0,
+      "church": 0,
+      "idea": 9,
+      "structure": 1,
+      "power": 4,
+      "owner": 1,
+      "market": 0,
+      "policy": 2,
+      "layout": 1,
+      "ratio": 1.72,
+      "place": 4,
+      "mark": 84,
+      "colors": [
+        "#1b3765",
+        "#ffffff",
+        "#e0a333",
+        "#15325c"
+      ],
+      "story": "The court founded its authority on control of the winter depots. A new equatorial port has broken that monopoly.",
+      "x": 50,
+      "y": 50,
+      "size": 83,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 84,
+          "x": 50,
+          "y": 50,
+          "size": 83,
+          "rot": 0,
+          "ink": "#15325c"
+        }
+      ]
+    },
+    {
+      "nation": "Federated Kingdoms of Amara",
+      "portrait": 21,
+      "ruler": "Asha Rao",
+      "title": "Maharani",
+      "belief": 1,
+      "church": 0,
+      "idea": 4,
+      "structure": 0,
+      "power": 4,
+      "owner": 1,
+      "market": 2,
+      "policy": 4,
+      "layout": 17,
+      "ratio": 1.67,
+      "place": 4,
+      "mark": 85,
+      "colors": [
+        "#014970",
+        "#e8ac43",
+        "#b22642",
+        "#ffbf32"
+      ],
+      "story": "A line of rulers secured peace by donating a third of royal income to free technical colleges. The graduates now want a chamber of their own.",
+      "x": 56,
+      "y": 50,
+      "size": 75,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 85,
+          "x": 56,
+          "y": 50,
+          "size": 75,
+          "rot": 0,
+          "ink": "#ffbf32"
+        }
+      ]
+    },
+    {
+      "nation": "Kingdom of Canopus",
+      "portrait": 22,
+      "ruler": "Teva Ariki",
+      "title": "King",
+      "belief": 3,
+      "church": 0,
+      "idea": 4,
+      "structure": 2,
+      "power": 4,
+      "owner": 2,
+      "market": 1,
+      "policy": 1,
+      "layout": 3,
+      "ratio": 2,
+      "place": 4,
+      "mark": 86,
+      "colors": [
+        "#07395d",
+        "#0b7183",
+        "#e5be52",
+        "#142d55"
+      ],
+      "story": "Each island sent a canoe to rescue a stranded orbital crew. Their captains appointed one royal navigator to settle future disputes.",
+      "x": 16.5,
+      "y": 50,
+      "size": 48,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 86,
+          "x": 16.5,
+          "y": 50,
+          "size": 48,
+          "rot": 0,
+          "ink": "#142d55"
+        }
+      ]
+    },
+    {
+      "nation": "Kingdom of Polaris",
+      "portrait": 23,
+      "ruler": "Freja Alin",
+      "title": "Regent",
+      "belief": 5,
+      "church": 0,
+      "idea": 4,
+      "structure": 0,
+      "power": 4,
+      "owner": 1,
+      "market": 2,
+      "policy": 5,
+      "layout": 0,
+      "ratio": 1.8,
+      "place": 4,
+      "mark": 87,
+      "colors": [
+        "#152954",
+        "#fce1b0",
+        "#063644",
+        "#f5edcc"
+      ],
+      "story": "A vanished expedition left the throne in trust. A family of regents has governed in the missing sovereign’s name for a century.",
+      "x": 51,
+      "y": 50,
+      "size": 85,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 87,
+          "x": 51,
+          "y": 50,
+          "size": 85,
+          "rot": 0,
+          "ink": "#f5edcc"
+        }
+      ]
+    },
+    {
+      "nation": "People’s Republic of Antares",
+      "portrait": 24,
+      "ruler": "Leon Ortez",
+      "title": "Chairman",
+      "belief": 6,
+      "church": 0,
+      "idea": 0,
+      "structure": 1,
+      "power": 0,
+      "owner": 0,
+      "market": 0,
+      "policy": 0,
+      "layout": 19,
+      "ratio": 2,
+      "place": 4,
+      "mark": 88,
+      "colors": [
+        "#bb0925",
+        "#ffffed",
+        "#2b5480",
+        "#ffda43"
+      ],
+      "story": "Foundry committees took control after the copper combine abandoned its deep mines. A new safety law is dividing the committees.",
+      "x": 20,
+      "y": 34,
+      "size": 55,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 88,
+          "x": 20,
+          "y": 34,
+          "size": 55,
+          "rot": 0,
+          "ink": "#ffda43"
+        }
+      ]
+    },
+    {
+      "nation": "Revolutionary Republic of Rigel",
+      "portrait": 25,
+      "ruler": "Zuri Kamau",
+      "title": "President",
+      "belief": 7,
+      "church": 0,
+      "idea": 10,
+      "structure": 1,
+      "power": 8,
+      "owner": 0,
+      "market": 1,
+      "policy": 0,
+      "layout": 3,
+      "ratio": 1.7,
+      "place": 4,
+      "mark": 89,
+      "colors": [
+        "#017451",
+        "#181d23",
+        "#c31930",
+        "#ffd54a"
+      ],
+      "story": "A coalition of former insurgents governs through an interim command. The date of the first civilian election has slipped twice.",
+      "x": 16.5,
+      "y": 50,
+      "size": 49,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 89,
+          "x": 16.5,
+          "y": 50,
+          "size": 49,
+          "rot": 0,
+          "ink": "#ffd54a"
+        }
+      ]
+    },
+    {
+      "nation": "Socialist Federation of Procyon",
+      "portrait": 26,
+      "ruler": "Anik Dorje",
+      "title": "General Secretary",
+      "belief": 2,
+      "church": 0,
+      "idea": 0,
+      "structure": 0,
+      "power": 0,
+      "owner": 0,
+      "market": 0,
+      "policy": 4,
+      "layout": 12,
+      "ratio": 1.9,
+      "place": 4,
+      "mark": 90,
+      "colors": [
+        "#ae0b23",
+        "#fffdce",
+        "#124579",
+        "#f4c23c"
+      ],
+      "story": "Highland districts built freight lifts together. The party congress assigns scarce lift capacity in a public annual vote.",
+      "x": 50,
+      "y": 50,
+      "size": 72,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 90,
+          "x": 50,
+          "y": 50,
+          "size": 72,
+          "rot": 0,
+          "ink": "#f4c23c"
+        }
+      ]
+    },
+    {
+      "nation": "Council Republic of Concordia",
+      "portrait": 27,
+      "ruler": "Clara Weiss",
+      "title": "Council President",
+      "belief": 6,
+      "church": 0,
+      "idea": 1,
+      "structure": 0,
+      "power": 2,
+      "owner": 2,
+      "market": 1,
+      "policy": 0,
+      "layout": 11,
+      "ratio": 1.5,
+      "place": 4,
+      "mark": 91,
+      "colors": [
+        "#990e27",
+        "#fff6df",
+        "#171b23",
+        "#ad0b26"
+      ],
+      "story": "Factory councils inherited a treasury with more debt than cash. Dividend bonds gave every household a stake in reconstruction.",
+      "x": 50,
+      "y": 50,
+      "size": 67,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 91,
+          "x": 50,
+          "y": 50,
+          "size": 67,
+          "rot": 0,
+          "ink": "#ad0b26"
+        }
+      ]
+    },
+    {
+      "nation": "Free Communes of Libertas",
+      "portrait": 28,
+      "ruler": "Rafael Mendes",
+      "title": "First Delegate",
+      "belief": 7,
+      "church": 0,
+      "idea": 2,
+      "structure": 2,
+      "power": 2,
+      "owner": 2,
+      "market": 1,
+      "policy": 0,
+      "layout": 5,
+      "ratio": 1.8,
+      "place": 4,
+      "mark": 92,
+      "colors": [
+        "#b61029",
+        "#1c1e22",
+        "#b61029",
+        "#fff4df"
+      ],
+      "story": "Transit workers and nurses founded the communes during a general strike. Their common emergency fund has never been dissolved.",
+      "x": 25,
+      "y": 31,
+      "size": 48,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 92,
+          "x": 25,
+          "y": 31,
+          "size": 48,
+          "rot": 0,
+          "ink": "#fff4df"
+        }
+      ]
+    },
+    {
+      "nation": "People’s Democratic Republic of Hadar",
+      "portrait": 29,
+      "ruler": "Dalia Serin",
+      "title": "Marshal",
+      "belief": 0,
+      "church": 0,
+      "idea": 10,
+      "structure": 1,
+      "power": 8,
+      "owner": 0,
+      "market": 1,
+      "policy": 1,
+      "layout": 0,
+      "ratio": 1.9,
+      "place": 4,
+      "mark": 93,
+      "colors": [
+        "#9e142b",
+        "#0b2136",
+        "#f6f6eb",
+        "#ffd945"
+      ],
+      "story": "An elected convention put the defence budget under a marshal after an invasion. The border is quiet again.",
+      "x": 50,
+      "y": 50,
+      "size": 80,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 93,
+          "x": 50,
+          "y": 50,
+          "size": 80,
+          "rot": 0,
+          "ink": "#ffd945"
+        }
+      ]
+    },
+    {
+      "nation": "United Syndicates of Fornax",
+      "portrait": 30,
+      "ruler": "Yusuf Rahal",
+      "title": "General Secretary",
+      "belief": 0,
+      "church": 0,
+      "idea": 2,
+      "structure": 0,
+      "power": 2,
+      "owner": 2,
+      "market": 1,
+      "policy": 0,
+      "layout": 17,
+      "ratio": 1.7,
+      "place": 4,
+      "mark": 94,
+      "colors": [
+        "#1b2025",
+        "#f5eaca",
+        "#c42730",
+        "#f9de91"
+      ],
+      "story": "Workshop unions won representation by keeping the irrigation pumps alive. Tenant farmers now want their own delegation.",
+      "x": 57,
+      "y": 49,
+      "size": 73,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 94,
+          "x": 57,
+          "y": 49,
+          "size": 73,
+          "rot": 0,
+          "ink": "#f9de91"
+        }
+      ]
+    },
+    {
+      "nation": "Federation of Workers’ Republics",
+      "portrait": 31,
+      "ruler": "Nika Petrov",
+      "title": "First Secretary",
+      "belief": 6,
+      "church": 0,
+      "idea": 0,
+      "structure": 0,
+      "power": 0,
+      "owner": 0,
+      "market": 0,
+      "policy": 1,
+      "layout": 0,
+      "ratio": 2,
+      "place": 4,
+      "mark": 95,
+      "colors": [
+        "#c3152b",
+        "#ffcb25",
+        "#c3152b",
+        "#ffce42"
+      ],
+      "story": "Three republics combined their rail corridors into a common industrial plan. A fourth wants membership and debt relief.",
+      "x": 19,
+      "y": 31,
+      "size": 55,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 95,
+          "x": 19,
+          "y": 31,
+          "size": 55,
+          "rot": 0,
+          "ink": "#ffce42"
+        }
+      ]
+    },
+    {
+      "nation": "National State of Invicta",
+      "portrait": 32,
+      "ruler": "Vittor Sarno",
+      "title": "First Consul",
+      "belief": 7,
+      "church": 0,
+      "idea": 11,
+      "structure": 1,
+      "power": 8,
+      "owner": 1,
+      "market": 2,
+      "policy": 1,
+      "layout": 14,
+      "ratio": 1.7,
+      "place": 4,
+      "mark": 96,
+      "colors": [
+        "#18202b",
+        "#f9edcf",
+        "#9b1629",
+        "#f6d382"
+      ],
+      "story": "The consulate dissolved the elected chamber during a succession crisis. State syndicates control who can work at the yards.",
+      "x": 18,
+      "y": 50,
+      "size": 54,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 96,
+          "x": 18,
+          "y": 50,
+          "size": 54,
+          "rot": 0,
+          "ink": "#f6d382"
+        }
+      ]
+    },
+    {
+      "nation": "National Union of Castor",
+      "portrait": 33,
+      "ruler": "Astrid Kern",
+      "title": "First Secretary",
+      "belief": 4,
+      "church": 0,
+      "idea": 11,
+      "structure": 1,
+      "power": 8,
+      "owner": 0,
+      "market": 2,
+      "policy": 2,
+      "layout": 1,
+      "ratio": 1.75,
+      "place": 4,
+      "mark": 97,
+      "colors": [
+        "#16191c",
+        "#fcf6e5",
+        "#a51527",
+        "#171b23"
+      ],
+      "story": "Prefects replaced elected governors after a border panic. Underground printers preserve the old municipal registers.",
+      "x": 50,
+      "y": 50,
+      "size": 80,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 97,
+          "x": 50,
+          "y": 50,
+          "size": 80,
+          "rot": 0,
+          "ink": "#171b23"
+        }
+      ]
+    },
+    {
+      "nation": "Greater Arcturian State",
+      "portrait": 34,
+      "ruler": "Bran Holt",
+      "title": "Chancellor",
+      "belief": 5,
+      "church": 0,
+      "idea": 11,
+      "structure": 1,
+      "power": 8,
+      "owner": 1,
+      "market": 0,
+      "policy": 2,
+      "layout": 0,
+      "ratio": 1.7,
+      "place": 4,
+      "mark": 98,
+      "colors": [
+        "#7c1728",
+        "#f9f0d0",
+        "#1c2330",
+        "#f5d886"
+      ],
+      "story": "The single party absorbed local clubs into a compulsory national service. Competing commands now dispute recruitment quotas.",
+      "x": 50,
+      "y": 49,
+      "size": 85,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 98,
+          "x": 50,
+          "y": 49,
+          "size": 85,
+          "rot": 0,
+          "ink": "#f5d886"
+        }
+      ]
+    },
+    {
+      "nation": "Empire of Hikari",
+      "portrait": 35,
+      "ruler": "Keiji Sato",
+      "title": "Imperial Marshal",
+      "belief": 5,
+      "church": 0,
+      "idea": 11,
+      "structure": 1,
+      "power": 8,
+      "owner": 0,
+      "market": 1,
+      "policy": 1,
+      "layout": 0,
+      "ratio": 1.65,
+      "place": 4,
+      "mark": 99,
+      "colors": [
+        "#fff9dc",
+        "#0b2844",
+        "#ffad35",
+        "#9d102a"
+      ],
+      "story": "A naval command claimed permanent emergency powers when the inner trade route failed. Merchant captains demand the return of civil courts.",
+      "x": 50,
+      "y": 50,
+      "size": 71,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 99,
+          "x": 50,
+          "y": 50,
+          "size": 71,
+          "rot": 0,
+          "ink": "#9d102a"
+        }
+      ]
+    },
+    {
+      "nation": "Corporative Republic of Aquila",
+      "portrait": 36,
+      "ruler": "Iria Vaz",
+      "title": "President",
+      "belief": 4,
+      "church": 0,
+      "idea": 11,
+      "structure": 1,
+      "power": 5,
+      "owner": 3,
+      "market": 2,
+      "policy": 3,
+      "layout": 13,
+      "ratio": 1.67,
+      "place": 4,
+      "mark": 100,
+      "colors": [
+        "#1a2634",
+        "#d39a38",
+        "#94132a",
+        "#182333"
+      ],
+      "story": "The charter grants industrial corporations the seats formerly held by towns. Unlicensed trades have built a parallel exchange.",
+      "x": 50,
+      "y": 50,
+      "size": 48,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 100,
+          "x": 50,
+          "y": 50,
+          "size": 48,
+          "rot": 0,
+          "ink": "#182333"
+        }
+      ]
+    },
+    {
+      "nation": "National Directorate of Achernar",
+      "portrait": 37,
+      "ruler": "Anton Varga",
+      "title": "State Protector",
+      "belief": 6,
+      "church": 0,
+      "idea": 11,
+      "structure": 1,
+      "power": 8,
+      "owner": 0,
+      "market": 2,
+      "policy": 2,
+      "layout": 5,
+      "ratio": 1.8,
+      "place": 4,
+      "mark": 101,
+      "colors": [
+        "#1c3449",
+        "#11161e",
+        "#b21f30",
+        "#fff6d4"
+      ],
+      "story": "The Directorate tied citizenship to security clearances. Every renewal cycle creates a new market for false records.",
+      "x": 25,
+      "y": 31,
+      "size": 47,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 101,
+          "x": 25,
+          "y": 31,
+          "size": 47,
+          "rot": 0,
+          "ink": "#fff6d4"
+        }
+      ]
+    },
+    {
+      "nation": "Federal Republic of Capella",
+      "portrait": 38,
+      "ruler": "Sylvie Renard",
+      "title": "President",
+      "belief": 7,
+      "church": 0,
+      "idea": 3,
+      "structure": 0,
+      "power": 3,
+      "owner": 1,
+      "market": 2,
+      "policy": 1,
+      "layout": 11,
+      "ratio": 1.96,
+      "place": 4,
+      "mark": 102,
+      "colors": [
+        "#004b8b",
+        "#ffffff",
+        "#004b8b",
+        "#185699"
+      ],
+      "story": "Island municipalities pooled their coastal defences. The federal courts are deciding whether floating districts qualify for a seat.",
+      "x": 50,
+      "y": 50,
+      "size": 77,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 102,
+          "x": 50,
+          "y": 50,
+          "size": 77,
+          "rot": 0,
+          "ink": "#185699"
+        }
+      ]
+    },
+    {
+      "nation": "Republic of Mirzam",
+      "portrait": 39,
+      "ruler": "Hamid Noor",
+      "title": "Prime Minister",
+      "belief": 0,
+      "church": 0,
+      "idea": 3,
+      "structure": 1,
+      "power": 1,
+      "owner": 1,
+      "market": 2,
+      "policy": 3,
+      "layout": 14,
+      "ratio": 1.8,
+      "place": 4,
+      "mark": 103,
+      "colors": [
+        "#00654f",
+        "#fff7de",
+        "#00786a",
+        "#fbe4aa"
+      ],
+      "story": "A courier parliament brought the scattered postal settlements together. Today it guarantees every citizen a public communications account.",
+      "x": 18,
+      "y": 50,
+      "size": 53,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 103,
+          "x": 18,
+          "y": 50,
+          "size": 53,
+          "rot": 0,
+          "ink": "#fbe4aa"
+        }
+      ]
+    },
+    {
+      "nation": "United Provinces of Novalis",
+      "portrait": 40,
+      "ruler": "Marta Solis",
+      "title": "President",
+      "belief": 3,
+      "church": 0,
+      "idea": 3,
+      "structure": 0,
+      "power": 3,
+      "owner": 1,
+      "market": 2,
+      "policy": 0,
+      "layout": 2,
+      "ratio": 1.77,
+      "place": 4,
+      "mark": 104,
+      "colors": [
+        "#7b174e",
+        "#fffaef",
+        "#7b174e",
+        "#8d174b"
+      ],
+      "story": "A constitutional court ended inherited debt contracts. Former bondholders now organize the strongest parliamentary opposition.",
+      "x": 50,
+      "y": 50,
+      "size": 55,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 104,
+          "x": 50,
+          "y": 50,
+          "size": 55,
+          "rot": 0,
+          "ink": "#8d174b"
+        }
+      ]
+    },
+    {
+      "nation": "Republic of Alnair",
+      "portrait": 41,
+      "ruler": "Isaac Nwosu",
+      "title": "Prime Minister",
+      "belief": 1,
+      "church": 0,
+      "idea": 3,
+      "structure": 1,
+      "power": 1,
+      "owner": 1,
+      "market": 3,
+      "policy": 4,
+      "layout": 12,
+      "ratio": 1.75,
+      "place": 4,
+      "mark": 105,
+      "colors": [
+        "#007246",
+        "#fffaef",
+        "#f2ca53",
+        "#005131"
+      ],
+      "story": "A network of independent school boards wrote the republic’s founding law. Their annual examinations double as a national holiday.",
+      "x": 50,
+      "y": 50,
+      "size": 27,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 105,
+          "x": 50,
+          "y": 50,
+          "size": 27,
+          "rot": 0,
+          "ink": "#005131"
+        }
+      ]
+    },
+    {
+      "nation": "Boreal Confederation",
+      "portrait": 42,
+      "ruler": "Alma Tuomi",
+      "title": "Speaker",
+      "belief": 7,
+      "church": 0,
+      "idea": 3,
+      "structure": 2,
+      "power": 2,
+      "owner": 1,
+      "market": 2,
+      "policy": 5,
+      "layout": 3,
+      "ratio": 1.87,
+      "place": 4,
+      "mark": 106,
+      "colors": [
+        "#122753",
+        "#218095",
+        "#f9faff",
+        "#0e386a"
+      ],
+      "story": "The polar towns trade heat credits through a common clearing house. A mild winter can bankrupt a district.",
+      "x": 18,
+      "y": 50,
+      "size": 47,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 106,
+          "x": 18,
+          "y": 50,
+          "size": 47,
+          "rot": 0,
+          "ink": "#0e386a"
+        }
+      ]
+    },
+    {
+      "nation": "United Cantons of Argentum",
+      "portrait": 43,
+      "ruler": "Kiran Shah",
+      "title": "Governor",
+      "belief": 7,
+      "church": 0,
+      "idea": 6,
+      "structure": 0,
+      "power": 6,
+      "owner": 3,
+      "market": 3,
+      "policy": 3,
+      "layout": 17,
+      "ratio": 1.75,
+      "place": 4,
+      "mark": 107,
+      "colors": [
+        "#5d1931",
+        "#efc369",
+        "#fffad8",
+        "#f6cc67"
+      ],
+      "story": "A debt union gave the central bank temporary control of three failing cantons. The trustees still disagree on the meaning of temporary.",
+      "x": 55,
+      "y": 48,
+      "size": 71,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 107,
+          "x": 55,
+          "y": 48,
+          "size": 71,
+          "rot": 0,
+          "ink": "#f6cc67"
+        }
+      ]
+    },
+    {
+      "nation": "Federal Republic of Minerva",
+      "portrait": 44,
+      "ruler": "Matias Stern",
+      "title": "Federal Chancellor",
+      "belief": 6,
+      "church": 0,
+      "idea": 5,
+      "structure": 0,
+      "power": 5,
+      "owner": 1,
+      "market": 1,
+      "policy": 4,
+      "layout": 15,
+      "ratio": 1.65,
+      "place": 4,
+      "mark": 108,
+      "colors": [
+        "#112551",
+        "#cea441",
+        "#112551",
+        "#ffd667"
+      ],
+      "story": "The universities jointly own an accelerator larger than any town. Funding it requires an annual vote by the research compact.",
+      "x": 50,
+      "y": 50,
+      "size": 60,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 108,
+          "x": 50,
+          "y": 50,
+          "size": 60,
+          "rot": 0,
+          "ink": "#ffd667"
+        }
+      ]
+    },
+    {
+      "nation": "Republic of Mehr",
+      "portrait": 45,
+      "ruler": "Farah Yazdi",
+      "title": "President",
+      "belief": 4,
+      "church": 0,
+      "idea": 5,
+      "structure": 1,
+      "power": 5,
+      "owner": 0,
+      "market": 0,
+      "policy": 4,
+      "layout": 2,
+      "ratio": 1.9,
+      "place": 4,
+      "mark": 109,
+      "colors": [
+        "#054f67",
+        "#ffffff",
+        "#038780",
+        "#0b5365"
+      ],
+      "story": "The architects who repaired the pressure domes won power in a referendum. Their successors must submit every design to public inspection.",
+      "x": 50,
+      "y": 50,
+      "size": 54,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 109,
+          "x": 50,
+          "y": 50,
+          "size": 54,
+          "rot": 0,
+          "ink": "#0b5365"
+        }
+      ]
+    },
+    {
+      "nation": "Federal Union of Lumen",
+      "portrait": 46,
+      "ruler": "Lian Zhou",
+      "title": "Chairman",
+      "belief": 6,
+      "church": 0,
+      "idea": 5,
+      "structure": 0,
+      "power": 5,
+      "owner": 0,
+      "market": 1,
+      "policy": 1,
+      "layout": 19,
+      "ratio": 1.85,
+      "place": 4,
+      "mark": 110,
+      "colors": [
+        "#202b40",
+        "#f1c660",
+        "#a52229",
+        "#f7c248"
+      ],
+      "story": "A bridge collapse led the provinces to merge their engineering boards. The network now plans energy, freight and housing together.",
+      "x": 50,
+      "y": 41,
+      "size": 72,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 110,
+          "x": 50,
+          "y": 41,
+          "size": 72,
+          "rot": 0,
+          "ink": "#f7c248"
+        }
+      ]
+    },
+    {
+      "nation": "Commonwealth of Solis",
+      "portrait": 47,
+      "ruler": "Binta Diallo",
+      "title": "President",
+      "belief": 3,
+      "church": 0,
+      "idea": 3,
+      "structure": 0,
+      "power": 3,
+      "owner": 1,
+      "market": 2,
+      "policy": 3,
+      "layout": 5,
+      "ratio": 1.7,
+      "place": 4,
+      "mark": 111,
+      "colors": [
+        "#065842",
+        "#183359",
+        "#f4b629",
+        "#fff6d3"
+      ],
+      "story": "Mobile towns on a slow-turning planet agreed to rotate the presidency with the seasons. Permanent cities challenge the timetable.",
+      "x": 22,
+      "y": 32,
+      "size": 46,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 111,
+          "x": 22,
+          "y": 32,
+          "size": 46,
+          "rot": 0,
+          "ink": "#fff6d3"
+        }
+      ]
+    },
+    {
+      "nation": "Free Republic of Deneb",
+      "portrait": 48,
+      "ruler": "Oskar Venn",
+      "title": "First Senator",
+      "belief": 7,
+      "church": 0,
+      "idea": 6,
+      "structure": 1,
+      "power": 6,
+      "owner": 3,
+      "market": 3,
+      "policy": 3,
+      "layout": 0,
+      "ratio": 1.75,
+      "place": 4,
+      "mark": 112,
+      "colors": [
+        "#0a3451",
+        "#edc350",
+        "#ffffff",
+        "#fdf8e7"
+      ],
+      "story": "The relay owners guaranteed every signatory a berth in wartime. More ships have registered than the league can shelter.",
+      "x": 50,
+      "y": 49,
+      "size": 75,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 112,
+          "x": 50,
+          "y": 49,
+          "size": 75,
+          "rot": 0,
+          "ink": "#fdf8e7"
+        }
+      ]
+    },
+    {
+      "nation": "Commonwealth of Pelagus",
+      "portrait": 49,
+      "ruler": "Lea Tane",
+      "title": "Prime Minister",
+      "belief": 5,
+      "church": 0,
+      "idea": 3,
+      "structure": 1,
+      "power": 1,
+      "owner": 1,
+      "market": 2,
+      "policy": 4,
+      "layout": 16,
+      "ratio": 1.82,
+      "place": 4,
+      "mark": 113,
+      "colors": [
+        "#046594",
+        "#ffffee",
+        "#092f59",
+        "#fffada"
+      ],
+      "story": "Island delegates met aboard the only ocean laboratory. A century later the cabinet still travels from port to port.",
+      "x": 50,
+      "y": 50,
+      "size": 62,
+      "cut": 0,
+      "pick": 0,
+      "layers": [
+        {
+          "mark": 113,
+          "x": 50,
+          "y": 50,
+          "size": 62,
+          "rot": 0,
+          "ink": "#fffada"
+        }
+      ]
+    }
+  ],
+  "people": [
+    [
+      "Mira Valen",
+      "Union of Socialist Republics",
+      "First Secretary",
+      "Federal congress socialism"
+    ],
+    [
+      "Amara Bako",
+      "Socialist Republic of Altair",
+      "Prime Minister",
+      "Parliamentary socialism"
+    ],
+    [
+      "Tomas Ibarra",
+      "Workers’ Commonwealth of Portus",
+      "Federal Speaker",
+      "Guild cooperativism"
+    ],
+    [
+      "Luis Navarro",
+      "Federal Republic of Vega",
+      "President",
+      "Presidential liberalism"
+    ],
+    [
+      "Elowen IV",
+      "Kingdom of Aurelia",
+      "Queen",
+      "Federal constitutional monarchy"
+    ],
+    [
+      "Hana Eom",
+      "Republic of Keid",
+      "Chief Director",
+      "Planned technocracy"
+    ],
+    [
+      "Rohan Sen",
+      "Mercantile Republic of Spica",
+      "First Minister",
+      "Shareholder capitalism"
+    ],
+    [
+      "Aino Ranta",
+      "Free Communes of Viridia",
+      "Convenor",
+      "Agrarian mutualism"
+    ],
+    [
+      "Samir Qadir",
+      "Commonwealth of Alhena",
+      "Custodian",
+      "Clerical protectorate"
+    ],
+    [
+      "Ilyana Serat",
+      "Ecclesiastical Republic of Lucerna",
+      "Primate",
+      "Synodal theocracy"
+    ],
+    [
+      "Thao Minh",
+      "Monastic Republic of Ananda",
+      "Elder",
+      "Monastic communalism"
+    ],
+    [
+      "Esra Temir",
+      "Federal Republic of Mizan",
+      "First Jurist",
+      "Religious constitutionalism"
+    ],
+    [
+      "Malek Aram",
+      "Holy See of Caelum",
+      "Patriarch",
+      "Centralized theocracy"
+    ],
+    [
+      "Solomon Adey",
+      "Covenant Republic of Fides",
+      "Prelate",
+      "Clerical federalism"
+    ],
+    [
+      "Indira Basu",
+      "Sacred Union of Anila",
+      "Keeper",
+      "Ecological theocracy"
+    ],
+    [
+      "Tarek Darzi",
+      "Imamate of Suhail",
+      "Imam",
+      "Juristic theocracy"
+    ],
+    [
+      "Kwame Ado III",
+      "Kingdom of Regulus",
+      "King",
+      "Constitutional monarchy"
+    ],
+    [
+      "Meilin Zhen",
+      "Empire of Tianyuan",
+      "Empress",
+      "Absolutism"
+    ],
+    [
+      "Nadir VII",
+      "Sultanate of Zafir",
+      "Sultan",
+      "Dynastic federal monarchy"
+    ],
+    [
+      "Ines II",
+      "Kingdom of Bellatrix",
+      "Queen",
+      "Parliamentary monarchy"
+    ],
+    [
+      "Maksim IV",
+      "Grand Duchy of Corvinia",
+      "Grand Duke",
+      "Ducal absolutism"
+    ],
+    [
+      "Asha Rao",
+      "Federated Kingdoms of Amara",
+      "Maharani",
+      "Reformist monarchism"
+    ],
+    [
+      "Teva Ariki",
+      "Kingdom of Canopus",
+      "King",
+      "Confederal monarchy"
+    ],
+    [
+      "Freja Alin",
+      "Kingdom of Polaris",
+      "Regent",
+      "Constitutional regency"
+    ],
+    [
+      "Leon Ortez",
+      "People’s Republic of Antares",
+      "Chairman",
+      "State socialism"
+    ],
+    [
+      "Zuri Kamau",
+      "Revolutionary Republic of Rigel",
+      "President",
+      "Revolutionary socialism"
+    ],
+    [
+      "Anik Dorje",
+      "Socialist Federation of Procyon",
+      "General Secretary",
+      "Federal congress socialism"
+    ],
+    [
+      "Clara Weiss",
+      "Council Republic of Concordia",
+      "Council President",
+      "Council socialism"
+    ],
+    [
+      "Rafael Mendes",
+      "Free Communes of Libertas",
+      "First Delegate",
+      "Libertarian cooperativism"
+    ],
+    [
+      "Dalia Serin",
+      "People’s Democratic Republic of Hadar",
+      "Marshal",
+      "Revolutionary military socialism"
+    ],
+    [
+      "Yusuf Rahal",
+      "United Syndicates of Fornax",
+      "General Secretary",
+      "Syndicalism"
+    ],
+    [
+      "Nika Petrov",
+      "Federation of Workers’ Republics",
+      "First Secretary",
+      "Federal state socialism"
+    ],
+    [
+      "Vittor Sarno",
+      "National State of Invicta",
+      "First Consul",
+      "Corporatist fascism"
+    ],
+    [
+      "Astrid Kern",
+      "National Union of Castor",
+      "First Secretary",
+      "National syndicalist fascism"
+    ],
+    [
+      "Bran Holt",
+      "Greater Arcturian State",
+      "Chancellor",
+      "Totalitarian fascism"
+    ],
+    [
+      "Keiji Sato",
+      "Empire of Hikari",
+      "Imperial Marshal",
+      "Militarist ultranationalism"
+    ],
+    [
+      "Iria Vaz",
+      "Corporative Republic of Aquila",
+      "President",
+      "Corporate fascism"
+    ],
+    [
+      "Anton Varga",
+      "National Directorate of Achernar",
+      "State Protector",
+      "Security-state fascism"
+    ],
+    [
+      "Sylvie Renard",
+      "Federal Republic of Capella",
+      "President",
+      "Federal liberalism"
+    ],
+    [
+      "Hamid Noor",
+      "Republic of Mirzam",
+      "Prime Minister",
+      "Parliamentary liberalism"
+    ],
+    [
+      "Marta Solis",
+      "United Provinces of Novalis",
+      "President",
+      "Social liberalism"
+    ],
+    [
+      "Isaac Nwosu",
+      "Republic of Alnair",
+      "Prime Minister",
+      "Market liberalism"
+    ],
+    [
+      "Alma Tuomi",
+      "Boreal Confederation",
+      "Speaker",
+      "Confederal republicanism"
+    ],
+    [
+      "Kiran Shah",
+      "United Cantons of Argentum",
+      "Governor",
+      "Financial oligarchy"
+    ],
+    [
+      "Matias Stern",
+      "Federal Republic of Minerva",
+      "Federal Chancellor",
+      "Academic technocracy"
+    ],
+    [
+      "Farah Yazdi",
+      "Republic of Mehr",
+      "President",
+      "Civic technocracy"
+    ],
+    [
+      "Lian Zhou",
+      "Federal Union of Lumen",
+      "Chairman",
+      "Federal technocracy"
+    ],
+    [
+      "Binta Diallo",
+      "Commonwealth of Solis",
+      "President",
+      "Commercial republicanism"
+    ],
+    [
+      "Oskar Venn",
+      "Free Republic of Deneb",
+      "First Senator",
+      "Merchant oligarchy"
+    ],
+    [
+      "Lea Tane",
+      "Commonwealth of Pelagus",
+      "Prime Minister",
+      "Parliamentary republicanism"
+    ]
+  ],
+  "opts": {
+    "idea": [
+      "Congress socialism",
+      "Parliamentary socialism",
+      "Cooperativism",
+      "Liberal republicanism",
+      "Constitutional royalism",
+      "Civic technocracy",
+      "Charter capitalism",
+      "Agrarian mutualism",
+      "Theocracy",
+      "Dynastic monarchy",
+      "Revolutionary socialism",
+      "Fascism"
+    ],
+    "structure": [
+      "Federation",
+      "Unitary state",
+      "Confederation"
+    ],
+    "power": [
+      "Party congress",
+      "Parliament",
+      "Delegate council",
+      "Presidency",
+      "Crown",
+      "Directorate",
+      "Board of trustees",
+      "Clerical council",
+      "State command"
+    ],
+    "owner": [
+      "Public ownership",
+      "Mixed ownership",
+      "Worker cooperatives",
+      "Private ownership",
+      "Community land trusts"
+    ],
+    "market": [
+      "Central planning",
+      "Negotiated plans",
+      "Regulated markets",
+      "Open markets",
+      "Local exchange"
+    ],
+    "policy": [
+      "International solidarity",
+      "Collective defence",
+      "Armed neutrality",
+      "Trade integration",
+      "Scientific exchange",
+      "Non-intervention"
+    ],
+    "layout": [
+      "Solid",
+      "Horizontal bands",
+      "Vertical bands",
+      "Hoist triangle",
+      "Triple fly",
+      "Diagonal",
+      "Central stripe",
+      "Canton",
+      "Pale and bars",
+      "Rising chevron",
+      "Striped triangle",
+      "Broad pale",
+      "Three rivers",
+      "Broad centre band",
+      "Hoist and fly",
+      "Bordered field",
+      "Diamond field",
+      "Twin hoist rules",
+      "Pall",
+      "Lower bands"
+    ],
+    "place": [
+      "Centre",
+      "Hoist",
+      "Upper hoist",
+      "Fly"
+    ]
+  },
+  "faiths": [
+    [
+      "Mithaq",
+      "One God binds strangers to one another through the duty of shelter."
+    ],
+    [
+      "Vedara",
+      "Life returns in new forms. Each generation inherits unfinished obligations."
+    ],
+    [
+      "Seon",
+      "Clarity begins with attention to suffering and the habits that prolong it."
+    ],
+    [
+      "Orani",
+      "The living owe hospitality to strangers and remembrance to the departed."
+    ],
+    [
+      "Atarism",
+      "Truth and deceit are forces strengthened by ordinary human choices."
+    ],
+    [
+      "Lianism",
+      "Public authority rests on reciprocal duties between generations."
+    ],
+    [
+      "Atheism",
+      "No belief in gods. Public institutions can be organized without a religious test."
+    ]
+  ],
+  "marks": 443
+}

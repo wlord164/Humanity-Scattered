@@ -1,0 +1,14 @@
+{
+  "Id": 0,
+  "Name": "Mithaq",
+  "Kind": "Covenantal monotheism",
+  "Effects": "Opin+20 Appr+30",
+  "Ai": "Dip+40 Opn+30 Cau+20",
+  "Affinity": {
+    "Cosmopolitan": 3,
+    "Conciliatory": 2,
+    "Communal": 1
+  },
+  "Blurb": "One God binds strangers to one another through the duty of shelter.",
+  "Lore": "When two refugee fleets joined, their chaplains and jurists could agree on a single article of faith. No one could refuse air to a stranger. Mithaq teaches that the life of Jesus and the revelations carried by the prophets bear witness to one merciful God. At dusk, worshippers face the nearest inhabited world for prayer, then break bread together. A fixed portion of every congregation’s income buys passage for people stranded between worlds."
+}

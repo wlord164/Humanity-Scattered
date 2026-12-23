@@ -1,0 +1,14 @@
+{
+  "Id": 4,
+  "Name": "Atarism",
+  "Kind": "Ethical dualism",
+  "Effects": "A+20 Stab+20",
+  "Ai": "Ord+30 Eco+30 Tech+20",
+  "Affinity": {
+    "Industrialist": 2,
+    "Empirical": 1,
+    "Communal": 1
+  },
+  "Blurb": "Truth and deceit are forces strengthened by ordinary human choices.",
+  "Lore": "Atarists trace their sacred light to the pilot lamps that survived a fleet-wide blackout. Every settlement maintains a public flame or illuminated chamber where witnesses may speak without payment. Deliberately concealing a dangerous fault is a grave breach of faith. The sharpest dispute among believers concerns whether a wartime secret can protect a greater truth."
+}

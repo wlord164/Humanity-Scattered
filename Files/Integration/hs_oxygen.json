@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "hs_oxygen",
+  "start": "vote",
+  "entry": {
+    "scope": "faction",
+    "faction_id": 0,
+    "repeat": "once_per_empire",
+    "trigger": {
+      "type": "tick_at_least",
+      "tick": 1
+    }
+  },
+  "steps": {
+    "vote": {
+      "kind": "choice",
+      "title": "The oxygen vote",
+      "text": "The pressure tanks at the Union’s oldest oxygen refinery have cracked. Eleven republics send 101 delegates to the Federal Party Congress. The shipyards have 45 votes to protect the fleet schedule. The refinery has 40 for an immediate diversion. Sixteen transport delegates will back the first proposal that guarantees their crews a supply of air.",
+      "fallback": "fleet",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Divert shipyard steel",
+          "preview": "56 votes. Lose 8 monthly alloys for one year. Approval rises by 30.",
+          "next": "repairs",
+          "effects": [
+            {
+              "type": "add_modifier",
+              "modifier": "AlloyIncomeMonthly",
+              "value": -8,
+              "duration_ticks": 720
+            },
+            {
+              "type": "increase_approval",
+              "amount": 30
+            },
+            {
+              "type": "set_flag",
+              "flag": "hs_refinery_repaired"
+            }
+          ]
+        },
+        {
+          "id": "import",
+          "text": "Charter tankers",
+          "preview": "Transport delegates bring both sides to an agreement. Spend 12 energy monthly for a year. Gain 20 stability.",
+          "next": "tankers",
+          "effects": [
+            {
+              "type": "add_modifier",
+              "modifier": "EnergyIncomeMonthly",
+              "value": -12,
+              "duration_ticks": 720
+            },
+            {
+              "type": "increase_stability",
+              "amount": 20
+            },
+            {
+              "type": "set_flag",
+              "flag": "hs_imported_air"
+            }
+          ]
+        },
+        {
+          "id": "fleet",
+          "text": "Keep the fleet quota",
+          "preview": "61 votes after a naval guarantee. Gain 8 monthly alloys for one year. Approval falls by 30.",
+          "next": "strike",
+          "effects": [
+            {
+              "type": "add_modifier",
+              "modifier": "AlloyIncomeMonthly",
+              "value": 8,
+              "duration_ticks": 720
+            },
+            {
+              "type": "decrease_approval",
+              "amount": 30
+            },
+            {
+              "type": "set_flag",
+              "flag": "hs_shipyard_quota"
+            }
+          ]
+        }
+      ]
+    },
+    "repairs": {
+      "kind": "end",
+      "title": "The diversion passes",
+      "text": "The yards ship the first tanks ahead of schedule. Workers paint the vote tally on the refinery gate."
+    },
+    "tankers": {
+      "kind": "end",
+      "title": "Air by convoy",
+      "text": "Tankers dock every eight hours while the crews replace the cracked tanks. The treasury has guaranteed every voyage."
+    },
+    "strike": {
+      "kind": "end",
+      "title": "A walkout at the refinery",
+      "text": "The navy opens its reserves to the transport crews. The refinery delegates leave the chamber before the roll call ends."
+    }
+  }
+}

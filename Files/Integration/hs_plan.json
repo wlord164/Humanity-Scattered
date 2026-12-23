@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "hs_plan",
+  "start": "agenda",
+  "entry": {
+    "scope": "faction",
+    "faction_id": 0,
+    "repeat": "repeatable",
+    "cooldown_ticks": 3600,
+    "trigger": {
+      "type": "tick_at_least",
+      "tick": 120
+    }
+  },
+  "steps": {
+    "agenda": {
+      "kind": "choice",
+      "title": "Five-year plan",
+      "text": "The congress can fund one priority for the next sixty months. The districts with the largest orders will have to release staff and materials for the others. Which proposal will you put before the delegates?",
+      "fallback": "reserve",
+      "choices": [
+        {
+          "id": "housing",
+          "text": "Fund agricultural settlements",
+          "preview": "+12 food and −6 minerals per month.",
+          "next": "settlers",
+          "effects": [
+            {
+              "type": "add_modifier",
+              "modifier": "FoodIncomeMonthly",
+              "value": 12,
+              "duration_ticks": 3600
+            },
+            {
+              "type": "add_modifier",
+              "modifier": "MineralsIncomeMonthly",
+              "value": -6,
+              "duration_ticks": 3600
+            }
+          ]
+        },
+        {
+          "id": "industry",
+          "text": "Expand the rolling mills",
+          "preview": "+8 alloys and −12 energy per month.",
+          "next": "mills",
+          "effects": [
+            {
+              "type": "add_modifier",
+              "modifier": "AlloyIncomeMonthly",
+              "value": 8,
+              "duration_ticks": 3600
+            },
+            {
+              "type": "add_modifier",
+              "modifier": "EnergyIncomeMonthly",
+              "value": -12,
+              "duration_ticks": 3600
+            }
+          ]
+        },
+        {
+          "id": "labs",
+          "text": "Equip public laboratories",
+          "preview": "+10 science and −8 energy per month.",
+          "next": "science",
+          "effects": [
+            {
+              "type": "add_modifier",
+              "modifier": "ScienceIncomeMonthly",
+              "value": 10,
+              "duration_ticks": 3600
+            },
+            {
+              "type": "add_modifier",
+              "modifier": "EnergyIncomeMonthly",
+              "value": -8,
+              "duration_ticks": 3600
+            }
+          ]
+        },
+        {
+          "id": "reserve",
+          "text": "Return funds to the districts",
+          "preview": "No federal quotas this term.",
+          "next": "local",
+          "effects": []
+        }
+      ]
+    },
+    "settlers": {
+      "kind": "end",
+      "title": "The settlement plan",
+      "text": "Districts exchange mineral allocations for new pressure domes and farms."
+    },
+    "mills": {
+      "kind": "end",
+      "title": "The industrial plan",
+      "text": "The mills take the night shift. Foundries receive power before the civil grid."
+    },
+    "science": {
+      "kind": "end",
+      "title": "The research plan",
+      "text": "The first machines go to the public institutes. The energy ministry publishes a new tariff."
+    },
+    "local": {
+      "kind": "end",
+      "title": "Local discretion",
+      "text": "The treasury releases the reserve to district assemblies until the next congress."
+    }
+  }
+}

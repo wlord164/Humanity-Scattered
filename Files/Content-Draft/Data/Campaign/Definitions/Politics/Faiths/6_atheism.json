@@ -1,0 +1,14 @@
+{
+  "Id": 6,
+  "Name": "Atheism",
+  "Kind": "Nonreligious worldview",
+  "Effects": "S+20 Appr+20",
+  "Ai": "Tech+30 Opn+20 Cau+20",
+  "Affinity": {
+    "Empirical": 3,
+    "Communal": 1,
+    "Cosmopolitan": 1
+  },
+  "Blurb": "No belief in gods. Public institutions can be organized without a religious test.",
+  "Lore": "Atheists share no mandatory creed, priesthood or ritual. In this diaspora, some secular associations maintain observatories, civil registries and public memorials. Others reject state sponsorship of any worldview, including their own. A government may recognize an atheist majority while guaranteeing freedom of worship to religious citizens."
+}

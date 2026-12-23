@@ -1,0 +1,14 @@
+{
+  "Id": 5,
+  "Name": "Lianism",
+  "Kind": "Ritual kinship",
+  "Effects": "Appr+30 Stab+20",
+  "Ai": "Ord+40 Cau+30 Dip+20",
+  "Affinity": {
+    "Hierarchic": 2,
+    "Conciliatory": 2,
+    "Communal": 1
+  },
+  "Blurb": "Public authority rests on reciprocal duties between generations.",
+  "Lore": "Lianist halls began as schools for children separated from their parents by long rotations in suspended animation. Families by birth, adoption and apprenticeship all have a place in the records. Each year officials must hear a public account of the duties they failed to discharge. A junior may formally challenge a superior who neglects those in their care."
+}

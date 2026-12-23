@@ -1,0 +1,14 @@
+/Release/
+/Build/
+/SetupCache/
+/Setup-*/
+/Humanity Scattered/
+/Play/
+/Profile/
+/Cache/
+*.zip
+*.bak
+*.pdb
+*.log
+*.user
+

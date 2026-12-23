@@ -1,0 +1,14 @@
+{
+  "Id": 1,
+  "Name": "Vedara",
+  "Kind": "Plural devotional tradition",
+  "Effects": "Grow+30 Hap+30",
+  "Ai": "Eco+30 Dip+20 Opn+20",
+  "Affinity": {
+    "Ecologist": 3,
+    "Communal": 2,
+    "Expansionist": 1
+  },
+  "Blurb": "Life returns in new forms. Each generation inherits unfinished obligations.",
+  "Lore": "Families on the first generation ships preserved different songs and names for the divine. Vedara accepts many paths through a cycle of rebirth. Its most important vow is to leave a living thing in better health than one found it. At the turning of the local year, households open their gardens to strangers and exchange cuttings that may have travelled farther than any member of the family."
+}

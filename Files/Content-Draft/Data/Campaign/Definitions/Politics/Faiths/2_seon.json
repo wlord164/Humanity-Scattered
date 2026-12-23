@@ -1,0 +1,14 @@
+{
+  "Id": 2,
+  "Name": "Seon",
+  "Kind": "Contemplative tradition",
+  "Effects": "Stab+30 WarEx-30",
+  "Ai": "Cau+30 Dip+30 Hos-30",
+  "Affinity": {
+    "Conciliatory": 3,
+    "Ecologist": 1,
+    "Communal": 1
+  },
+  "Blurb": "Clarity begins with attention to suffering and the habits that prolong it.",
+  "Lore": "The first retreat houses were quiet compartments beside the ship hospitals. Their teachers held that a person is a changing collection of relationships and habits. Before taking vows, a student spends a year caring for people outside their own household. Some houses now teach that a simulated mind deserves the same care. Others question whether a convincing account of pain is enough."
+}

@@ -1,0 +1,14 @@
+{
+  "Id": 3,
+  "Name": "Orani",
+  "Kind": "Ancestral devotion",
+  "Effects": "Hap+40 Opin+10",
+  "Ai": "Dip+40 Eco+20 Opn+30",
+  "Affinity": {
+    "Communal": 3,
+    "Cosmopolitan": 2,
+    "Ecologist": 1
+  },
+  "Blurb": "The living owe hospitality to strangers and remembrance to the departed.",
+  "Lore": "Orani holds that the dead remain partners in the affairs of a household. Its travelling custodians carry praise songs, migrations and contested family histories between colonies. At a public naming, an infant is welcomed by birth relatives and by a second household that promises refuge. An adopted child inherits the same obligations and standing."
+}

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Humanity Scattered • Founding desk</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#020303;--fg:#e1ebe6;--muted:#9eaca8;--line:#29312f;--bright:#acffd4}
+body{margin:0;color:var(--fg);font:14px/1.45 'Cascadia Mono',Consolas,monospace;background:radial-gradient(ellipse at 14% 0%,#11201a55,transparent 42%),#020303;min-height:100vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0001 3px 4px);z-index:5}
+main{max-width:1550px;margin:auto;padding:26px clamp(16px,3vw,56px)}
+header,.row,.bar,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding-bottom:22px;border-bottom:1px solid var(--line)}header svg{filter:drop-shadow(0 0 10px #bfffdc60);width:79px}
+#word svg{width:100%}#word{width:min(410px,66vw);display:block;margin:5px 0;filter:drop-shadow(0 0 7px #dbffe840)}
+small,.minor,label,.sub{color:var(--muted);font-size:12px}
+.minor,.tag,.title{letter-spacing:1.5px;text-transform:uppercase}.tag{color:var(--bright);font-size:11px;border:1px solid #416556;padding:6px 10px;margin-left:auto}
+h1{font:500 clamp(21px,2vw,30px)/1.2 'Segoe UI',sans-serif;margin:0}h2{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 18px;color:var(--bright);font-weight:500}
+.bar{justify-content:space-between;padding:22px 0}
+button,input,select{font:inherit;border:1px solid var(--line);background:#090e0c;color:var(--fg);padding:9px;border-radius:2px;min-width:0}
+button,select,input[type=color]{cursor:pointer}button:hover,select:hover,button.on{background:#12231b;border-color:#85d6aa;color:var(--bright)}
+:focus-visible{outline:2px solid #f4d36a;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(225px,23fr) minmax(375px,40fr) minmax(300px,34fr);gap:18px}
+section,aside{border:1px solid var(--line);background:#060907;padding:20px;min-width:0}
+#list{display:grid;gap:5px}#list button{display:flex;text-align:left;align-items:center;gap:12px;width:100%;padding:12px 9px;font-size:13px;line-height:1.32}
+#list svg{flex:0 0 45px;width:45px;border:1px solid #ffffff21}
+#list small{display:block;margin-top:5px;color:#95aaa0;font-size:11px}
+#flag{padding:20px 9%;background:radial-gradient(#1d2422 1px,transparent 1px) 0 0/10px 10px,#020303;border:1px solid #222925;margin-bottom:15px}
+#flag svg{display:block;width:100%;max-height:255px;margin:auto;filter:drop-shadow(0 8px 10px #000)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;margin:0 0 12px}select,input{display:block;width:100%;margin-top:5px;color:var(--fg);font-size:14px}
+#palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+input[type=color]{height:35px;padding:2px}
+#marks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:9px 0 14px}
+#marks button{padding:5px;display:grid;place-items:center;aspect-ratio:1.25}
+#marks svg{width:75%;max-width:44px}
+#marks span{font-size:20px}.summary{border-top:1px solid var(--line);padding-top:15px;margin-top:17px}
+p{font:14px/1.48 'Segoe UI',sans-serif;color:#c3d1cc;margin:6px 0 13px}
+strong{font-weight:500;color:var(--bright)}.muted{color:#a8b7b1}.action{background:#bcf8d7;color:#08100d;border-color:#bcf8d7}
+footer{justify-content:space-between;padding:19px 0}#warning{color:#ffd58c;margin:7px 0}#baseline{margin-top:15px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}#list{grid-template-columns:repeat(4,1fr)}#list small{display:none}#list button{padding:7px;font-size:12px}#list svg{flex-basis:35px}#baseline{display:none}}
+@media(max-width:760px){.grid{grid-template-columns:100%}#list{grid-template-columns:1fr 1fr}header .tag{margin:0}header svg{width:53px}header{gap:10px}#word{width:min(60vw,340px)}section,aside{padding:14px}.two{grid-template-columns:1fr 1fr}#marks{grid-template-columns:repeat(4,1fr)}#list button{flex-direction:column;align-items:start}#list svg{flex-basis:auto}header small{font-size:10px}}
+#flag{padding:10px;position:relative;touch-action:none;user-select:none}#flag [data-layer]{cursor:grab}
+#flag [data-scale]{cursor:nwse-resize}#flag svg{overflow:hidden;max-height:290px}
+#list button{overflow-wrap:anywhere}#list svg{max-height:45px}h1{overflow-wrap:anywhere}
+#tools,.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#tools button{font-size:12px;padding:6px 1px}#controls{margin:10px 0}#controls input{width:auto;margin:0}#controls label{display:flex;align-items:center;margin:0;gap:5px}
+#selection{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+#selection select{flex:1}#file{display:none}.four input{padding:6px}
+#palette label{margin-bottom:4px}#marks{max-height:244px;overflow-y:auto;padding-right:6px}details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}summary{cursor:pointer;color:var(--bright)}
+@media(min-width:1101px){aside,section:nth-child(3){align-self:start}}
+#face{width:100px;height:100px;display:block;object-fit:cover}#official{margin-bottom:16px}#official div{flex:1;min-width:110px}#official strong{font-size:18px}
+#list{max-height:860px;overflow:auto;scrollbar-color:#416556 #080a0a;padding-right:5px;margin-top:10px}#list button[hidden]{display:none}#list svg{flex-basis:56px}#list small{font-size:12px}.tag{text-decoration:none}
+@media(max-width:1100px){#list{max-height:155px}#list svg{flex-basis:34px}}@media(max-width:760px){#list{max-height:204px}}
+#picker{background:#060b0a;border:1px solid #568574;padding:22px;width:min(1350px,96vw);height:min(960px,93dvh);color:#edf5f1}
+#picker[open]{display:flex;flex-direction:column;gap:12px}#picker::backdrop{background:#000c}#symbolFind{width:min(480px,100%);font-size:15px}
+#tabs{display:flex;flex-wrap:wrap;gap:5px;max-height:21vh;overflow-y:auto;flex-shrink:0}#tabs button{padding:7px 10px;font-size:13px}#tabs [aria-selected=true]{color:#071611;background:#bcf8d7}
+#picker #marks{margin:0;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));max-height:none;overflow:auto;align-content:start;min-height:0;flex:1;scrollbar-color:#66a78a #090e0c}
+#picker #marks button{aspect-ratio:auto;gap:7px;grid-template-rows:87px auto;min-height:150px;padding:10px 6px;background:#101c20;color:#ffdb7b}#picker #marks button:hover,#picker #marks button.on{background:#253936;border-color:#bfffd9}
+#picker #marks svg{width:90px;max-width:90px;max-height:90px}#picker #marks span{font:14px/1.22 'Segoe UI',sans-serif;color:#f0f5f4;overflow-wrap:anywhere}
+#picker #marks button[hidden]{display:none}#picker #marks button:focus-visible{outline-offset:-3px}#picker #marks .none{font-size:30px}#picker .row{gap:5px}
+@media(max-width:570px){#picker{padding:10px}#picker #marks{grid-template-columns:repeat(2,1fr)}#tabs button{font-size:12px;padding:6px}}
+</style></head>
+<body><main>
+<header><div id="logo"></div><div><div id="word"></div><small>ORION &nbsp; / &nbsp; TOTAL OVERHAUL CONCEPT</small></div><a class="tag" href="Gallery.html">Leaders &amp; flags ↗</a></header>
+<div class="bar"><div><div class="minor" id="serial"></div><h1 id="headline"></h1></div><button id="reset">↺ Reset this nation</button></div>
+<div class="grid">
+<aside><h2>01 / Human nations</h2><input type="search" id="find" placeholder="Find nation or ideology" aria-label="Find a nation or ideology"><div id="list"></div><p id="baseline" class="muted">Try a founding charter, then change any choice. Each nation's draft stays here until you close or reload the page.</p></aside>
+<section><h2>02 / National flag</h2><div id="flag"></div>
+<div class="two"><label>Shape<select id="cut"></select></label><label>Width ÷ height<input type="number" step=".05" id="ratio"></label></div><div class="two"><label>Field design<select id="layout"></select></label><label>Move emblem to<select id="place"></select></label></div>
+<div id="palette"></div><div id="selection"><select id="layer" aria-label="Active layer"></select><button id="duplicate">+ Layer</button></div>
+<div id="tools"><button id="down">Lower</button><button id="up">Raise</button><button id="remove">Remove</button><button id="import">Import</button></div>
+<input type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp" id="file">
+<div class="row" id="controls"><label><input id="snap" type="checkbox" checked>Snap</label><label><input id="grid" type="checkbox">Grid</label><small>Hold Alt for free movement</small></div>
+<div class="four"><label>X %<input type="number" id="x" step="any"></label><label>Y %<input type="number" id="y" step="any"></label><label>Size %<input type="number" id="size" step="any"></label><label>Angle °<input type="number" id="rot" step="any"></label></div>
+<div class="sub">Emblem &nbsp; / &nbsp; <strong id="markTitle"></strong></div><div class="row" style="margin-bottom:10px"><button id="browse" class="action">Browse symbols</button><small id="countMarks"></small></div>
+<dialog id="picker" aria-label="Symbol library">
+<div class="row"><h2 style="margin:0">HS / Symbol Library</h2><button id="done" style="margin-left:auto">Close ×</button></div>
+<div class="row"><input type="search" id="symbolFind" placeholder="Search every tab by name, ideology or symbol" aria-label="Search all symbols"><small id="results" role="status"></small></div>
+<div id="tabs" role="tablist" aria-label="Symbol categories"></div>
+<div id="marks" role="tabpanel"></div>
+<small>Choose a symbol for the active layer. To keep the previous symbol, close and choose + Layer first.</small>
+</dialog><small><a href="Icon-Credits.md" target="_blank" style="color:inherit">Icon credits • CC BY 3.0</a></small>
+<div class="row"><button class="action" id="save">Export flag ↓ SVG</button><button id="invert">Swap field colours</button></div>
+<div id="warning" role="status"></div><div class="summary"><div class="minor">Founding history</div><p id="story"></p></div>
+</section>
+<section><h2>03 / Founding charter</h2><div class="row" id="official"><a id="fullpic" target="_blank" rel="noopener"><img id="face" alt="Leader"></a><div><div id="office" class="minor"></div><strong id="person"></strong><div id="school" class="sub"></div></div></div><label>Leader portrait<select id="portrait"></select></label><label>Leader name<input id="ruler"></label><label>Office title<input id="title"></label><label>State name<input id="nation"></label>
+<label>Political tradition<select id="idea"></select></label>
+<div class="two"><label>Territorial structure<select id="structure"></select></label><label>Public authority<select id="power"></select></label></div>
+<label>Ownership<select id="owner"></select></label><label>Economic coordination<select id="market"></select></label>
+<label>Foreign policy<select id="policy"></select></label>
+<label>Population worldview<select id="belief"></select></label><label>State and belief<select id="church"><option>Secular government</option><option>Established tradition</option><option>Equal recognition</option><option>Regional autonomy</option></select></label><p id="belieftext"></p><details><summary>How to edit</summary><p>Drag an emblem to move it. Drag its corner to resize it. Snap aligns with the edges, centre, grid and other emblem centres. Use the fields for exact values. Choose any emblem from any nation or ideology. Select + Layer to duplicate and then choose another symbol. Import adds your own SVG, PNG, WebP or JPEG in its original colours.</p><p>All combinations are open. The founding history stays with the original nation. Portraits, offices and personal names are independent. Effects and dilemmas illustrate design ideas. Export saves the flag only.</p></details><div class="summary" aria-live="polite"><div class="minor">Proposed effects</div><p id="effects"></p><strong id="issueTitle"></strong><p id="issue"></p></div>
+</section></div>
+<footer><small>Offline design study &nbsp; / &nbsp; No game connection or save changes</small><small>50 human nations &nbsp; · &nbsp; Free combinations &nbsp; · &nbsp; Custom flags</small></footer>
+</main>
+<script src="Insignia.js"></script><script src="Heraldry.js"></script><script>
+const $=id=>document.getElementById(id);
+const letters={H:'1111111'.split('').map((v,i)=>i===3?'11111':'10001'),S:['11111','10000','10000','11111','00001','00001','11111'],U:['10001','10001','10001','10001','10001','10001','11111'],M:['10001','11011','10101','10101','10001','10001','10001'],A:['01110','10001','10001','11111','10001','10001','10001'],N:['10001','11001','11001','10101','10011','10011','10001'],I:['11111','00100','00100','00100','00100','00100','11111'],T:['11111','00100','00100','00100','00100','00100','00100'],Y:['10001','10001','01010','00100','00100','00100','00100'],C:['11111','10000','10000','10000','10000','10000','11111'],E:['11111','10000','10000','11110','10000','10000','11111'],R:['11110','10001','10001','11110','10100','10010','10001'],D:['11110','10001','10001','10001','10001','10001','11110']};
+function pixel(s){return '<svg viewBox="0 0 '+(6*s.length-1)+' 7" role="img" aria-label="'+s+'" fill="#dbffeb" shape-rendering="crispEdges">'+[...s].map((l,i)=>(letters[l]||[]).map((line,y)=>[...line].map((c,x)=>c==='1'?'<rect x="'+(i*6+x)+'" y="'+y+'" width="1" height="1"/>':'').join('')).join('')).join('')+'</svg>'}
+$('logo').innerHTML=pixel('HS');$('word').innerHTML=pixel('HUMANITY SCATTERED');
+const opts={
+idea:['Congress socialism','Parliamentary socialism','Cooperativism','Liberal republicanism','Constitutional royalism','Civic technocracy','Charter capitalism','Agrarian mutualism','Theocracy','Dynastic monarchy','Revolutionary socialism','Fascism'],
+structure:['Federation','Unitary state','Confederation'],
+power:['Party congress','Parliament','Delegate council','Presidency','Crown','Directorate','Board of trustees','Clerical council','State command'],
+owner:['Public ownership','Mixed ownership','Worker cooperatives','Private ownership','Community land trusts'],
+market:['Central planning','Negotiated plans','Regulated markets','Open markets','Local exchange'],
+policy:['International solidarity','Collective defence','Armed neutrality','Trade integration','Scientific exchange','Non-intervention'],
+layout:['Solid','Horizontal bands','Vertical bands','Hoist triangle','Triple fly','Diagonal','Central stripe','Canton','Pale and bars','Rising chevron','Striped triangle','Broad pale','Three rivers','Broad centre band','Hoist and fly','Bordered field','Diamond field','Twin hoist rules','Pall','Lower bands'],
+place:['Centre','Hoist','Upper hoist','Fly']};
+for(const [id,values] of Object.entries(opts))values.forEach((v,i)=>$(id).add(new Option(v,i)));
+const people=[["Mira Valen","Union of Socialist Republics","First Secretary","Federal congress socialism"],["Amara Bako","Socialist Republic of Altair","Prime Minister","Parliamentary socialism"],["Tomas Ibarra","Workers’ Commonwealth of Portus","Federal Speaker","Guild cooperativism"],["Luis Navarro","Federal Republic of Vega","President","Presidential liberalism"],["Elowen IV","Kingdom of Aurelia","Queen","Federal constitutional monarchy"],["Hana Eom","Republic of Keid","Chief Director","Planned technocracy"],["Rohan Sen","Mercantile Republic of Spica","First Minister","Shareholder capitalism"],["Aino Ranta","Free Communes of Viridia","Convenor","Agrarian mutualism"],["Samir Qadir","Commonwealth of Alhena","Custodian","Clerical protectorate"],["Ilyana Serat","Ecclesiastical Republic of Lucerna","Primate","Synodal theocracy"],["Thao Minh","Monastic Republic of Ananda","Elder","Monastic communalism"],["Esra Temir","Federal Republic of Mizan","First Jurist","Religious constitutionalism"],["Malek Aram","Holy See of Caelum","Patriarch","Centralized theocracy"],["Solomon Adey","Covenant Republic of Fides","Prelate","Clerical federalism"],["Indira Basu","Sacred Union of Anila","Keeper","Ecological theocracy"],["Tarek Darzi","Imamate of Suhail","Imam","Juristic theocracy"],["Kwame Ado III","Kingdom of Regulus","King","Constitutional monarchy"],["Meilin Zhen","Empire of Tianyuan","Empress","Absolutism"],["Nadir VII","Sultanate of Zafir","Sultan","Dynastic federal monarchy"],["Ines II","Kingdom of Bellatrix","Queen","Parliamentary monarchy"],["Maksim IV","Grand Duchy of Corvinia","Grand Duke","Ducal absolutism"],["Asha Rao","Federated Kingdoms of Amara","Maharani","Reformist monarchism"],["Teva Ariki","Kingdom of Canopus","King","Confederal monarchy"],["Freja Alin","Kingdom of Polaris","Regent","Constitutional regency"],["Leon Ortez","People’s Republic of Antares","Chairman","State socialism"],["Zuri Kamau","Revolutionary Republic of Rigel","President","Revolutionary socialism"],["Anik Dorje","Socialist Federation of Procyon","General Secretary","Federal congress socialism"],["Clara Weiss","Council Republic of Concordia","Council President","Council socialism"],["Rafael Mendes","Free Communes of Libertas","First Delegate","Libertarian cooperativism"],["Dalia Serin","People’s Democratic Republic of Hadar","Marshal","Revolutionary military socialism"],["Yusuf Rahal","United Syndicates of Fornax","General Secretary","Syndicalism"],["Nika Petrov","Federation of Workers’ Republics","First Secretary","Federal state socialism"],["Vittor Sarno","National State of Invicta","First Consul","Corporatist fascism"],["Astrid Kern","National Union of Castor","First Secretary","National syndicalist fascism"],["Bran Holt","Greater Arcturian State","Chancellor","Totalitarian fascism"],["Keiji Sato","Empire of Hikari","Imperial Marshal","Militarist ultranationalism"],["Iria Vaz","Corporative Republic of Aquila","President","Corporate fascism"],["Anton Varga","National Directorate of Achernar","State Protector","Security-state fascism"],["Sylvie Renard","Federal Republic of Capella","President","Federal liberalism"],["Hamid Noor","Republic of Mirzam","Prime Minister","Parliamentary liberalism"],["Marta Solis","United Provinces of Novalis","President","Social liberalism"],["Isaac Nwosu","Republic of Alnair","Prime Minister","Market liberalism"],["Alma Tuomi","Boreal Confederation","Speaker","Confederal republicanism"],["Kiran Shah","United Cantons of Argentum","Governor","Financial oligarchy"],["Matias Stern","Federal Republic of Minerva","Federal Chancellor","Academic technocracy"],["Farah Yazdi","Republic of Mehr","President","Civic technocracy"],["Lian Zhou","Federal Union of Lumen","Chairman","Federal technocracy"],["Binta Diallo","Commonwealth of Solis","President","Commercial republicanism"],["Oskar Venn","Free Republic of Deneb","First Senator","Merchant oligarchy"],["Lea Tane","Commonwealth of Pelagus","Prime Minister","Parliamentary republicanism"]];
+const faiths=[["Mithaq","One God binds strangers to one another through the duty of shelter."],["Vedara","Life returns in new forms. Each generation inherits unfinished obligations."],["Seon","Clarity begins with attention to suffering and the habits that prolong it."],["Orani","The living owe hospitality to strangers and remembrance to the departed."],["Atarism","Truth and deceit are forces strengthened by ordinary human choices."],["Lianism","Public authority rests on reciprocal duties between generations."],["Atheism","No belief in gods. Public institutions can be organized without a religious test."]], founders=[6,0,5,7,0,6,7,1,0,0,2,0,0,3,1,0,3,5,0,4,0,1,3,5,6,7,2,6,7,0,0,6,7,4,5,5,4,6,7,0,3,1,7,7,6,4,6,3,7,5];
+const rows=[["000000","0 2 cc1024 72172c ffb900 ffd34e 0 16 25 34","Eleven republics pooled their oxygen refineries when a private supply fleet failed. Their emergency commission now drafts a five-year plan for the Federal Party Congress."],["101111","12 1.67 006752 ffffff 083867 fac52d 11 50 50 33","Flood defences brought three elected valley assemblies together. Public utilities and independent workshops now negotiate one investment budget."],["222223","10 2 103e79 ffffff d51f31 ffffff 31 16 50 33","Dockworkers bought the abandoned transit stations one berth at a time. Every port sends one delegate regardless of cargo volume."],["313124","13 1.6 184889 ffffff e33332 e7ad22 3 50 50 36","The first observatory defined the local calendar. Its archives became a rallying point for elected government and universal schooling."],["404122","15 1.75 3b1966 ffbf30 3b1966 ffbf30 4 50 49 52","Six valleys kept a hereditary arbiter to settle water disputes. Provincial assemblies still vote the budget and can refuse a royal levy."],["515004","11 1.65 00656b f5f5eb 143754 103755 5 50 50 51","Navigator schools inherited a failing climate grid. Their engineers publish every repair order. They have yet to publish a succession schedule."],["616333","14 2 0b2448 f2f1da ed8521 ffffff 32 18 50 35","A convoy insurer paid rescue crews in voting shares. Its shareholders control the relay chain and residents without contracts want a vote."],["722445","16 1.65 075b43 ffffff e8b632 075b43 30 50 50 42","Seed banks carried across the dark still belong to the villages that saved them. The land cannot be sold. New families earn a plot by working a harvest."],["817112","17 1.8 103e66 f4e8cb e2b144 f9dc90 36 55 50 51","An order of travelling judges kept the peace between scattered cistern towns. Its descendants now oversee the water courts."],["817211","2 1.5 501937 fdf3dd 501937 501937 36 50 50 38","Local parishes once voted on who would maintain the emergency transmitters. Those votes gradually became a constitution."],["817245","13 1.6 c74522 fbe5b0 8b221f 902419 38 50 50 32","Houses of contemplation held farmland in trust for families placed in suspended animation. The first sleepers are waking."],["807124","19 2 06695f ffffff f8c041 ffffff 36 44 38 38","After a century of contradictory navigation rulings, the provinces founded a court with authority over every pilot guild."],["817005","11 1.6 651b36 eed5a1 952442 85203b 28 50 50 53","Refugees built their sanctuary inside a disused observatory. Its custodians still open every public hearing by reading a passenger name."],["807011","1 1.5 26394a ffffff ad4425 163849 39 50 50 24","Monasteries mapped the highland aquifers and became guarantors of village loans. A new canal is testing that settlement."],["827415","15 1.5 d7601e ffcd4b 862442 ffffff 37 50 50 58","The first agreement among the floating towns recognized a river as a legal party. Its elected guardian can delay new diversions."],["817123","14 1.8 123e80 f7eac6 2a8a89 ffffff 36 18 50 36","The scholars who copied the first legal code trained a generation of merchants. Port tolls still pay for free schooling."],["414121","12 1.65 05503b ffffff eec441 06192c 52 50 50 32","A succession pact between rival metalworking houses ended a blockade. The reigning house must foster children of both rivals."],["914002","0 1.5 005047 003535 d9981d fbc746 32 50 50 58","A seal cut from the colony’s first ceramic heat shield passes to each sovereign. The archives keep the history of every time it cracked."],["904133","17 2 103453 f6b631 ba1d26 f9d579 4 57 50 49","The travelling court changes planets every six years. New railways and hospitals tend to follow it."],["404121","13 1.6 b71739 ffffff b71739 b71739 4 50 50 37","The crown survived a strike by giving each island a permanent vote on taxation. The small islands guard that bargain."],["914102","1 1.5 133a79 ffffff e0a92b 153365 43 50 50 26","The court founded its authority on control of the winter depots. A new equatorial port has broken that monopoly."],["404124","18 1.8 164a62 f9cb40 0d7759 ffffff 49 24 50 33","A line of rulers secured peace by donating a third of royal income to free technical colleges. The graduates now want a chamber of their own."],["424211","3 1.7 006c87 092849 b62432 ffffff 16 21 50 37","Each island sent a canoe to rescue a stranded orbital crew. Their captains appointed one royal navigator to settle future disputes."],["404125","15 2 123963 ffffff 213f61 ffffff 53 50 50 45","A vanished expedition left the throne in trust. A family of regents has governed in the missing sovereign’s name for a century."],["010000","19 2 b91724 fbc32f 7f0e20 ffd14a 18 18 34 37","Foundry committees took control after the copper combine abandoned its deep mines. A new safety law is dividing the committees."],["1018010","10 1.6 086046 ffffff 101f25 f6ce34 8 19 50 34","A coalition of former insurgents governs through an interim command. The date of the first civilian election has slipped twice."],["000004","12 1.5 95172a ffffff 1b4586 f0c445 8 50 50 26","Highland districts built freight lifts together. The party congress assigns scarce lift capacity in a public annual vote."],["102210","11 2 a2102a fdf6e6 191c28 9b1223 19 50 50 48","Factory councils inherited a treasury with more debt than cash. Dividend bonds gave every household a stake in reconstruction."],["222210","5 1.6 bb1831 10161e fff3d9 fff3d9 24 23 34 33","Transit workers and nurses founded the communes during a general strike. Their common emergency fund has never been dissolved."],["1018011","3 2 063d42 101c29 c61d2f ffffff 50 17 50 37","An elected convention put the defence budget under a marshal after an invasion. The border is quiet again."],["202210","1 1.6 932033 ffffff 074939 13332e 7 50 50 25","Workshop unions won representation by keeping the irrigation pumps alive. Tenant farmers now want their own delegation."],["000001","0 1.8 b7152a a0192b b7152a ffd14a 24 17 26 30","Three republics combined their rail corridors into a common industrial plan. A fourth wants membership and debt relief."],["1118121","15 1.6 181921 d2212a 191924 ffffff 25 50 50 54","The consulate dissolved the elected chamber during a succession crisis. State syndicates control who can work at the yards."],["1118022","14 1.8 171b22 ffffff 9b192a ffffff 64 19 50 36","Prefects replaced elected governors after a border panic. Underground printers preserve the old municipal registers."],["1118102","12 1.6 8f1424 ffffff 1c1b1d ffffff 25 50 50 27","The single party absorbed local clubs into a compulsory national service. Competing commands now dispute recruitment quotas."],["1118011","0 1.5 f7f3db 242721 b32121 971829 13 50 50 54","A naval command claimed permanent emergency powers when the inner trade route failed. Merchant captains demand the return of civil courts."],["1115323","1 1.8 1e2432 daa831 a41a31 161924 35 50 50 28","The charter grants industrial corporations the seats formerly held by towns. Unlicensed trades have built a parallel exchange."],["1118022","16 1.8 132233 ffffff b41c30 fff7ce 60 50 50 42","The Directorate tied citizenship to security clearances. Every renewal cycle creates a new market for false records."],["303121","2 1.5 006a88 ffffff 005282 006383 16 50 50 37","Island municipalities pooled their coastal defences. The federal courts are deciding whether floating districts qualify for a seat."],["311123","17 1.75 065648 ffffff c4a052 f5e7bd 54 57 50 47","A courier parliament brought the scattered postal settlements together. Today it guarantees every citizen a public communications account."],["303120","13 1.5 722656 ffffff 722656 c48925 13 50 50 36","A constitutional court ended inherited debt contracts. Former bondholders now organize the strongest parliamentary opposition."],["311134","2 2 0d684c ffffff 0d684c 975520 11 50 50 39","A network of independent school boards wrote the republic’s founding law. Their annual examinations double as a national holiday."],["322125","10 2 174e89 ffffff 057788 ffffff 45 16 50 30","The polar towns trade heat credits through a common clearing house. A mild winter can bankrupt a district."],["606333","18 2 542434 efb432 931e37 ffffff 61 17 50 26","A debt union gave the central bank temporary control of three failing cantons. The trustees still disagree on the meaning of temporary."],["505114","11 1.67 15294b ffffff 357e8c 142e54 12 50 50 48","The universities jointly own an accelerator larger than any town. Funding it requires an annual vote by the research compact."],["515004","14 1.5 143760 ffffff 078687 ffffff 5 19 50 37","The architects who repaired the pressure domes won power in a referendum. Their successors must submit every design to public inspection."],["505011","12 1.67 213244 e49841 101b2b ffffff 26 50 50 26","A bridge collapse led the provinces to merge their engineering boards. The network now plans energy, freight and housing together."],["303123","5 1.6 066351 13294e f3b430 ffffff 1 21 30 29","Mobile towns on a slow-turning planet agreed to rotate the presidency with the seasons. Permanent cities challenge the timetable."],["616333","3 1.75 122d51 00777d ffffed 113358 51 19 50 32","The relay owners guaranteed every signatory a berth in wartime. More ships have registered than the league can shelter."],["311124","16 1.75 006888 ffffff 042551 fff7ce 16 50 50 49","Island delegates met aboard the only ocean laboratory. A century later the cabinet still travels from port to port."]];
+function build(row){
+ const i=rows.indexOf(row), [code,style,story]=row;
+ const [idea,structure,power,owner,market,policy]=[+code.slice(0,-5),...code.slice(-5).split('').map(Number)];
+ const [layout,ratio,a,b,c,ink,mark,x,y,size]=style.split(' ');
+ return {nation:people[i][1],portrait:i,ruler:people[i][0],title:people[i][2],belief:founders[i],church:(i>=8&&i<16)?1:0,idea,structure,power,owner,market,policy,layout:+layout,ratio:+ratio,place:4,mark:+mark,colors:[a,b,c,ink].map(x=>'#'+x),story,x:+x,y:+y,size:+size}
+}
+let drafts=rows.map(build),active=0;
+const path=d=>'<path d="'+d+'"/>', disk=(r,x=0,y=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>', ring=(r,w=7)=>'<circle r="'+r+'" fill="none" stroke="currentColor" stroke-width="'+w+'"/>',repeat=(n,s)=>Array.from({length:n},(_,i)=>'<g transform="rotate('+i*360/n+')">'+s+'</g>').join('');
+const star=path('M0 -44 10 -14 42 -14 16 5 26 37 0 18 -26 37 -16 5 -42 -14 -10 -14Z');
+const marks=[
+['Industry & star',repeat(12,path('M-5 -48H5V-37H-5Z'))+ring(38,9)+'<g transform="scale(.63)">'+star+'</g>'],
+['Rising sun',path('M-34 1A34 34 0 0 1 34 1ZM-45 7H45V14H-45ZM-35 20H35V27H-35ZM-24 33H24V40H-24Z')],
+['Solidarity',repeat(3,'<circle cy="-18" r="24" fill="none" stroke="currentColor" stroke-width="8"/>')],
+['Compass',repeat(4,path('M0 -48 9 -9 0 0 -9 -9Z'))+ring(30,5)],
+['Crown',path('M-43 -26 -19 -6 0 -38 19 -6 43 -26 31 18H-31ZM-30 24H30V34H-30Z')],
+['Orbital science',repeat(3,'<ellipse rx="16" ry="45" fill="none" stroke="currentColor" stroke-width="5"/>')+disk(8)],
+['Trade route',path('M-46 -20H10V-36L45 -14 10 8V-8H-46ZM46 20H-10V36L-45 14 -10 -8V8H46Z')],
+['Harvest',path('M-3 46V-16L-12 -32 0 -47 12 -32 3 -16V46Z')+[-21,-1,19].map(y=>'<g transform="translate(0 '+y+')">'+path('M-7 17Q-30 15 -31 -6Q-8 -3 -7 17M7 17Q30 15 31 -6Q8 -3 7 17')+'</g>').join('')],
+['Star',star],['Federal ring',repeat(8,disk(8,0,-36))+disk(12)],
+['Civic torch',path('M-17 3Q-31 -9 -3 -46L-4 -25 13 -38Q8 -30 19 -18Q26 -6 14 3ZM-24 8H24V16H-24ZM-9 21H9L5 45H-5Z')],
+['Open book',path('M-4 -21Q-19 -33 -44 -29V24Q-23 18 -4 31ZM4 -21Q19 -33 44 -29V24Q23 18 4 31Z')],
+['Distant worlds',ring(33)+disk(14)+disk(10,26,-24)],
+['Beacon',repeat(8,path('M-4 -45H4V-23H-4Z'))+disk(15)],
+['Mountain',path('M-48 32 -12 -33 0 -12 15 -25 48 32H30L12 0 -1 13 -12 -5 -31 32Z')],
+['Laurel',[-1,1].map(a=>'<g transform="scale('+a+' 1)">'+[0,1,2,3,4,5].map(i=>'<g transform="rotate('+(16+i*22)+')"><ellipse cx="0" cy="35" rx="9" ry="5" transform="rotate(-25 0 35)"/></g>').join('')+'</g>').join('')],
+['Southern stars',[[0,-31],[0,31],[-29,-3],[29,-10],[12,9]].map(([x,y])=>'<g transform="translate('+x+' '+y+') scale(.26)">'+star+'</g>').join('')],
+['No emblem',''],
+['Hammer and sickle',path('M-9 -44 Q44 -28 40 7 Q35 43 -5 35L-22 29 -40 48 -49 39 -28 20 -34 13 -28 7Q1 36 20 12Q37 -11 -9 -44ZM-43 -17 -16 -42 1 -38 -10 -26 37 24 28 34 -20 -16 -31 -5Z')],
+['Labour rose',path('M-6 45V20Q-40 21 -39 -7L-8 2 -28 -20 -5 -39 17 -35 37 -12 7 9 39 -2Q35 18 2 23V31L23 21Q20 37 2 39V45ZM-3 -21L-13 -15 0 -5 12 -14Z')],
+['Scales of justice',path('M-4 30V-21H-38V-27H-4V-39H4V-27H38V-21H4V30H25V38H-25V30ZM-30 -21 -45 9H-15ZM30 -21 15 9H45Z')],
+['Peace',ring(42)+path('M-4 -42H4V0L34 26 29 32 4 10V44H-4V10L-29 32 -34 26 -4 0Z')],
+['Circled A',ring(38,6)+path('M-33 40 -3 -46H3L33 40H24L0 -24 -24 40ZM-38 4H39V11H-38Z')],
+['Republican cap',path('M-38 20 Q-37 -36 2 -36 Q32 -36 42 -9L20 -2 Q10 -19 11 2L25 20ZM-42 25H31V37H-42Z')],
+['Union of workers',path('M-34 -5V-24H-21V-8H-17V-36H-4V-8H0V-40H13V-8H17V-29H30V7L18 21V43H-20V22L-39 6V-1H3V7H-12V13H9V-5Z')],
+['Winged capital',path('M0 -16 9 -5 44 -31 39 -15 12 3 38 -6 32 6 10 13 22 16 0 35 -22 16 -10 13 -32 6 -38 -6 -12 3 -39 -15 -44 -31 -9 -5Z')],
+['Gear',repeat(10,path('M-7 -47H7V-33H-7Z'))+ring(30,14)],
+['Twin sails',path('M-40 33Q-38 -12 1 -46L-5 33ZM4 33L11 -31Q37 -6 42 33ZM-42 38H42L31 45H-31Z')],
+['Gate of exile',path('M-41 39V-10L0 -45 41 -10V39H25V-4L0 -25 -25 -4V39ZM-12 39V0L0 -10 12 0V39Z')],
+['Kindled leaf',path('M0 -47Q25 -13 0 16Q-25 -13 0 -47ZM-43 -16Q-14 -13 -5 26Q-36 23 -43 -16ZM43 -16Q14 -13 5 26Q36 23 43 -16ZM-36 27Q0 41 36 27L25 42H-25Z')],
+['Oak',disk(23,0,-18)+disk(18,-21,0)+disk(18,21,0)+path('M-6 4H6L10 34 30 43H-30L-10 34Z')],
+['Anchor',ringAt()+path('M-4 -17H4V30Q22 26 29 9L17 6 43 -6 39 22 33 15Q24 36 0 45Q-24 36 -33 15L-39 22 -43 -6 -17 6 -29 9Q-22 26 -4 30ZM-21 -12H21V-5H-21Z')],
+['Eight-point star',repeat(8,path('M0 -49 11 -14 0 0 -11 -14Z'))],
+['Diamond',path('M0 -48 38 0 0 48 -38 0ZM0 -30 -23 0 0 30 23 0Z')],
+['Liberty arrows',repeat(3,path('M0 -46 13 -24H4V5H-4V-24H-13Z'))],
+['Civic columns',path('M0 -39 45 -14H-45ZM-36 -9H-23V25H-36ZM-7 -9H7V25H-7ZM23 -9H36V25H23ZM-43 30H43V40H-43Z')]];
+marks.push(
+['Mithaq • shelter',path('M-47 35V-14L-23 -40 0 -16 23 -40 47 -14V35H37V-10L23 -25 7 -8 20 5V35H11V10L0 0 -11 10V35H-20V5L-7 -8 -23 -25 -37 -10V35Z')+disk(6,0,21)],
+['Vedara • vessel',marks[29][1]+path('M-8 46H8L4 50H-4Z')],
+['Seon • horizon',path('M-40 4H40Q32 36 0 36T-40 4ZM-19 -13H42V-5H-19ZM-42 -29H15V-21H-42Z')],
+['Orani • voices',path('M-8 17L-13 -45H13L8 17ZM-16 16L-44 -24H-25L-11 16ZM16 16L44 -24H25L11 16ZM-38 22H38L18 38H-18Z')],
+['Atarism • chamber',path('M-42 -6 -20 18H20L42 -6 26 33H-26ZM-6 10Q-31 -8 -6 -29L-8 -14 8 -44Q34 -12 5 10L6 -8Z')],
+['Lianism • tablets',path('M-41 -40H-4V9H-12V-31H-32V22H-6V31H-41ZM41 40H4V-9H12V31H32V-22H6V-31H41ZM-22 -4H22V4H-22Z')],
+['Atheism • measure',path('M-41 -10Q-27 -48 13 -40V-32Q-20 -40 -33 -6ZM41 10Q27 48 -13 40V32Q20 40 33 6Z')+ring(11,6)],
+['Civic tower',path('M-35 -36H-18V-23H-7V-36H7V-23H18V-36H35V-12L26 -4V30H35V40H-35V30H-26V-4L-35 -12ZM-8 31H8V10Q0 -3 -8 10Z')],
+['Pioneer vessel',path('M0 -49 16 -18 12 9 31 35 6 23 0 46 -6 23 -31 35 -12 9 -16 -18ZM0 -21 -6 0H6Z')],
+['Double summit',path('M-47 28 -16 -35 0 -2 15 -25 47 28ZM-14 -17 -22 1 -14 -3 -5 1ZM15 -8 6 9 15 4 24 9Z')],
+['Plough',path('M-44 -36H-13L19 12 42 -5Q46 42 -5 37L10 22 -19 -26H-44Z')],
+['Rail union',path('M-41 -37H41V-24H15V23H39V37H-39V23H-15V-24H-41Z')],
+['Guild hammer',path('M-41 -27 -13 -41H34V-12H-4L-16 -27ZM-4 -9H12V45H-4Z')],
+['Dawn',path('M-34 22A34 34 0 0 1 34 22ZM-47 29H47V38H-47ZM-4 -39H4V-19H-4ZM-42 -19 -35 -24 -24 -9 -30 -5ZM42 -19 35 -24 24 -9 30 -5Z')],
+['Assembly',repeat(7,disk(7,0,-35))+path('M-15 12V-8L0 -18 15 -8V12Z')],
+['Triple wave',[-21,0,21].map(y=>'<g transform="translate(0 '+y+')">'+path('M-43 -4Q-23 -19 0 -5T43 -4V7Q23 21 0 7T-43 7Z')+'</g>').join('')],
+['Crown of rays',path('M-42 -21 -18 0 -18 -36 0 -8 18 -36 18 0 42 -21 30 21H-30ZM-30 25H30V35H-30Z')],
+['Orbit and star',ring(40,5)+'<g transform="scale(.67)">'+star+'</g>'],
+['Founders',repeat(5,'<g transform="translate(0 -33) scale(.29)">'+star+'</g>')],
+['Member states',repeat(11,'<g transform="translate(0 -40) scale(.19)">'+star+'</g>')],
+['Hammer and grain',path('M-32 -24 -7 -39H39V-15H15V43H2V-15H-12L-17 -24Z')+'<g transform="translate(-28 16) scale(.6)">'+marks[7][1]+'</g>'],
+['Beacon tower',path('M-23 42 -14 -7H14L23 42ZM-19 -14V-29L0 -42 19 -29V-14ZM-45 -23H-27V-14H-45ZM27 -23H45V-14H27Z')],
+['Republican shield',path('M-38 -35H38V10L0 43 -38 10ZM-29 -26V6L0 30 29 6V-26Z')],
+['Hourglass',path('M-34 -41H34V-32H28V-18L7 0 28 18V32H34V41H-34V32H-28V18L-7 0 -28 -18V-32H-34ZM-20 -30V-22L0 -6 20 -22V-30ZM0 7 -18 21H18Z')],
+['Wings',path('M-48 -30 -7 -16 0 -1 7 -16 48 -30 40 -13 14 -5 35 -7 28 5 12 7 23 10 0 29 -23 10 -12 7 -28 5 -35 -7 -14 -5 -40 -13Z')],
+['River',path('M-29 -44Q31 -36 10 -6T29 44Q-31 36 -10 6T-29 -44Z')],
+['Archipelago',disk(13,-25,-19)+disk(9,4,-32)+disk(16,22,-4)+disk(11,-4,11)+disk(8,18,29)],
+['Common table',path('M-47 -14H47V-2H32V31H22V-2H-22V31H-32V-2H-47Z')+disk(8,0,-29)+disk(8,-23,-29)+disk(8,23,-29)],
+['Five towers',path('M-43 32V-7H-31V32ZM-25 32V-23H-12V32ZM-6 32V-39H6V32ZM12 32V-23H25V32ZM31 32V-7H43V32Z')]
+);
+function ringAt(){return '<g transform="translate(0 -30)">'+ring(12,6)+'</g>'}
+const pos=[[150,100,1.42],[62,100,1.02],[64,46,.75],[236,100,1.08]];
+const cuts=['Rectangle','Swallowtail','Triangle pennant','Forked guidon','Rounded fly','Pointed banner','Shield','Double pennant'];
+cuts.forEach((v,i)=>$('cut').add(new Option(v,i)));
+$('place').add(new Option('Free position','4'));
+function init(d){d.cut=0;d.pick=0;d.layers=[{mark:d.mark,x:d.x,y:d.y,size:d.size,rot:0,ink:d.colors[3]}];return d}
+const standards=designStandards(marks);
+function standard(i){const d=init(build(rows[i])),s=standards[i+1];if(s){Object.assign(d,s);d.colors=[...s.colors];init(d)}return d}
+drafts=rows.map((r,i)=>standard(i));
+const act=()=>drafts[active], layer=()=>act().layers[act().pick];
+let guides=[],drag=null;
+function art(d,id='export',editing=false){
+ const [a,b,c]=d.colors;
+ const area=(paint,lines)=>'<path fill="'+paint+'" d="'+lines+'"/>';
+ let patterns=['',area(b,'M0 67H300V134H0Z')+area(c,'M0 134H300V200H0Z'),area(b,'M100 0H200V200H100Z')+area(c,'M200 0H300V200H200Z'),area(b,'M0 100H300V200H0Z')+area(c,'M0 0 140 100 0 200Z'),area(b,'M175 0H204V200H175ZM229 0H244V200H229Z')+area(c,'M269 0H300V200H269Z'),area(b,'M0 200 300 0V200Z')+area(c,'M0 178 267 0H300V22L33 200H0Z'),area(b,'M0 54H300V146H0Z')+area(c,'M0 48H300V54H0ZM0 146H300V152H0Z'),area(b,'M0 150H300V200H0Z')+area(c,'M0 0H128V94H0Z'),area(b,'M0 40H300V66H0ZM0 134H300V160H0Z')+area(c,'M0 0H119V200H0Z'),area(b,'M0 200 150 28 300 200Z')+area(c,'M0 200 150 65 300 200Z')];
+ patterns.push(
+ area(b,'M0 40H300V80H0ZM0 120H300V160H0Z')+area(c,'M0 0 146 100 0 200Z'),
+ area(c,'M225 0H300V200H225Z')+area(b,'M75 0H225V200H75Z'),
+ area(b,'M0 61H300V71H0ZM0 129H300V139H0Z')+area(c,'M0 71H300V129H0Z'),
+ area(c,'M0 150H300V200H0Z')+area(b,'M0 50H300V150H0Z'),
+ area(c,'M107 100H300V200H107Z')+area(b,'M107 0H300V100H107Z'),
+ area(b,'M14 19H286V181H14Z')+area(c,'M21 29H279V171H21Z'),
+ area(b,'M15 100 150 14 285 100 150 186Z')+area(c,'M24 100 150 20 276 100 150 180Z'),
+ area(b,'M24 0H32V200H24Z')+area(c,'M39 0H52V200H39Z'),
+ area(c,'M0 100H300V200H0Z')+area(b,'M0 0H45L157 82H300V118H157L45 200H0L132 100Z'),
+ area(b,'M0 150H300V161H0Z')+area(c,'M0 166H300V200H0Z'));
+ const w=200*d.ratio,sy=2, sx=w/100;
+ const outline=['M0 0H300V200H0Z','M0 0H300L223 100 300 200H0Z','M0 0 300 100 0 200Z','M0 0H300L244 72 194 100 244 128 300 200H0Z','M0 0H200A100 100 0 0 1 200 200H0Z','M0 0H300V140L150 200 0 140Z','M0 0H300V80Q300 172 150 200Q0 172 0 80Z','M0 0H300L150 100 300 200H0L90 100Z'][d.cut];
+ const clip='cut'+id,t='scale('+w/300+' 1)';
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' 200" role="img" aria-label="National flag"><defs><clipPath id="'+clip+'"><path transform="'+t+'" d="'+outline+'"/></clipPath></defs><g clip-path="url(#'+clip+')"><g transform="'+t+'"><rect width="300" height="200" fill="'+a+'"/>'+patterns[d.layout]+'</g>';
+ d.layers.forEach((l,i)=>{svg+='<g transform="translate('+l.x*sx+' '+l.y*sy+') rotate('+l.rot+') scale('+l.size/50+')" color="'+l.ink+'" fill="'+l.ink+'">'+(editing?'<rect data-layer="'+i+'" x="-50" y="-50" width="100" height="100" fill="transparent"/>':'')+'<g pointer-events="none">'+marks[l.mark][1]+'</g></g>'});
+ svg+='</g>';
+ if(editing){
+ const line=(v,isX,style)=>'<path pointer-events="none" d="'+(isX?'M'+v*sx+' 0V200':'M0 '+v*sy+'H'+w)+'" stroke="'+style+'" stroke-width=".8"/>';
+ if($('grid').checked)for(let i=10;i<100;i+=10)svg+=line(i,true,'#ffffff55')+line(i,false,'#ffffff55');
+ guides.forEach(([n,x])=>svg+=line(n,x,'#96ffd4'));
+ const l=d.layers[d.pick],u=l.x*sx,v=l.y*sy,r=l.size;
+ if(l.mark!==17)svg+='<rect x="'+(u-r)+'" y="'+(v-r)+'" width="'+2*r+'" height="'+2*r+'" fill="none" pointer-events="none" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 3"/><rect data-scale="1" x="'+(u+r-5)+'" y="'+(v+r-5)+'" width="10" height="10" fill="#e0fff1" stroke="#132721"/>';
+ }
+ return svg+(d.layers.some(l=>l.mark>=65)?'<desc>Adapted silhouettes from Game-icons.net by Delapouite, Lorc, Skoll, Caro Asercion and Cathelineau. Recoloured and composed for Humanity Scattered. https://creativecommons.org/licenses/by/3.0/ — see Icon-Credits.md</desc>':'')+'</svg>'
+}
+const effects={
+idea:['Regional party branches submit production priorities.','Opposition parties can demand a public review of the budget.','Workplaces nominate economic delegates.','A civil charter protects opposition organizing.','Provinces bargain over reserved royal powers.','Public appointments require professional accreditation.','Charter courts enforce investment rights.','Village assemblies hold a veto over land sales.','Religious assemblies claim a role in interpreting public law.','A ruling family controls senior appointments.','Revolutionary committees press for redistribution.','The ruling movement demands conformity and represses opposition.'],
+structure:['Member republics bargain over the federal budget.','Ministries can redirect resources across provinces.','Members can withhold contributions.'],
+power:['Delegates elect a central committee and confirm its First Secretary.','The cabinet must retain the confidence of parliament.','Local assemblies can recall their delegates.','Voters directly elect the executive.','A dynasty supplies the head of state.','Accredited directors select a chair.','Trustees appoint an executive.','Clerical delegates appoint a presiding minister.','A command council names a chief executive.'],
+owner:['Surpluses return to the public budget.','Public utilities and private firms divide the surplus.','Workforces vote on reinvestment.','Investors retain profits and bear losses.','Land revenue funds local services.'],
+market:['A five-year plan sets output and investment targets.','Ministries and producers negotiate binding targets.','Prices move within public limits.','Prices guide investment.','Local barter limits long-distance specialization.'],
+policy:['Aid can earn a partner at a cost to reserves.','Allies expect a military contribution.','A large reserve deters coercion.','Open routes create import dependence.','Joint research creates obligations.','Foreign crises rarely trigger commitments.']};
+const dilemmas=[
+['The oxygen vote','A refinery failure leaves the outer settlements short. Diverting alloys to pressure tanks delays the shipyard quota. Enforce the plan and risk a walkout, or reopen it and concede a regional amendment?'],
+['The winter allocation','A supplier wants an exemption. Let workers renegotiate targets at the cost of a delay, or impose a settlement and lose their trust?'],
+['The freighter strike','Carriers demand higher fees. Raise the price ceiling or subsidize food deliveries from public reserves?'],
+['The transit monopoly','A single firm buys the last independent relay. Break it up and risk capital flight, or accept higher freight costs?'],
+['The missing harvest','A village cannot meet its grain pledge. Share the seed reserve or suspend its trading rights until next season?']];
+function tradition(i){let d=drafts[i];return d.idea===+rows[i][0].slice(0,-5)?people[i][3]:opts.idea[d.idea]}
+people.forEach(([name,country],i)=>$('portrait').add(new Option(name,i)));
+$('portrait').onchange=e=>{act().portrait=+e.target.value;render()};
+$('find').oninput=e=>{const q=e.target.value.toLocaleLowerCase();[...$('list').children].forEach((b,i)=>b.hidden=![drafts[i].nation,tradition(i),people[i][0],opts.idea[drafts[i].idea]].join(' ').toLocaleLowerCase().includes(q))};
+[...faiths.map(f=>f[0]),'Pluralist society'].forEach((v,i)=>$('belief').add(new Option(v,i)));
+for(let key of ['ruler','title','belief','church'])$(key).oninput=()=>{act()[key]=key==='belief'?+$(key).value:key==='church'?$(key).selectedIndex:$(key).value;render()};
+function render(){
+ const d=drafts[active]; $('headline').textContent=d.nation||'Unnamed state';
+ $('serial').textContent='HUMAN   /   DOSSIER '+String(active+1).padStart(2,'0')+'   OF   50';draw();
+ const n=d.ruler,title=d.title;$('belieftext').textContent=faiths[d.belief]?.[1]||'No single worldview holds a majority.';$('person').textContent=n;$('office').textContent=title;$('school').textContent=tradition(active);
+ const pic='Leaders/HS-'+String(d.portrait+1).padStart(2,'0')+'.png';if($('face').getAttribute('src')!==pic){$('face').src=pic;$('face').alt=n;$('fullpic').href=pic};$('portrait').value=d.portrait;
+ $('markTitle').textContent=marks[layer().mark][0];$('story').textContent=d.story;
+ $('effects').textContent=Object.keys(effects).map(k=>effects[k][d[k]]).join(' ');
+ [$('issueTitle').textContent,$('issue').textContent]=dilemmas[d.market];
+ $('warning').textContent=layer().mark!==17 && d.colors.slice(0,3).includes(layer().ink)?'Check emblem contrast against the field.':'';
+ [...$('marks').children].forEach((b,i)=>{b.classList.toggle('on',i===layer().mark);b.setAttribute('aria-pressed',i===layer().mark)});
+ [...$('list').children].forEach((b,i)=>{let e=drafts[i];b.classList.toggle('on',i===active);b.setAttribute('aria-pressed',i===active);if(i!==active&&b.children.length)return;b.innerHTML=art(e,'mini'+i)+'<span></span>';b.lastChild.textContent=e.nation||'Unnamed state';let label=document.createElement('small');label.textContent=tradition(i);b.lastChild.appendChild(label)});
+}
+function draw(){
+ const d=act(),l=layer();$('flag').innerHTML=art(d,'big',true);
+ for(const k of ['x','y','rot','size'])if(document.activeElement!==$(k)||drag)$(k).value=+l[k].toFixed(3);
+ $('c3').value=l.ink;
+}
+function sync(){
+ const d=act();$('layer').replaceChildren(...d.layers.map((l,i)=>new Option((i+1)+' • '+marks[l.mark][0],i)));$('layer').value=d.pick;$('ratio').value=d.ratio;$('cut').value=d.cut;$('place').value=d.place;
+}
+function select(i){active=i;let d=drafts[i];$('church').selectedIndex=d.church;$('belief').value=d.belief;$('ruler').value=d.ruler;$('title').value=d.title;for(let k of ['nation',...Object.keys(opts)])$(k).value=d[k];d.colors.forEach((v,j)=>$('c'+j).value=v);sync();render()}
+for(const k of ['nation',...Object.keys(opts)])$(k).oninput=()=>{drafts[active][k]=k==='nation'?$(k).value:+$(k).value;if(k==='place'&&act().place<4){const [x,y]=pos[act().place];layer().x=x/3;layer().y=y/2}render()};
+['Field','Secondary','Accent','Emblem'].forEach((name,i)=>{const l=document.createElement('label');l.innerHTML=name+'<input type="color" id="c'+i+'">';$('palette').append(l);$('c'+i).oninput=e=>{drafts[active].colors[i]=e.target.value;if(i===3)layer().ink=e.target.value;render()}});
+drafts.forEach((d,i)=>{let b=document.createElement('button');b.onclick=()=>select(i);$('list').append(b)});
+const picker=$('picker');
+const families=['Socialism','Communism','Syndicalism','Anarchism','Corporatism','Fascism','Radical movements','Monarchy','Republics','Technocracy','National arms','Ideologies','Silhouettes','Foundations'];
+let category='Socialism';
+const buttons=[];
+marks.forEach(([name,m,group],i)=>{
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.dataset.id=i;
+ b.innerHTML=m?'<svg viewBox="-58 -58 116 116" fill="currentColor" aria-hidden="true">'+m+'</svg>':'<span class="none">∅</span>';
+ const cap=document.createElement('span');cap.textContent=name;b.appendChild(cap);
+ b.onclick=()=>{layer().mark=i;sync();render();picker.close();$('flag').scrollIntoView({block:'center'})};buttons.push(b);$('marks').append(b)
+});
+const groupOf=i=>marks[i][2]||'Foundations';
+const aliases={Socialism:'socialist labour workers',Communism:'communist soviet marxist leninist socialist',Syndicalism:'syndicalist socialist union labour',Anarchism:'anarchist libertarian radical',Corporatism:'corporatist guild corporate',Fascism:'fascist ultranationalist authoritarian',Monarchy:'royal monarchist king queen',Republics:'liberal republican democracy democratic',Technocracy:'technocratic science scientist'};
+$('countMarks').textContent=(buttons.length-1)+' symbols, '+families.length+' collections';
+function filterIcons(){
+ const q=$('symbolFind').value.trim().toLowerCase();let count=0;
+ buttons.forEach((b,i)=>{const cat=groupOf(i);const match=q?q.split(/\s+/).every(term=>(marks[i][0]+' '+cat+' '+(aliases[cat]||'')).toLowerCase().includes(term)):category==='All'||cat===category;
+ b.hidden=!match;if(match)count++});
+ [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.cat===(q?'All':category)));
+ $('results').textContent=count+' matches';$('marks').scrollTop=0;
+}
+for(const cat of [...families,'All']){
+ const b=document.createElement('button');b.dataset.cat=cat;b.setAttribute('role','tab');b.setAttribute('aria-controls','marks');
+ b.textContent=cat+' '+(cat==='All'?buttons.length:buttons.filter((v,i)=>groupOf(i)===cat).length);
+ b.onclick=()=>{category=cat;$('symbolFind').value='';filterIcons()};$('tabs').append(b)
+}
+$('symbolFind').oninput=filterIcons;$('browse').onclick=()=>{picker.showModal();filterIcons()};$('done').onclick=()=>picker.close();filterIcons();
+function changeLayer(n){let d=act();d.pick=n;d.place=4;sync();render()}
+$('layer').onchange=e=>changeLayer(+e.target.value);
+$('cut').onchange=e=>{act().cut=+e.target.value;render()};
+$('ratio').onchange=e=>{let v=+e.target.value;if(v>0)act().ratio=v;sync();render()};
+for(let k of ['x','y','size','rot'])$(k).onchange=e=>{let v=+e.target.value;if(Number.isFinite(v)&&(k!=='size'||v>0))layer()[k]=v; e.target.value=layer()[k];act().place=4;sync();render()};
+$('duplicate').onclick=()=>{const d=act();d.layers.push({...layer(),x:layer().x+6,y:layer().y+6});changeLayer(d.layers.length-1)};
+$('remove').onclick=()=>{let d=act();if(d.layers.length===1)layer().mark=17;else d.layers.splice(d.pick,1);changeLayer(Math.min(d.pick,d.layers.length-1))};
+function shift(n){let d=act(),next=d.pick+n;if(!d.layers[next])return;let l=d.layers.splice(d.pick,1)[0];d.layers.splice(next,0,l);changeLayer(next)}
+$('up').onclick=()=>shift(1);$('down').onclick=()=>shift(-1);
+$('grid').onchange=draw;
+$('save').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([art(act())],{type:'image/svg+xml;charset=utf-8'}));
+ a.href=url;a.download='HS-'+String(active+1).padStart(2,'0')+'.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+$('invert').onclick=()=>{const c=act().colors;[c[0],c[1]]=[c[1],c[0]];select(active)};
+$('reset').onclick=()=>{drafts[active]=standard(active);select(active)};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=e=>{let f=e.target.files[0];if(!f||!['image/png','image/svg+xml','image/webp','image/jpeg'].includes(f.type))return;
+const file=new FileReader(),d=act();file.onload=()=>{const img=new Image();img.onerror=()=>{$('warning').textContent='Image could not be read.'};img.onload=()=>{let i=marks.push([f.name,'<image x="-50" y="-50" width="100" height="100" href="'+file.result+'"/>'])-1;d.layers.push({mark:i,x:50,y:50,size:45,rot:0,ink:d.colors[3]});if(act()===d)changeLayer(d.layers.length-1)};img.src=file.result};file.readAsDataURL(f);e.target.value=''};
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform($('flag').firstChild.getScreenCTM().inverse())}
+$('flag').onpointerdown=e=>{let t=e.target.dataset;if(t.layer===undefined&&!t.scale)return;e.preventDefault();const p=point(e);$('flag').setPointerCapture(e.pointerId);if(t.layer!==undefined)changeLayer(+t.layer);drag={p,...layer(),scale:!!t.scale}};
+$('flag').onpointermove=e=>{if(!drag)return;const d=act(),l=layer(),p=point(e),snap=$('snap').checked&&!e.altKey;
+ guides=[];
+ function near(v,x){if(!snap)return v;let radius=l.size/(x?2*d.ratio:2),points=[50,0,100,100/3,200/3,radius,100-radius,...d.layers.filter(q=>q!==l).map(q=>x?q.x:q.y)];if($('grid').checked)points.push(Math.round(v/10)*10);
+ const match=points.sort((a,b)=>Math.abs(a-v)-Math.abs(b-v))[0];let screen=$('flag').firstChild.getScreenCTM();if(Math.abs(match-v)*2*(x?d.ratio:1)*screen.a>7)return v;guides.push([match,x]);return match}
+ if(drag.scale){let v=Math.max(.1,drag.size+(p.x-drag.p.x+p.y-drag.p.y)/2);l.size=snap&&v>=4&&Math.abs(v%5-2.5)>1.3?Math.round(v/5)*5:v}
+ else{l.x=near(drag.x+(p.x-drag.p.x)/(2*d.ratio),true);l.y=near(drag.y+(p.y-drag.p.y)/2,false)}
+ d.place=4;draw()};
+$('flag').onpointerup=$('flag').onpointercancel=$('flag').onlostpointercapture=()=>{if(drag){drag=null;guides=[];sync();render()}};
+let at=Number(location.hash.slice(1))-1;select(drafts[at]?at:0);$('list').scrollTop=$('list').children[active].offsetTop-$('list').children[0].offsetTop;
+</script>
+<script src="Integration/Workshop.js"></script>
+</body></html>
+
+
+

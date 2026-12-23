@@ -1,0 +1,50 @@
+# Build with PowerShell 7 on Windows x64 and the .NET 10 SDK.
+param([Parameter(Mandatory)][string]$Game,[Parameter(Mandatory)][string]$Output,[string]$Compiler)
+$ErrorActionPreference='Stop'
+Set-Location -LiteralPath $PSScriptRoot
+if(Test-Path -LiteralPath $Output){throw 'Choose a new build directory.'}
+if(!(Test-Path "$Game/ORION.exe")){throw 'Pass the ORION game directory to -Game.'}
+if(!$Compiler){
+ $sdk=dotnet --list-sdks|Where-Object {$_ -match '^10\.'}|Select-Object -Last 1
+ if($sdk -notmatch '^(\S+) \[(.+)\]'){throw 'Install the .NET 10 SDK.'}
+ $Compiler="$($Matches[2])/$($Matches[1])/Roslyn/bincore/csc.dll"
+}
+$outDir=[IO.Directory]::CreateDirectory($Output).FullName
+$env:TEMP=$env:TMP=[IO.Directory]::CreateDirectory("$outDir/Temp").FullName
+$env:DOTNET_CLI_HOME="$env:TEMP/cli"
+$env:DOTNET_CLI_TELEMETRY_OPTOUT=1
+$env:DOTNET_NOLOGO=1
+$stage="$outDir/Release"
+$files="$stage/Files"
+$bin="$files/Integration/bin"
+[void][IO.Directory]::CreateDirectory($stage)
+Copy-Item -LiteralPath "$PSScriptRoot/Files" -Destination $stage -Recurse
+Copy-Item -LiteralPath ./Install.cmd,./README.md -Destination $stage
+$runtime=(Get-ChildItem "$Game/DotNetRuntime/shared/Microsoft.NETCore.App/10.*" -Directory|Sort-Object {[version]$_.Name} | Select-Object -Last 1).FullName
+$refs=Get-ChildItem "$runtime/*.dll"|ForEach-Object {try{[void][Reflection.AssemblyName]::GetAssemblyName($_.FullName);"/r:$($_.FullName)"}catch{}}
+$deps=@("/r:$Game/AppDependencies/ChronosSimulationCore.dll","/r:$Game/AppDependencies/Newtonsoft.Json.dll","/r:$Game/Resources/Scripts/Crayon-ScriptCore.dll","/r:$Game/DotNet/Coral.Managed.dll","/r:$bin/Mono.Cecil.dll")
+foreach($tool in 'Setup','Bridge','Weave','Forge'){
+ $dir=if($tool -eq 'Setup'){$stage}else{$bin}
+ dotnet --roll-forward LatestMajor $Compiler /nologo /nostdlib /optimize+ /target:exe /deterministic "/out:$dir/$tool.dll" @refs @deps "$tool.cs"
+ if($LASTEXITCODE){throw "Failed to build $tool"}
+ '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'|Set-Content "$dir/$tool.runtimeconfig.json" -Encoding utf8NoBOM
+}
+$csc="$env:windir/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+& $csc /nologo /optimize+ /codepage:65001 /target:exe "/out:$bin/Cartography.exe" Cartography.cs
+if($LASTEXITCODE){throw 'Cartography build failed'}
+& $csc /nologo /optimize+ /codepage:65001 /platform:x64 /target:winexe "/out:$files/Launcher/Update.exe" Update.cs
+if($LASTEXITCODE){throw 'Launcher updater build failed'}
+$process=Start-Process -FilePath "$files/Launcher/Update.exe" -WorkingDirectory "$files/Launcher" -ArgumentList build -Wait -PassThru -WindowStyle Hidden
+if($process.ExitCode -or !(Test-Path "$files/Launcher/Humanity Scattered.exe")){throw 'Launcher build failed'}
+$items=Get-ChildItem $files -Recurse -File|Sort-Object FullName
+$items|ForEach-Object {
+ $relative=[IO.Path]::GetRelativePath($files,$_.FullName).Replace('\','/')
+ if($relative -match '(^|/)(Play|SteamPath.txt|Cache|Profile|ORION.exe|AssetPack.cap|ChronosSimulationCore.dll|Newtonsoft.Json.dll|.*\.bak|.*\.log|.*\.clayprefab|.*\.claystyle)$'){throw "Forbidden artifact $relative"}
+ (Get-FileHash -LiteralPath $_.FullName).Hash+'  '+$relative
+}|Set-Content "$stage/Files.sha256" -Encoding utf8NoBOM
+$zip="$outDir/Humanity-Scattered-0.1.0-win-x64.zip"
+[IO.Compression.ZipFile]::CreateFromDirectory($stage,$zip,[IO.Compression.CompressionLevel]::Optimal,$false)
+$hash=(Get-FileHash $zip).Hash
+($hash+'  '+[IO.Path]::GetFileName($zip))|Set-Content "$zip.sha256" -Encoding ascii
+Write-Output "$($items.Count) mod files, SHA256 $hash"
+
