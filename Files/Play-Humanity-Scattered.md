@@ -1,4 +1,4 @@
-# Humanity Scattered 0.3.0 · The Living Galaxy
+# Humanity Scattered 0.3.1 · The Living Galaxy
 
 Read the [field manual](Living-Galaxy.md) for surface campaigns, doctrine, the Cabinet and other systems.
 

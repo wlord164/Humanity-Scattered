@@ -1,4 +1,4 @@
-# State and Fleet · Humanity Scattered 0.3.0
+# State and Fleet · Humanity Scattered 0.3.1
 
 Use a new campaign. Keep older campaigns and their matching game copies together. Start with the Union of Socialist Republics to see the oxygen vote early.
 

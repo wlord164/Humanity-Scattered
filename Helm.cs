@@ -24,6 +24,17 @@ public static partial class Navy {
    2=>90,3=>80,4=>70,5=>65,_=>100})/100);
  // A snapshot is the sole bridge to the view. Rendering must not advance
  // a pilot or observe mutable state after the simulation lock is released.
+ // Capture still owns a new, immutable pose table. Remember only the size
+ // of the last visible roster on this session under the same epoch lock.
+ static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ChronosSimulationSession,int[]> poseCounts=new();
+ internal static void ReservePoses(Dictionary<int,ChronosUnitPose> poses,ChronosSimulationSession session,ChronosMotionInterest interest,int budget){
+  if(poseCounts.TryGetValue(session,out var last)&&last[0]==interest.System&&last[1]>16)
+   poses.EnsureCapacity(Math.Min(budget,last[1]));
+ }
+ internal static void RecordPoses(ChronosMotionSnapshot image,ChronosSimulationSession session){
+  if(!poseCounts.TryGetValue(session,out var last)){last=new int[2];poseCounts.Add(session,last);}
+  last[0]=image.Interest.System;last[1]=image.UnitCount;
+ }
  public static ChronosUnitPose Orient(ChronosUnitPose pose,GameState s){
   var injury=Faults(s,pose.Id);
   if(injury!=null&&injury[0]==pose.Generation){

@@ -59,7 +59,7 @@ class Setup {
     }
     static void CheckWorlds(string game){
         var release=JsonNode.Parse(File.ReadAllText(Source+"/Release.json"));
-        if((string)release["version"]!="0.3.0"||(int)release["generator"]!=2||(int)release["saveSchema"]!=14)
+        if((string)release["version"]!="0.3.1"||(int)release["generator"]!=2||(int)release["saveSchema"]!=14)
             throw new Exception("Incompatible release metadata.");
         var worlds=release["worlds"].AsArray();
         var seen=new System.Collections.Generic.HashSet<int>();
@@ -139,7 +139,7 @@ class Setup {
     }
     static int Main(string[] args) {
         try {
-            Console.WriteLine("HUMANITY SCATTERED   /   0.3.0   /   THE LIVING GALAXY   /   Windows x64");
+            Console.WriteLine("HUMANITY SCATTERED   /   0.3.1   /   THE LIVING GALAXY   /   Windows x64");
             if (Directory.Exists(Dest)||File.Exists(Dest))throw new Exception("An installation already exists. Use a fresh folder. Your profile was left intact.");
             if (!Environment.Is64BitProcess)throw new Exception("Install the Windows x64 .NET 10 runtime.");
             string steam=Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam","SteamPath",null) as string;

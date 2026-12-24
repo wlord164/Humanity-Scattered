@@ -289,24 +289,73 @@ public static partial class Navy {
    link>=0&&days<6?SendFood:EnforceBlockade;
   var x=Cabinet(s,o);x[GroundCall]=act;x[LandingPlace]=planet;x[GroundStamp]=s.GameTick;return act;
  }
+ // Readiness, the approach and touchdown are different decisions. A disputed
+ // orbit need not prevent mustering. Commit transports under fire with cover,
+ // or disembark an army that has already made it through to the system.
+ internal static bool AssaultOrbit(bool clear,AiContext c,int hex){
+  if(c.Managed||!c.Player.IsAI)return clear;
+  var s=c.State;short o=c.Pid;
+  for(int p=s.hexStore.FirstPlanetIndex[hex];p>=0&&p<=s.hexStore.LastPlanetIndex[hex];p++){
+   if(s.planetStore.ColonizationStatus[p]!=0||GroundEstimate(s,o,p,0)<0)continue;
+   short d=OccupationRules.PlanetController(s,p);
+   if(d>=0&&d!=o&&AiHelpers.IsAtWar(s,o,d))return true;
+  }
+  return false;
+ }
+ internal static bool CoverApproach(bool clear,AiContext c,int hex,int carrier,int target){
+  if(clear||c.Managed||!c.Player.IsAI)return clear;
+  if(!AssaultOrbit(false,c,target))return false;
+  var s=c.State;short o=c.Pid;
+  int here=s.fleetStore.ReadFleetHex(carrier);
+  if(!s.FleetMembers.TryGetValue(carrier,out var units))return false;
+  bool loaded=false;
+  foreach(int u in units)if(s.unitStore.ReadTroopsCarried(u)>0)loaded=true;
+  if(!loaded)return false;
+  int lead=-1,power=0;
+  foreach(int f in c.World.Fleets(o)){
+   if(s.fleetStore.ReadIsRetreating(f))continue;
+   int location=s.fleetStore.ReadFleetHex(f);
+   int guns=CombatIntel.FleetApproachFirepower(s,f);
+   if(guns<=0)continue;
+   if(location==hex)return true;
+   if(f==carrier||c.World.BusyFleets.Contains(f)||OnScreen(s,o,f)||CombatIntel.FleetInCombat(s,f))continue;
+   if(location!=here&&c.Travel.NextHop(s,o,location,hex)!=hex)continue;
+   var plan=MissionOf(s,f);
+   if(plan!=null&&plan[0]==s.FleetGenerations.GetValueOrDefault(f)&&plan[1]==o&&
+     (plan[Restoring]!=0||plan[ReviewAfter]>s.GameTick))continue;
+   if(guns<power||guns==power&&f>=lead||!s.FleetMembers.TryGetValue(f,out var members))continue;
+   bool available=true;
+   foreach(int u in members)if(c.World.IsBusy(s,u)||s.unitStore.ReadJumpRemainingTicks(u)>0||
+      s.unitStore.ReadType(u)==14||LogisticsSystem.IsFreighterType(s.unitStore.ReadType(u))){available=false;break;}
+   if(available){lead=f;power=guns;}
+  }
+  // The escort must actually arrive. A rejected order cannot open the lane.
+  if(lead>=0){
+   int mark=c.Mark();Sail(c.Commands,o,lead,hex,false,s);
+   if(c.Accepted(mark))c.World.BusyFleets.Add(lead);
+  }
+  return false;
+ }
  internal static void ReviewLanding(CommandSystem cmd,short o,int ship,int p,AiContext c){
   if(c.Managed||!c.Player.IsAI){cmd.TryAddInvadePlanetCommand(o,ship,p);return;}
   var s=c.State;int hex=s.planetStore.HexIndex[p],men=0;
-  for(int id=0;id<s.nextUnitID;id++)if(s.unitStore.Owner[id]==o&&s.unitStore.ReadHex(id)==hex&&s.unitStore.ReadCurrentHealth(id)>0&&s.unitStore.ReadJumpRemainingTicks(id)==0)
+  foreach(int id in c.World.Units(o))if(s.unitStore.ReadType(id)==14&&InvasionRules.CarrierSystem(s,id)==hex&&s.unitStore.ReadCurrentHealth(id)>0&&!InvasionRules.CarrierInTransit(s,id))
    men+=s.unitStore.ReadTroopsCarried(id);
   var r=ShipStores(s,ship);if(r==null)return;
-  int days=Math.Min(r[Bunker]/90,r[Spare]/10)+(ForwardStock(s,o,hex)?[6]??0);
+  int days=Math.Min(r[Bunker]/90,LandingStores(r))+(ForwardStock(s,o,hex)?[6]??0);
   int link=SafeHop(s,o,s.Players[o].HomeHex,hex);
   int task=LandingChoice(s,o,p,men,days,link);
   // A survey charts the surface but need never reveal a garrison. At the
   // next assault window, risk a landing against a reinforced planning
   // reserve. Stagger by world so separate fronts cannot reset one timer.
-  // Native Land has already cleared the orbit, checked war and assembled
+  // Native Land has already checked war and assembled
   // sufficient carriers. Reinforcements can follow an existing beachhead.
   if(task==SurveyFirst&&GroundEstimate(s,o,p,0)>=0){
    bool reinforcing=s.planetStore.InvasionOwner[p]==o;
    int reserve=ExpectedGuard(c,p)+ExpectedMilitia(s.planetStore,p,c);
-   if(reinforcing&&days>=3||((long)s.GameTick+p*7L)%30<12&&LandingRisk(s,o,men,reserve+reserve/2,days))task=LandArmy;
+   int fleet=s.unitStore.ReadFleetId(ship);
+   bool window=fleet>=0&&CombatIntel.FleetInCombat(s,fleet)||((long)s.GameTick+p*7L)%30<12;
+   if(reinforcing&&days>=3||window&&LandingRisk(s,o,men,reserve+reserve/4,days))task=LandArmy;
    else if(days<6&&link>=0)task=SendFood;
    Cabinet(s,o)[GroundCall]=task;
   }

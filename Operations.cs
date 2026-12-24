@@ -64,11 +64,17 @@ public static partial class Navy {
   foreach(var token in words)if(token.StartsWith(key+"=",StringComparison.OrdinalIgnoreCase)&&int.TryParse(token.Substring(key.Length+1),out int n))return Math.Clamp(n,0,max);
   return Math.Clamp(fallback,0,max);
  }
+ // Each simulation worker keeps only scratch arrays between retreat checks.
+ // Never retain a campaign, access snapshot or previous route decision.
+ static readonly System.Threading.ThreadLocal<AiTravelPlanner> exitChecks=new();
  static bool Exit(GameState s,short owner,int fleet,int hex){
   if(s.nextHexID<2||CombatIntel.JumpInhibited(s,hex,owner))return false;
   int home=OperationsNavigationRules.RetreatDestination(s,owner,fleet,hex);
   if(home<0||home>=s.nextHexID||home==hex||!Core.Fleet.FleetHomeBase.Holds(s,owner,home))return false;
-  var route=new AiTravelPlanner();route.Reset(s,owner);return !route.NoWay(s,owner,hex,home);
+  var route=exitChecks.Value??=new AiTravelPlanner();
+  route.Reset(s,owner);
+  try{return !route.NoWay(s,owner,hex,home);}
+  finally{route.Reset(s,owner);route._state=null;}
  }
  static bool Live(GameState s,int f,long[] p){
   if(p[Order]<=0||!s.MilitarySupply.Operations.TryGetValue((int)p[Order],out var o)||o.Phase!=OperationPhase.Active||o.Revision!=p[26])return false;
