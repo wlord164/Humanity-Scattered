@@ -27,6 +27,52 @@ class Setup {
             else File.Copy(file,output,false);
         }
     }
+    static long Measure(string root,System.Collections.Generic.Dictionary<string,string> expected=null){
+        if((File.GetAttributes(root)&FileAttributes.ReparsePoint)!=0)
+            throw new IOException("Use an ordinary folder without links.");
+        long bytes=0;
+        foreach(var file in Directory.EnumerateFileSystemEntries(root)){
+            var attributes=File.GetAttributes(file);
+            if((attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("Linked files are unsupported: "+file);
+            if((attributes&FileAttributes.Directory)!=0){
+                bytes=checked(bytes+Measure(file,expected));
+                continue;
+            }
+            if(expected!=null){
+                string name=Path.GetRelativePath(Source,file).Replace('\\','/');
+                if(!expected.Remove(name,out var digest)||Hash(file)!=digest)
+                    throw new Exception("Damaged or unexpected file: "+name);
+            }
+            bytes=checked(bytes+new FileInfo(file).Length);
+        }
+        return bytes;
+    }
+    static long ValidatePayload(){
+        var expected=new System.Collections.Generic.Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+        foreach(var row in File.ReadLines(Path.Combine(Root,"Files.sha256"))){
+            if(!Regex.IsMatch(row,"^[A-F0-9]{64}  .+$")||!expected.TryAdd(row.Substring(66),row.Substring(0,64)))
+                throw new Exception("Invalid file manifest. Extract again in a fresh folder.");
+        }
+        long size=Measure(Source,expected);
+        if(expected.Count!=0)throw new Exception("Missing file: "+expected.Keys.First());
+        return size;
+    }
+    static void CheckWorlds(string game){
+        var release=JsonNode.Parse(File.ReadAllText(Source+"/Release.json"));
+        if((string)release["version"]!="0.3.0"||(int)release["generator"]!=2||(int)release["saveSchema"]!=14)
+            throw new Exception("Incompatible release metadata.");
+        var worlds=release["worlds"].AsArray();
+        var seen=new System.Collections.Generic.HashSet<int>();
+        foreach(string file in Directory.EnumerateFiles(game+"/Data/Campaign/Definitions/PlanetTypes","*.json")){
+            var type=JsonNode.Parse(File.ReadAllText(file),null,new JsonDocumentOptions{AllowTrailingCommas=true,CommentHandling=JsonCommentHandling.Skip});
+            int id=(int)type["TypeId"];
+            if((uint)id>8||!seen.Add(id)||(int)worlds[id]["id"]!=id||
+               (string)worlds[id]["name"]!=(string)type["DisplayName"]||
+               (bool)worlds[id]["colony"]!=(bool)type["IsColonizable"])
+                throw new Exception("Unsupported ORION world definition: "+Path.GetFileName(file));
+        }
+        if(seen.Count!=9||worlds.Count!=9)throw new Exception("Expected all nine ORION world types.");
+    }
     static void PrepareUI(string game) {
         string target = Stage+"/Integration/Interface/";
         void Edit(string path, Func<string,string> apply) {
@@ -83,6 +129,7 @@ class Setup {
         var p=new ProcessStartInfo(Environment.ProcessPath,"\""+Stage+"/Integration/bin/"+tool+".dll\" "+args){
             WorkingDirectory=Stage,UseShellExecute=false,RedirectStandardOutput=true
         };
+        p.Environment["ORION_SAVE_DIRECTORY"]=Path.Combine(Stage,"Profile");
         using var child=Process.Start(p);
         var result=child.StandardOutput.ReadToEnd();
         child.WaitForExit();
@@ -92,7 +139,7 @@ class Setup {
     }
     static int Main(string[] args) {
         try {
-            Console.WriteLine("HUMANITY SCATTERED   /   0.2.0-foundation.1   /   STATE AND FLEET   /   Windows x64");
+            Console.WriteLine("HUMANITY SCATTERED   /   0.3.0   /   THE LIVING GALAXY   /   Windows x64");
             if (Directory.Exists(Dest)||File.Exists(Dest))throw new Exception("An installation already exists. Use a fresh folder. Your profile was left intact.");
             if (!Environment.Is64BitProcess)throw new Exception("Install the Windows x64 .NET 10 runtime.");
             string steam=Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam","SteamPath",null) as string;
@@ -110,11 +157,10 @@ class Setup {
                 Hash(game+"/AssetPack.cap")!="265D567450ABDE42C77DD4BB4E35E78183FCF9083387476F3431D8A18A9AEB2B" ||
                 Hash(game+"/AppDependencies/ChronosSimulationCore.dll")!="6F6CD9F28FA1E461F163DD5889DC7C3AD86BCCAFB61EDA690C5269D624D0B0DB")
                 throw new Exception("This package requires ORION 0.3.2 (Steam build 27602014).");
-            foreach(string row in File.ReadLines(Root+"/Files.sha256")){
-                var file=row.Substring(66);
-                if(Hash(Path.Combine(Source,file))!=row.Substring(0,64))throw new Exception("Damaged file: "+file);
-            }
-            if(new DriveInfo(Path.GetPathRoot(Root)).AvailableFreeSpace<10L*1024*1024*1024)throw new Exception("Allow 10 GB of free disk space.");
+            CheckWorlds(game);
+            long needed=Math.Max(10L<<30,checked(Measure(game)+ValidatePayload()+(1L<<30)));
+            if(new DriveInfo(Path.GetPathRoot(Root)).AvailableFreeSpace<needed)
+                throw new Exception("Insufficient free space. Allow at least "+Math.Ceiling(needed/1073741824.0)+" GB.");
             Console.WriteLine("Preparing a separate game copy. Steam files and saves stay in place.");
             CopyTree(Source,Stage);
             File.WriteAllText(Stage+"/SteamPath.txt",game);
@@ -124,7 +170,7 @@ class Setup {
             foreach(string file in new[]{"ChronosSimulationCore.dll","Newtonsoft.Json.dll"})
                 File.Copy(Stage+"/Play/AppDependencies/"+file,Stage+"/Integration/bin/"+file);
             Console.WriteLine("Checking all 50 nations and a simulated campaign reload...");
-            var result=Run("Forge","build test vote");
+            var result=Run("Forge","build verify vote");
             if(!result.Contains("Spawned 50 mismatches 0")||!result.Contains("Restored 50 tick"))throw new Exception("Campaign check failed.");
             File.WriteAllText(Stage+"/Profile/LastCheck.txt",result);
             Directory.Move(Stage,Dest);

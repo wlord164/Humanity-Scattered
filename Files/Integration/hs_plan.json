@@ -16,7 +16,7 @@
     "agenda": {
       "kind": "choice",
       "title": "Five-year plan",
-      "text": "The congress can fund one priority for the next sixty months. The districts with the largest orders will have to release staff and materials for the others. Which proposal will you put before the delegates?",
+      "text": "[HS/plan]",
       "fallback": "reserve",
       "choices": [
         {
@@ -85,6 +85,26 @@
           "preview": "No federal quotas this term.",
           "next": "local",
           "effects": []
+        },
+        {
+          "effects": [
+            {
+              "value": 6,
+              "duration_ticks": 3600,
+              "modifier": "AlloyIncomeMonthly",
+              "type": "add_modifier"
+            },
+            {
+              "value": -10,
+              "duration_ticks": 3600,
+              "modifier": "EnergyIncomeMonthly",
+              "type": "add_modifier"
+            }
+          ],
+          "next": "naval",
+          "text": "Fund naval procurement",
+          "preview": "+6 alloys and −10 energy a month. Add one ship to your fleet.",
+          "id": "defence"
         }
       ]
     },
@@ -107,6 +127,11 @@
       "kind": "end",
       "title": "Local discretion",
       "text": "The treasury releases the reserve to district assemblies until the next congress."
+    },
+    "naval": {
+      "text": "The naval yards receive priority. Fleet strength will be reviewed every year.",
+      "title": "Fleet appropriation",
+      "kind": "end"
     }
   }
 }

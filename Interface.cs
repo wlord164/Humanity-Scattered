@@ -149,7 +149,7 @@ internal static class Interface {
         switch(name){
         case "main_menu_overview":n["PadLeft"]=56;n["PadTop"]=102;break;
         case "main_menu_identity":n["HeightValue"]=432;n["WidthValue"]=916;n["ChildGap"]=12;break;
-        case "main_menu_tagline":n["Visible"]=true;n["Text"]="STATE AND FLEET    /    0.2.0-FOUNDATION.1";n["StyleEnabled"]=false;n["FontSize"]=2.5;n["FontPath"]="ui/fonts/IBMPlexMono-SemiBold.ttf";Paint(n,"",Gold);break;
+        case "main_menu_tagline":n["Visible"]=true;n["Text"]="THE LIVING GALAXY    /    0.3.0";n["StyleEnabled"]=false;n["FontSize"]=2.5;n["FontPath"]="ui/fonts/IBMPlexMono-SemiBold.ttf";Paint(n,"",Gold);break;
         case "main_menu_wordmark":n["Text"]="HUMANITY SCATTERED";break;
         case "main_menu_wordmark_rule":n["WidthValue"]=692;n["HeightValue"]=3;n["StyleEnabled"]=false;Paint(n,"Bg",Mint);break;
         case "main_menu_description":n["Visible"]=false;break;
@@ -176,6 +176,75 @@ internal static class Interface {
         case "fleet_overview":Edge(n,Mint,"Left",3);break;
         }
     }
+    static void FieldLayer(JsonNode root){
+        var window=root["Children"][0]["Children"][0];
+        var rows=window["Children"].AsArray();
+        var header=rows[0]["Children"].AsArray();
+        var model=header.First(n=>n["Name"].ToString().Contains("guide_context"));
+        JsonObject Box(string key,int w,int h,bool column,int gap) {
+            var n=Node(0,w,h);n["Name"]="hs_"+key;n["Direction"]=column?1:0;
+            n["ChildGap"]=gap;n["Children"]=new JsonArray();
+            Paint(n,"",key=="ground_staff"?"0B100E":"050906");Paint(n,"Bg","050906");
+            return n;
+        }
+        void Add(JsonNode box,params JsonNode[] cells){foreach(var item in cells)box["Children"].AsArray().Add(item);}
+        JsonObject Button(string key,string label,int w,int h=34) {
+            var b=model.DeepClone().AsObject();
+            b["Id"]=780000000+serial++;b["Name"]="hs_"+key;b["ActionId"]="hs_"+key;
+            b["StyleRole"]="ButtonQuiet";b["Tag"]="tt.ButtonQuiet";b["Text"]=label;
+            b["WidthKind"]=3;b["WidthValue"]=w;b["HeightKind"]=3;b["HeightValue"]=h;
+            b["PadLeft"]=4;b["PadRight"]=4;b["FontSize"]=2.0;return b;
+        }
+        JsonObject Label(string key,string text,string col=Bone,int size=16) {
+            var label=Caption(text,size,col);label["Name"]="hs_"+key;return label;
+        }
+        header.Insert(header.Count-2,Button("theatre","FIELD MAP",132,34));
+        header.Insert(header.Count-2,Button("council","CABINET",126,34));
+        var cabinet=Box("cabinet",0,0,false,32);cabinet["Visible"]=false;
+        cabinet["PadLeft"]=24;cabinet["PadRight"]=16;cabinet["PadTop"]=16;
+        var decisions=Box("decisions",340,0,true,9);var brief=Box("policy",1080,0,true,11);
+        Add(cabinet,decisions,brief);
+        var tabs=Box("tabs",340,42,false,8);
+        Add(tabs,Button("backpage","PREVIOUS",158),Button("nextpage","NEXT",158));
+        Add(decisions,tabs,Label("subject","DIRECTIVES",Gold,18));
+        for(int i=0;i<8;i++)Add(decisions,Button("decision"+i,"ACTION",324,40));
+        var targets=Box("targets",340,44,false,8);
+        Add(targets,Button("prevtarget","< TARGET",158),Button("nexttarget","TARGET >",158));Add(decisions,targets);
+        Add(brief,Label("ministry","CABINET",Mint,24));
+        for(int i=0;i<15;i++)Add(brief,Label("brief"+i," ",i==14?Gold:i==0||i==4||i==7?Mint:Bone,18));
+        var desk=Box("desk",0,0,false,18);desk["Visible"]=false;
+        desk["PadLeft"]=12;desk["PadRight"]=12;desk["PadTop"]=12;
+        var left=Box("cartography",960,0,true,8);var right=Box("ground_staff",490,0,true,8);
+        Add(desk,left,right);
+        var map=Node(4,960,480);map["Name"]="hs_terrain";map["HitTestable"]=true;
+        var numbers=Box("atlas_index",960,34,false,4);
+        for(int i=0;i<14;i++)Add(numbers,Button("site"+i,(i+1).ToString(),64));
+        Add(left,Label("map_title","SURFACE SURVEY",Mint,18),map,numbers,
+            Label("key","MINT +  ours    CORAL -  opposing    BONE  unknown    GOLD  selected    Underline  zone",Muted,15),
+            Label("lines","Solid supply lane    /    dotted trail    /    red break    /    striped contact line",Muted,15));
+        var pick=Box("column",480,35,false,5);
+        for(int k=0;k<4;k++)Add(pick,Button("unit"+k,"GROUP "+(k+1),115));
+        var orders=Box("orders",480,35,false,5);
+        Add(orders,Button("act2","ADVANCE",115),Button("act1","HOLD",115),Button("act3","WITHDRAW",115),Button("act0","DELEGATE",115));
+        var beach=Box("beach",480,35,false,5);
+        Add(beach,Button("act4","SET ZONE",155),Button("drop","LAND",155),Button("act5","RELIEVE",155));
+        var engineer=Box("engineer",480,35,false,5);
+        Add(engineer,Button("act6","REBUILD",155),Button("act7","CUT LINK",155),Button("act8","REPAIR LINK",155));
+        Add(right,Label("intel","RECONNAISSANCE",Gold),Label("ground_owner",""),Label("observed",""),
+            Label("focus","OBJECTIVE",Mint,19),Label("people",""),Label("route",""),Label("works",""),
+            engineer,Label("zone","LANDING ZONE",Mint),beach,Label("store",""),
+            Label("command","FORMATIONS",Mint),pick,Label("column_state",""),Label("journey",""),orders,
+            Label("receipt","",Gold,15),Label("reason","",Gold,15),Label("advice","",Muted,15));
+        // The engine resolves scripted visibility, text and image updates by
+        // ActionId. Captions and containers need it just as buttons do.
+        void Bind(JsonNode node){
+            node["ActionId"]=(string)node["Name"];node["Floating"]=false;node["FloatAnchor"]=-1;
+            if(node["Children"] is JsonArray children)foreach(var child in children)Bind(child);
+        }
+        Bind(cabinet);rows.Insert(2,cabinet);
+        Bind(desk);
+        rows.Insert(2,desk);
+    }
     public static void Apply(string game,string output,bool proof=false){
         serial=1;
         string ui=Path.Combine(output,"UI"),source=Path.Combine(game,"UI");
@@ -190,6 +259,7 @@ internal static class Interface {
             string p="Prefabs/"+Path.GetFileName(file),s=Input(p);
             var json=JsonNode.Parse(s,new JsonNodeOptions(),new JsonDocumentOptions{MaxDepth=256});
             Shape(screen,json["Root"]);
+            if(screen=="GroundInvasion")FieldLayer(json["Root"]);
             File.WriteAllText(Path.Combine(ui,p),json.ToJsonString(new JsonSerializerOptions{MaxDepth=256,WriteIndented=true}));
         }
     }

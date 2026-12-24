@@ -1,6 +1,6 @@
-# State and Fleet • UI development notes
+# The Living Galaxy • Interface
 
-The 0.2 fleet interface targets the 0.3.2 client, Steam build 27602014. Keep the installed private game and the installer sources separate. The same Build.ps1 assembles all mod components. No generated game prefabs or runtime assemblies belong in this tree.
+The 0.3 fleet interface targets the 0.3.2 client, Steam build 27602014. Keep the installed private game and the installer sources separate. The same Build.ps1 assembles all mod components. No generated game prefabs or runtime assemblies belong in this tree.
 
 ## Construction
 

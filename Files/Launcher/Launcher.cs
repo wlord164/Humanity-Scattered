@@ -10,6 +10,8 @@ using System.IO;
 using System.Diagnostics;
 using System.Reflection;
 using System.Collections.Generic;
+[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyFileVersion("0.3.0.0")]
 [assembly: AssemblyTitle("Humanity Scattered")]
 [assembly: AssemblyProduct("Humanity Scattered")]
 [assembly: AssemblyDescription("Humanity Scattered • ORION launcher")]
@@ -101,25 +103,32 @@ class Home:Form {
  void Flight(){
   string path=Path.Combine(Root,"Flight.ini");
   var lines=File.ReadAllLines(path).ToList();
-  using(var dialog=new Form{Text="Humanity Scattered  /  Fleet settings",ClientSize=new Size(650,421),StartPosition=FormStartPosition.CenterParent,BackColor=Color.FromArgb(13,18,17),ForeColor=Color.White,Font=new Font("Consolas",10),FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false}){
+  using(var dialog=new Form{Text="Humanity Scattered  /  Fleet settings",ClientSize=new Size(650,500),StartPosition=FormStartPosition.CenterParent,BackColor=Color.FromArgb(13,18,17),ForeColor=Color.White,Font=new Font("Consolas",10),FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false}){
    dialog.Controls.Add(new Label{Text="FLIGHT CONTROL    /    CAMPAIGN PACE",Left=24,Top=22,Width=600,Height=28,ForeColor=Mint,Font=new Font("Consolas",14,FontStyle.Bold)});
    var choices=new ComboBox{Left=24,Top=65,Width=596,DropDownStyle=ComboBoxStyle.DropDownList};
    choices.Items.AddRange(new object[]{"Original rates","Moderate  /  75% transit speed","Deliberate  /  50% transit speed"});
    int mode=1;int pos=lines.FindIndex(x=>x.StartsWith("Preset="));if(pos>=0)int.TryParse(lines[pos].Substring(7),out mode);
    choices.SelectedIndex=Math.Max(0,Math.Min(2,mode));dialog.Controls.Add(choices);
    dialog.Controls.Add(new Label{Text="                       Original   Moderate  Deliberate\r\n\r\nSystem transit             100%        75%         50%\r\nJump preparation           100%       150%        200%\r\nJump travel                100%       150%        300%\r\nBattery reload             100%       165%        300%",Left=24,Top=112,Width=600,Height=124,Font=new Font("Consolas",12)});
-   dialog.Controls.Add(new Label{Text="All modes use inertia. Calendar speed stays the same.\r\nCustom rates in Flight.ini override the selected preset.\r\nKeep the same settings throughout a campaign.",Left=24,Top=258,Width=600,Height=70,ForeColor=Color.FromArgb(231,199,145)});
-   var apply=new Button{Text="Apply pace",Left=435,Top=350,Width=185,Height=45,BackColor=Mint,ForeColor=Color.Black,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.OK};
-   var guide=new Button{Text="Operations guide",Left=24,Top=350,Width=182,Height=45,FlatStyle=FlatStyle.Flat};
+   dialog.Controls.Add(new Label{Text="Slower combat flight applies at every pace.\r\nCustom rates in Flight.ini override the selected preset.\r\nKeep the same settings throughout a campaign.",Left=24,Top=258,Width=600,Height=70,ForeColor=Color.FromArgb(231,199,145)});
+   int ci=lines.FindIndex(x=>x.StartsWith("Cohesion=")),value=0;
+   if(ci>=0)int.TryParse(lines[ci].Substring(9),out value);
+   dialog.Controls.Add(new Label{Text="ORDERED FORMATIONS  /  AUTO ORDERS",Left=24,Top=335,Width=600,Height=24,ForeColor=Mint});
+   var cohesion=new ComboBox{Left=24,Top=365,Width=596,DropDownStyle=ComboBoxStyle.DropDownList};
+   cohesion.Items.AddRange(new object[]{"Strict  /  maintain stations","Flexible  /  intercept and return","Independent  /  release all pilots in combat"});
+   cohesion.SelectedIndex=Math.Max(0,Math.Min(2,value));dialog.Controls.Add(cohesion);
+   var apply=new Button{Text="Apply settings",Left=435,Top=430,Width=185,Height=45,BackColor=Mint,ForeColor=Color.Black,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.OK};
+   var guide=new Button{Text="Operations guide",Left=24,Top=430,Width=182,Height=45,FlatStyle=FlatStyle.Flat};
    guide.Click+=delegate{OpenPage("Fleet-Orders.txt");};
-   var custom=new Button{Text="Edit Flight.ini",Left=224,Top=350,Width=192,Height=45,FlatStyle=FlatStyle.Flat};
+   var custom=new Button{Text="Edit Flight.ini",Left=224,Top=430,Width=192,Height=45,FlatStyle=FlatStyle.Flat};
    custom.Click+=delegate{dialog.Close();OpenPage("Flight.ini");};
    dialog.Controls.AddRange(new Control[]{apply,guide,custom});
    if(dialog.ShowDialog(this)!=DialogResult.OK)return;
+   string rule="Cohesion="+cohesion.SelectedIndex;if(ci>=0)lines[ci]=rule;else lines.Add(rule);
    string preset="Preset="+choices.SelectedIndex;
    if(pos>=0)lines[pos]=preset;else lines.Add(preset);
    File.WriteAllLines(path+".new",lines.ToArray());File.Replace(path+".new",path,path+".previous");
-   status.Text="Campaign pace saved. "+choices.Text;
+   status.Text="Fleet settings saved. "+choices.Text;
   }
  }
  void Restore(){
@@ -134,7 +143,7 @@ class Home:Form {
  Home(){
   string plate=Root+@"\Integration\Interface\UIAssets\UI\Art\HS\hull.png";
   if(File.Exists(plate))using(var art=Image.FromFile(plate))schematic=new Bitmap(art);
-  Text="Humanity Scattered  /  0.2.0-foundation.1";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);BackColor=Color.Black;ClientSize=new Size(780,530);DoubleBuffered=true;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+  Text="Humanity Scattered  /  0.3.0";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);BackColor=Color.Black;ClientSize=new Size(780,530);DoubleBuffered=true;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   status=new Label{Left=28,Top=463,Width=725,Height=48,Text="Separate HS profile   /   Single player   /   Steam required",Font=new Font("Consolas",10f),ForeColor=Color.FromArgb(173,204,187)};Controls.Add(status);
   ButtonAt("PLAY HUMANITY SCATTERED",28,145,724,delegate{Idle();TaskRun(()=>{Run("Forge","");StartGame();},"Validating nations and laws…","ORION started. Choose HS / New Campaign.");},true);
   ButtonAt("Empire and flag workshop",28,260,351,delegate{Idle();new Studio(0,false).ShowDialog(this);});
@@ -143,7 +152,7 @@ class Home:Form {
   ButtonAt("Roster history",28,407,351,Restore);
   ButtonAt("Update mod",399,309,353,delegate{Idle();TaskRun(()=>{Run("Weave","core client");File.Copy(Play+"\\AppDependencies\\ChronosSimulationCore.dll",Root+"\\Integration\\bin\\ChronosSimulationCore.dll",true);Run("Forge","build");},"Applying local HS build to ORION 0.3.2…","Local mod updated and validated.");});
   ButtonAt("Update launcher",399,358,353,delegate{Idle();var p=Info(Root+"\\Launcher\\Update.exe",Process.GetCurrentProcess().Id.ToString());p.WorkingDirectory=Root+"\\Launcher";Process.Start(p);Close();});
-  ButtonAt("Verify installation",399,260,353,delegate{Idle();TaskRun(()=>Run("Forge","test"),"Testing 50 nations and a save round trip…","50 nations verified. Campaign save and reload passed.");});
+  ButtonAt("Verify installation",399,260,353,delegate{Idle();TaskRun(()=>Run("Forge","verify"),"Testing 50 nations and a save round trip…","50 nations verified. Campaign save and reload passed.");});
   ButtonAt("Fleet settings",399,407,171,delegate{Idle();Flight();});
   ButtonAt("HS profile",578,407,174,delegate{Process.Start(new ProcessStartInfo(Profile){UseShellExecute=true});});
  }
@@ -152,7 +161,7 @@ class Home:Form {
   Pixel(g,"HS",28,37,9);Pixel(g,"HUMANITY SCATTERED",157,45,3);
   if(schematic!=null)g.DrawImage(schematic,501,24,251,88);
   using(var f=new Font("Consolas",10.5f))using(var br=new SolidBrush(Color.FromArgb(255,191,104))){
-    g.DrawString("STATE AND FLEET / 0.2.0-foundation.1",f,br,155,80);
+    g.DrawString("THE LIVING GALAXY / 0.3.0",f,br,155,80);
     g.DrawString("NATIONS AND FLAGS",f,br,26,229);
     g.DrawString("INSTALLATION    /    ORION 0.3.2",f,br,397,229);
   }
@@ -160,8 +169,8 @@ class Home:Form {
   using(var p=new Pen(Color.FromArgb(58,71,54)))g.DrawLine(p,28,125,752,125);
  }
  class Studio:Form{
-  WebView2 view=new WebView2{Dock=DockStyle.Fill};int slot;bool ingame,applying,qa;
-  public Studio(int i,bool fromGame,bool test=false){qa=test;slot=i>=0&&i<50?i:0;ingame=fromGame;Text="Humanity Scattered  /  Empire workshop";Width=1400;Height=940;StartPosition=FormStartPosition.CenterScreen;WindowState=qa?FormWindowState.Minimized:FormWindowState.Maximized;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Controls.Add(view);Shown+=Init;FormClosing+=(s,e)=>e.Cancel=applying;}
+  WebView2 view=new WebView2{Dock=DockStyle.Fill};int slot;bool ingame,applying;
+  public Studio(int i,bool fromGame){slot=i>=0&&i<50?i:0;ingame=fromGame;Text="Humanity Scattered  /  Empire workshop";Width=1400;Height=940;StartPosition=FormStartPosition.CenterScreen;WindowState=FormWindowState.Maximized;Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Controls.Add(view);Shown+=Init;FormClosing+=(s,e)=>e.Cancel=applying;}
   async void Init(object sender,EventArgs ev){
    try{
    var env=await CoreWebView2Environment.CreateAsync(null,Temp+"\\StudioWebView");await view.EnsureCoreWebView2Async(env);
@@ -174,7 +183,7 @@ class Home:Form {
     try{
      string msg=e.TryGetWebMessageAsString();if(msg=="ready"){
       var file=Profile+"\\Designs.json";w.PostWebMessageAsJson("{\"type\":\"init\",\"slot\":"+slot+",\"saved\":"+(File.Exists(file)?File.ReadAllText(file):"{}")+"}");return;}
-     if(msg=="loaded"){if(qa){var result=await w.ExecuteScriptAsync("JSON.stringify([act().nation,marks.length,drafts.length,document.getElementById('install').textContent])");File.WriteAllText(Temp+"\\StudioQA.txt",result);Close();}return;}
+     if(msg=="loaded")return;
      applying=true;
      if(!ingame&&Running())throw new Exception("Use the HS editor in New Campaign while the game is running.");
      string packet=Temp+"\\profile-change.json";File.WriteAllText(packet,msg);
@@ -184,13 +193,12 @@ class Home:Form {
     }catch(Exception ex){w.PostWebMessageAsJson(new JavaScriptSerializer().Serialize(new{ok=false,message=ex.Message}));}finally{applying=false;}
    };
    w.Navigate(uri);
-   }catch(Exception ex){if(qa)File.WriteAllText(Temp+"\\StudioQA.txt",ex.ToString());else Error(ex);Close();}
+   }catch(Exception ex){Error(ex);Close();}
   }
  }
  [STAThread]static void Main(string[] args){
   Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Directory.CreateDirectory(Temp);
   try{if(args.Length==1&&args[0]=="--play"){Run("Forge","");StartGame();return;}
-  if(args.Length==1&&args[0]=="--qa"){Application.Run(new Studio(30,false,true));return;}
   if(args.Length==2&&args[0]=="--edit"){Application.Run(new Studio(int.Parse(args[1]),true));return;}
   Application.Run(new Home());}catch(Exception ex){Error(ex);}
  }

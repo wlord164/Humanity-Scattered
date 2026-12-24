@@ -16,6 +16,15 @@ sealed class Link {
     readonly Dictionary<string,FieldDefinition> fields=new();
     readonly Dictionary<string,TypeDefinition> types;
     public MethodDefinition this[string n]=>functions[n];
+    // Motion poses are copied under the epoch lock and never saved. Both
+    // compile-time metadata and the installed core use this same extension.
+    public static void FlightFields(Mono.Cecil.ModuleDefinition core){
+        var salvo=core.GetType("CombatVisualEvent");
+        salvo.Fields.Add(new FieldDefinition("HsPath",FieldAttributes.Public,new ArrayType(core.TypeSystem.Int32)));
+        var pose=core.GetType("Chronos.Simulation.ChronosUnitPose");
+        foreach(string field in new[]{"HsBearing","HsPower","HsVX","HsVY","HsDamage","HsHit","HsSlot"})
+            pose.Fields.Add(new FieldDefinition(field,FieldAttributes.Public,core.TypeSystem.Int32));
+    }
     public static void Reference(string input,string output,bool client) {
         using var file=File.OpenRead(input);
         using var br=new BinaryReader(file);
@@ -27,6 +36,7 @@ sealed class Link {
             foreach(var f in t.Fields)f.IsPublic=true;
             foreach(var f in t.Methods)f.IsPublic=true;
         }
+        if(!client)FlightFields(a);
         a.Write(output);
     }
     public Link(Mono.Cecil.ModuleDefinition game,string module,string cls) {

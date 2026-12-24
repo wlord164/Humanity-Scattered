@@ -1,0 +1,30 @@
+{
+  "title": "Humanity Scattered 0.3.0 — The Living Galaxy",
+  "version": "0.3.0",
+  "platform": "win-x64",
+  "game": "ORION",
+  "gameVersion": "0.3.2",
+  "steamBuild": 27602014,
+  "saveSchema": 14,
+  "generator": 2,
+  "grid": [96, 48],
+  "sites": 14,
+  "landingZones": [3, 5, 12],
+  "modules": {
+    "planetarySimulation": "Integration/bin/Navy.dll",
+    "mapAndControls": "Integration/bin/Deck.dll",
+    "integration": "Integration/bin/Weave.dll",
+    "definitions": "Integration/bin/Forge.dll"
+  },
+  "worlds": [
+    {"id": 0, "name": "Temperate", "colony": true},
+    {"id": 1, "name": "Ocean", "colony": true},
+    {"id": 2, "name": "Desert", "colony": true},
+    {"id": 3, "name": "Glacial", "colony": true},
+    {"id": 4, "name": "Molten", "colony": false},
+    {"id": 5, "name": "Gas Giant", "colony": false},
+    {"id": 6, "name": "Barren", "colony": false},
+    {"id": 7, "name": "Toxic", "colony": true},
+    {"id": 8, "name": "Jungle", "colony": true}
+  ]
+}
