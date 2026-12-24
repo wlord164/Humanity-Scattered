@@ -34,6 +34,9 @@
  for(let [g,o] of Object.entries(branches))field(legal,'law_'+g,g.replaceAll('_',' '),{...o,none:'No extra law'});
  const res=section('Opening stockpiles and population');
  for(let k of ['Energy','Minerals','Alloys','Food','Science','Pops','Happiness'])field(res,'Starting'+k,k,null,k==='Pops'?100:k==='Happiness'?1000:1000000);
+ const traditions=section('National traditions');
+ field(traditions,'School','Ground doctrine',{0:'Balanced',1:'Screen approaches',2:'Seize the initiative',3:'Reinforce early'});
+ field(traditions,'Caucus','Parliamentary priority',{0:'Refineries',1:'Freight',2:'Naval yards'});
  const priorities=section('AI priorities');priorities.insertAdjacentHTML('beforeend','<p>0 to 1,000. Blank fields follow the charter.</p>');
  for(let k of ['AiMilitaryFocus','AiExpansionFocus','AiEconomyFocus','AiTechFocus','AiDiplomacyFocus','AiTreachery','AiRiskTolerance','AiTradeAppetite','Aggressiveness','Curiosity','Greed'])field(priorities,k,k.replace(/^Ai/,'').replace(/([a-z])([A-Z])/g,'$1 $2'),null,1000);
  const oldSelect=select;select=i=>{oldSelect(i);for(let [el,key] of controls)el.value=act().extra?.[key]??"";story.value=act().story;note.textContent=text};

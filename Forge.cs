@@ -6,7 +6,7 @@ using System.Linq;
 using System.Collections.Generic;
 using Chronos.Simulation;
 using Chronos.Simulation.Narrative;
-class Forge {
+partial class Forge {
  static string Home=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../.."));
  static string Base=Home+"/Play/Data/Campaign", Profile=Home+"/Profile", Def=Base+"/Definitions/", Mod=Profile+"/Mods/HumanityScattered", Content=Mod+"/content";
  static string Data=Home+"/Integration", Id="humanity.scattered";
@@ -17,7 +17,7 @@ class Forge {
  static void Generate(){
  var index=Read(Data+"/Nations.json");var options=index["opts"];var people=index["people"];
  var customs=File.Exists(Profile+"/Designs.json")?Read(Profile+"/Designs.json"):null;
- Write(Mod+"/orion.mod.json",new {id=Id,name="Humanity Scattered",author="Humanity Scattered",description="Fifty human successor states. Independent political charters, new founders, flags and traditions.",version="0.2.0-foundation.1",gameVersion="0.3.2",modApiVersion="1.0.0",contentPath="content"});
+ Write(Mod+"/orion.mod.json",new {id=Id,name="Humanity Scattered",author="Humanity Scattered",description="The Living Galaxy. Fifty human successor states, fleet command, politics and procedural planetary warfare.",version="0.3.0",gameVersion="0.3.2",modApiVersion="1.0.0",contentPath="content"});
  var order=new[]{Id};Write(Profile+"/orion_mods.json",new{EnabledModIds=order,LoadOrder=order,KnownModIds=order});
  foreach(string dir in new[]{"Politics/Governments","Politics/Policies","Politics/Doctrines","Ethics","Politics/Faiths"}){
  foreach(var p in Directory.GetFiles(Def+dir,"*.json")){
@@ -36,15 +36,20 @@ class Forge {
  string[] second={"Industrialist","Xenophile","Pacifist","Egalitarian","Xenophile","Industrialist","Xenophile","Egalitarian","Authoritarian","Militarist","Militarist","Militarist"};
  string[] church={"Civic separation","Established tradition","Equal recognition","Regional autonomy"};
  string[] govnames=["Federal congress socialism","Parliamentary socialism","Guild cooperativism","Presidential liberalism","Federal constitutional monarchy","Planned technocracy","Shareholder capitalism","Agrarian mutualism","Clerical protectorate","Synodal theocracy","Monastic communalism","Religious constitutionalism","Centralized theocracy","Clerical federalism","Ecological theocracy","Juristic theocracy","Constitutional monarchy","Absolutism","Dynastic federal monarchy","Parliamentary monarchy","Ducal absolutism","Reformist monarchism","Confederal monarchy","Constitutional regency","State socialism","Revolutionary socialism","Federal congress socialism","Council socialism","Libertarian cooperativism","Revolutionary military socialism","Syndicalism","Federal state socialism","Corporatist fascism","National syndicalist fascism","Totalitarian fascism","Militarist ultranationalism","Corporate fascism","Security-state fascism","Federal liberalism","Parliamentary liberalism","Social liberalism","Market liberalism","Confederal republicanism","Financial oligarchy","Academic technocracy","Civic technocracy","Federal technocracy","Commercial republicanism","Merchant oligarchy","Parliamentary republicanism"];
+ var mandates=new List<string>();
  var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
  for(int i=0;i<50;i++){
  string file=factions[i];var f=Read(file);var orig=index["drafts"][i];var item=customs?[i.ToString()];var d=item?["design"]??orig;
  int N(string name)=>(int)d[name];string S(string name)=>d[name].ToString().Trim();string O(string name)=>options[name][N(name)].ToString();
  int idea=N("idea"),structure=N("structure"),power=N("power"),owner=N("owner"),market=N("market"),policy=N("policy"),belief=N("belief"),ch=N("church"),portrait=N("portrait");
- foreach(var kind in new[]{"hs_plan","hs_oxygen"}){
+ if(!string.Equals(S("story"),orig["story"].ToString().Trim(),StringComparison.Ordinal))mandates.Add(i+".LocalHistory=1");
+ mandates.Add(i+".Power="+power);mandates.Add(i+".Structure="+structure);mandates.Add(i+".Belief="+belief);
+ foreach(var kind in new[]{"hs_plan","hs_oxygen","hs_review"}){
  var entry=Read(Data+"/"+kind+".json");entry["id"]=kind+"_"+i;entry["entry"]["faction_id"]=i;
  var ep=Out("Events/"+kind+"_"+i+".json");
- if(power==0&&(kind=="hs_oxygen"?i==0:market==0))Write(ep,entry);else if(File.Exists(ep))File.Delete(ep);
+ if(kind=="hs_oxygen"&&power!=0)entry["steps"]["vote"]["title"]="Emergency air supply";
+ if(kind=="hs_plan"&&power!=0)entry["steps"]["agenda"]["title"]="National appropriations";
+ Write(ep,entry);
  }
  string country=S("nation"),ruler=(S("title")+" "+S("ruler")).Trim();
  if(string.IsNullOrWhiteSpace(country)||string.IsNullOrWhiteSpace(ruler))throw new Exception("Enter a nation and leader name in slot "+(i+1));
@@ -53,6 +58,11 @@ class Forge {
  string title=customTitle+new[]{"Party Congress","Parliament","Delegate Council","Presidency","Crown","Directorate","Board of Trustees","Synod","State Command"}[power];
  string gov=i==0||idea!=(int)orig["idea"]||power!=(int)orig["power"]||structure!=(int)orig["structure"]?title:govnames[i];
  var extraFields=d["extra"] as JsonObject??new JsonObject();
+ foreach(string option in new[]{"School","Caucus"})if(extraFields[option]!=null){
+  int setting=int.Parse(extraFields[option].ToString());
+  if(setting<0||setting>(option=="School"?3:2))throw new Exception("Invalid national priority.");
+  mandates.Add(i+"."+option+"="+setting);
+ }
  string overrideName=extraFields["gov"]?.ToString();
  if(!string.IsNullOrWhiteSpace(overrideName))gov=overrideName;
  if(!names.Add(gov)){gov+=" "+(i+1).ToString("00");names.Add(gov);}
@@ -83,6 +93,7 @@ class Forge {
  Copy(Data+"/Portraits/"+portrait+".png",Content+"/Resources/HS/comms"+i+".png");
  var flag=Content+"/Resources/HS/flag"+i+".png";if(item==null)Copy(Data+"/Standards/"+i+".png",flag);else File.WriteAllBytes(flag,Convert.FromBase64String(item["png"].ToString()));
  }
+ File.WriteAllLines(Profile+"/Mandates.ini",mandates);Archive();
  foreach(var num in new[]{1,5})foreach(string rel in new[]{"CrisisScenarios/"+num+".json","Events/galaxy_crisis_"+num+".json"}){
  var txt=File.ReadAllText(Def+rel).Replace("The Devourer Migration","The Pelion Offensive").Replace("The Converted Signal","The Directorate Signal").Replace("The Converted","The Signal Directorate").Replace("the Converted","the Signal Directorate").Replace("The Devourers","The Pelion extraction crews").Replace("the Devourers","the Pelion extraction crews").Replace("A swarm from beyond the galaxy's rim is migrating inward","A human extraction armada is crossing the rim").Replace("Two extragalactic broods approach the rim.","Two industrial convoys are approaching the frontier.").Replace("Refugees reveal a migrating predatory swarm.","Refugees have identified the Pelion refinery fleet.");
  Write(Out(rel),JsonNode.Parse(txt));
@@ -125,30 +136,24 @@ class Forge {
  if(DefinitionRegistry.Factions.Count!=50||PoliticsTables.Presets.Length!=59||PoliticsTables.Faiths.Length!=7||PoliticsTables.Faiths[0].Name!="Mithaq")throw new Exception("Content check failed.");
  }
  static int Main(string[] args){try{
- if(args.Contains("qa")){Profile=Path.Combine(Path.GetTempPath(),"ValidationProfile");Mod=Profile+"/Mods/HumanityScattered";Content=Mod+"/content";Directory.CreateDirectory(Profile);if(args.Contains("custom")){Write(Profile+"/Designs.json",new Dictionary<string,JsonNode>{{"3",Read(Path.Combine(Path.GetTempPath(),"vega.json"))}});}}
  if(args.Length==2&&(args[0]=="apply"||args[0]=="restore"))return Apply(args);
  if(args.Contains("build"))Generate();Check();if(!File.Exists(Profile+"/TerritoryFlags.raw"))Atlas();
- if(args.Contains("test")){
+ if(args.Contains("verify")){
  var conf=GalaxyConfig.LoadGalaxyCFG();conf.Radius=28;conf.Seed=82715;
  var host=ChronosSimulationHost.Create(Base,conf);var list=DefinitionRegistry.Factions.OrderBy(x=>x.FactionId).ToArray();list[0].IsLocal=true;
  host.GenerateNewGame(list);var state=host.State;int errs=0;
  foreach(var pair in state.Players){var player=pair.Value;if(player.IsCrisis)continue;var f=list[player.FactionId];var pol=state.Politics[pair.Key];string name=state.Characters[pol.RulerId].Name;
- if(args.Contains("custom")&&f.FactionId==3){
- Console.WriteLine("QA "+f.FactionName+" "+f.Government+" "+f.Faith+" "+f.StartingFood+" "+f.LeaderPortrait);
- if(!PoliticsRules.HasPolicy(state,pair.Key,7)||pol.Succession!=2||pol.Faith!=0||pol.Charter!=1||f.StartingFood!=3050||!f.LeaderPortrait.EndsWith("10.png"))throw new Exception("Selection mismatch");}
  var bad=pol.Preset!=f.FactionId+9||pol.Faith!=f.StartingPolicies[1]||pol.Charter!=f.StartingPolicies[2]||!PoliticsRules.HasPolicy(state,pair.Key,f.StartingPolicies[0])||name!=f.LeaderName||PopulationRaces.Name(state,player.FactionId)!="Human";
- if(bad||f.FactionId==0)Console.WriteLine($"{f.FactionId} {player.FactionName} {name} gov {pol.Preset} faith {pol.Faith} charter {pol.Charter} laws {pol.PolicyMask} expected {string.Join(",",f.StartingPolicies)}");
  if(bad)errs++;}
- Console.WriteLine("Spawned "+state.Players.Count+" mismatches "+errs);host.Tick(500);foreach(var n in state.Narratives.Instances.Values) Console.WriteLine("Active "+NarrativeSystem.StepDefinition(n).Title+" / "+n.Owner);var bytes=host.Save();Console.WriteLine("save "+bytes.Length);host.Load(bytes);host.Tick(1);Console.WriteLine($"Restored {host.State.Players.Count} tick {host.State.GameTick}");if(args.Contains("vote")){
+ Console.WriteLine("Spawned "+state.Players.Count+" mismatches "+errs);host.Tick(500);var bytes=host.Save();host.Load(bytes);host.Tick(1);Console.WriteLine($"Restored {host.State.Players.Count} tick {host.State.GameTick}");if(args.Contains("vote")){
  for(int n=0;n<2;n++){
  var ev=host.State.Narratives.Instances.Values.Single(x=>x.Owner==0&&NarrativeSystem.StepDefinition(x).Title==(n==0?"The oxygen vote":"Five-year plan"));
  Console.WriteLine("Resolving "+NarrativeSystem.StepDefinition(ev).Title);
  if(!NarrativeSystem.ResolveChoice(host.State,0,ev.Id,ev.Revision,n,host.GetService<Diplomacy>()))throw new Exception("Unable to resolve vote");
  host.Tick(300);var data=host.Save();host.Load(data);
- foreach(var mod in host.State.Modifiers[0])Console.WriteLine("Modifier "+(EventModType)mod.Type+" "+mod.Value+" through "+mod.ExpiresTick);
  if(!host.State.Modifiers[0].Any(x=>x.Value==(n==0?-8:8)))throw new Exception("Missing congress decision");
  }
  }if(errs>0||host.State.Players.Count!=50||host.State.GameTick<120)return 2;
  }
- return 0;}catch(Exception e){Console.Error.WriteLine(e);return 1;}}
+ return 0;}catch(Exception e){Console.Error.WriteLine(e.Message);return 1;}}
 }

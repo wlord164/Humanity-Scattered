@@ -2,7 +2,7 @@
 
 Choose a population worldview independently of government, heritage, economic policy, ideology or portrait. Separately choose a secular state, an established tradition, equal recognition or local autonomy. Atheism and an unaffiliated government are separate options.
 
-These fictional descendants of older traditions have developed across centuries of separation. No unaltered religious symbol is required or supplied. The proposed bonuses represent institutions in the fictional states. AI preferences are soft suggestions. The dilemmas below are writing proposals.
+These fictional descendants of older traditions have developed across centuries of separation. No unaltered religious symbol is required or supplied. The proposed bonuses represent institutions in the fictional states. AI preferences are soft suggestions. The examples below are writing proposals. The playable petitions are listed in Integration/Conscience.tsv.
 
 ## Mithaq
 

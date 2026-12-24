@@ -15,13 +15,13 @@
     "vote": {
       "kind": "choice",
       "title": "The oxygen vote",
-      "text": "The pressure tanks at the Union’s oldest oxygen refinery have cracked. Eleven republics send 101 delegates to the Federal Party Congress. The shipyards have 45 votes to protect the fleet schedule. The refinery has 40 for an immediate diversion. Sixteen transport delegates will back the first proposal that guarantees their crews a supply of air.",
+      "text": "[HS/floor]",
       "fallback": "fleet",
       "choices": [
         {
           "id": "repair",
           "text": "Divert shipyard steel",
-          "preview": "56 votes. Lose 8 monthly alloys for one year. Approval rises by 30.",
+          "preview": "[HS/0]−8 alloys monthly for a year. Active yards lose a month. +30 approval.",
           "next": "repairs",
           "effects": [
             {
@@ -43,7 +43,7 @@
         {
           "id": "import",
           "text": "Charter tankers",
-          "preview": "Transport delegates bring both sides to an agreement. Spend 12 energy monthly for a year. Gain 20 stability.",
+          "preview": "[HS/1]−12 energy monthly for a year. +20 stability. Two arrivals required.",
           "next": "tankers",
           "effects": [
             {
@@ -65,7 +65,7 @@
         {
           "id": "fleet",
           "text": "Keep the fleet quota",
-          "preview": "61 votes after a naval guarantee. Gain 8 monthly alloys for one year. Approval falls by 30.",
+          "preview": "[HS/2]+8 alloys monthly for a year. −30 approval. Risk losing 48 alloys.",
           "next": "strike",
           "effects": [
             {
@@ -83,6 +83,18 @@
               "flag": "hs_shipyard_quota"
             }
           ]
+        },
+        {
+          "next": "strike",
+          "text": "[HS/amend]",
+          "preview": "[HS/terms]",
+          "id": "amend"
+        },
+        {
+          "next": "strike",
+          "text": "Withdraw the motion",
+          "preview": "Ration the remaining air. Lose 12 approval.",
+          "id": "withdraw"
         }
       ]
     },
@@ -94,12 +106,12 @@
     "tankers": {
       "kind": "end",
       "title": "Air by convoy",
-      "text": "Tankers dock every eight hours while the crews replace the cracked tanks. The treasury has guaranteed every voyage."
+      "text": "The contract is signed. Route two loads to the capital before the deadline. The next budget review will record deliveries."
     },
     "strike": {
       "kind": "end",
-      "title": "A walkout at the refinery",
-      "text": "The navy opens its reserves to the transport crews. The refinery delegates leave the chamber before the roll call ends."
+      "title": "The quota stands",
+      "text": "The yards retain their orders. The refinery delegation has requested a labour inspection."
     }
   }
 }

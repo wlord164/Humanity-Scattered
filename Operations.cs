@@ -3,68 +3,57 @@ using System.IO;
 using System.Collections.Generic;
 using Core.Simulation;
 public static partial class Navy {
- // An additional logistics ledger uses no economic debits. Stock moves only
- // after a real freight unit has visited both ends of its assigned route.
+ // Fleet summaries are derived from the current roster. Only magazines and
+ // physical depot balances can pay for a shot or replenish a hull.
  const int Fuel=2,Ammo=3,Parts=4,Strength=5,Here=6,LastX=7,LastY=8,Spent=9,Day=10,Stores=11,Order=12,Loss=13,Reserve=14,Radius=15,Goal=16,Until=17,Mode=18,Trip=19,Anchor=20,First=21,Out=22,Reason=23,ShipCount=24;
  static long[] Fleet(GameState s,int f){
   var d=World(s.CombatControl);
   int gen=s.FleetGenerations.GetValueOrDefault(f),owner=s.fleetStore.ReadFleetOwner(f);
   if(!d.TryGetValue(~f,out var p)||p[0]!=gen||p[1]!=owner){
-   p=new long[32];d[~f]=p;p[0]=gen;p[1]=owner;p[Fuel]=p[Ammo]=p[Parts]=1000;p[Here]=-1;p[Day]=-1;p[Goal]=-1;
+   p=new long[FleetFields];d[~f]=p;p[0]=gen;p[1]=owner;p[Fuel]=p[Ammo]=p[Parts]=1000;p[Here]=-1;p[Day]=-1;p[Goal]=-1;
    p[Strength]=s.fleetStore.ReadTotalHealth(f);p[ShipCount]=s.fleetStore.ReadShipCount(f);
   }
-  return p;
- }
- static int DepotKey(int hex)=>int.MinValue+hex;
- static long[] Depot(GameState s,int hex,int owner){
-  var d=World(s.CombatControl);int k=DepotKey(hex);
-  if(!d.TryGetValue(k,out var p)||p[0]!=owner){
-   p=new long[32];d[k]=p;p[0]=owner;p[1]=-1;
-  }
+  if(p.Length<FleetFields){Array.Resize(ref p,FleetFields);d[~f]=p;}
   return p;
  }
  public static void Freight(CommandSystem cs,short owner,int unit,int to,bool chain,GameState s){
   var u=s.unitStore;
   int from=u.ReadHaulSourceHex(unit),here=u.ReadHex(unit),gen=s.UnitGeneration(unit);
-  var records=World(s.CombatControl);
-  if(!records.TryGetValue(unit,out var p)||p[0]!=gen){p=new long[8];p[0]=gen;p[1]=-1;records[unit]=p;}
-  if(here==from&&to!=from){
-   p[2]=owner;p[3]=from;p[4]=to;p[5]=s.GameTick;p[7]=1;
-  }else if(p[7]==1&&p[2]==owner&&p[3]==from&&p[4]==here&&to==from&&p[5]<s.GameTick){
-   var depot=Depot(s,here,owner);
-   int cargo=Math.Clamp(LogisticsSystem.HaulCapacityOf(u.ReadType(unit)),1,250);
-   for(int j=Fuel;j<=Parts;j++)depot[j]=Math.Min(12000,depot[j]+cargo*(j==Fuel?4:j==Ammo?3:2));
-   depot[1]=s.GameTick;depot[5]++;depot[6]=s.GameTick+2*(s.GameTick-p[5]);depot[7]=from;p[7]=0;
+  var bill=BillOfLading(s,unit);
+  if(bill!=null&&bill[Stage]==Loading){
+   if(here!=bill[Consignee]||!ReceiveStores(s,owner,unit,gen,bill[Waybill],here))return;
+  }
+  if(here==from&&to!=from&&DispatchStores(s,owner,unit,gen,to,SurfacePort(s,owner,to),0,0)>0){
+   if(RouteRisk(s,owner,to)>=2)return;
+   to=SafeHop(s,owner,here,to);if(to<0)return;
   }
   cs.TryAddJumpCommandSim(owner,unit,to,chain);
  }
+ static bool Manifest(GameState s,short owner,int f,int here,int mode,int target,int home){
+  bool received=false;
+  if(mode!=2&&mode!=7)return false;
+  foreach(int id in s.FleetMembers[f]){
+   if(!LogisticsSystem.IsFreighterType(s.unitStore.ReadType(id))||s.unitStore.ReadCurrentHealth(id)<=0||s.unitStore.ReadHex(id)!=here)continue;
+   int gen=s.UnitGeneration(id);var r=BillOfLading(s,id);
+   if(r!=null&&r[Stage]==Loading)ReceiveStores(s,owner,id,gen,r[Waybill],here);
+   if(mode==2&&here==home&&home!=target&&!Carries(s,id)&&!(r!=null&&r[0]==gen&&r[Stage]==Received&&r[Consignee]==home&&r[Arrival]==s.GameTick))DispatchStores(s,owner,id,gen,target,SurfacePort(s,owner,target),0,1);
+   if(here==target&&r!=null&&r[0]==gen&&r[1]==owner&&(r[Consignee]==target&&r[Stage]==Received||r[Stage]==Loading&&r[FilledAt]>0))received=true;
+  }
+  return received;
+ }
  static int Doctrine(GameState s,short owner,string field,int fallback){
   if(!s.Players.TryGetValue(owner,out var who))return fallback;
-  return Set(who.FactionId+"."+field,fallback,0,100);
+  return PreferenceScore(PreferenceOf(s,owner),field,Set(who.FactionId+"."+field,FieldCustom(who.FactionId,field,fallback),0,100));
  }
  public static void Salvo(GameState s,List<WeaponMount> mounts){
   foreach(var m in mounts){
-   if(m.Unit<0)continue;int f=s.unitStore.ReadFleetId(m.Unit);if(f<0)continue;
-   var p=Fleet(s,f);p[Spent]++;
-   int n=Math.Max(1,s.fleetStore.ReadShipCount(f));if(p[Spent]>=n){p[Ammo]=Math.Max(0,p[Ammo]-3*(p[Spent]/n));p[Spent]%=n;}
+   if(m.Unit<0)continue;
+   if(Mounts(s.CombatControl).TryGetValue(m.Key,out var gun)&&gun[LeftM]>0)continue;
+   int f=s.unitStore.ReadFleetId(m.Unit);if(f<0)continue;
+   if(Ledger(s.CombatControl).TryGetValue(m.Unit,out var hull))Campaign(s,hull);
   }
  }
- public static void Service(GameState s,int f,long[] p){
-  if(p[Day]==s.GameTick)return;
-  int hex=s.fleetStore.ReadFleetHex(f);if(hex<0||hex>=s.nextHexID)return;
-  var at=LocalSpace.Fleet(s.fleetStore,f);int hp=s.fleetStore.ReadTotalHealth(f);
-  if(p[Here]>=0){
-   long distance=p[Here]==hex?Len(at.X-p[LastX],at.Y-p[LastY]):50*U;
-   p[25]+=distance;p[Fuel]=Math.Max(0,p[Fuel]-p[25]/(2*U));p[25]%=2*U;
-   if(hp>p[Strength]&&p[ShipCount]==s.fleetStore.ReadShipCount(f))p[Parts]=Math.Max(0,p[Parts]-(hp-p[Strength])*600/Math.Max(1,s.fleetStore.ReadTotalMaxHealth(f)));
-  }
-  p[ShipCount]=s.fleetStore.ReadShipCount(f);p[Strength]=hp;p[Here]=hex;p[LastX]=at.X;p[LastY]=at.Y;p[Day]=s.GameTick;
-  var d=World(s.CombatControl);
-  if(d.TryGetValue(DepotKey(hex),out var stock)&&stock[0]==p[1]&&!CombatIntel.FleetInCombat(s,f)){
-   for(int i=Fuel;i<=Parts;i++){long transfer=Math.Min(1000-p[i],stock[i]);stock[i]-=transfer;p[i]+=transfer;}
-   p[Stores]=stock[1];
-  }
- }
+ public static void Service(GameState s,int f,long[] p)=>ReadFleetStores(s,f,p);
  public static int Intent(string name){
   string w=name.Trim().Split(' ')[0].ToUpperInvariant();
   if(w=="RENDEZVOUS")return 1;if(w=="ESCORT")return 2;if(w=="PATROL")return 3;
@@ -77,8 +66,8 @@ public static partial class Navy {
  }
  static bool Exit(GameState s,short owner,int fleet,int hex){
   if(s.nextHexID<2||CombatIntel.JumpInhibited(s,hex,owner))return false;
-  int home=s.fleetStore.ReadRetreatHex(fleet);
-  if(home<0||home>=s.nextHexID||home==hex||s.hexStore.HexOwner[home]!=owner)return false;
+  int home=OperationsNavigationRules.RetreatDestination(s,owner,fleet,hex);
+  if(home<0||home>=s.nextHexID||home==hex||!Core.Fleet.FleetHomeBase.Holds(s,owner,home))return false;
   var route=new AiTravelPlanner();route.Reset(s,owner);return !route.NoWay(s,owner,hex,home);
  }
  static bool Live(GameState s,int f,long[] p){
@@ -102,8 +91,9 @@ public static partial class Navy {
   if(!cap.Operational||OperationStaging.Get(s,o.BaseKind,o.BaseId)?.Serial!=o.BaseSerial)return phase;
   int home=cap.Hex;var tokens=o.Name.Split(' ');int loss=Rule(tokens,"L",Set("Losses",25,0,100),100);
   int reserve=Rule(tokens,"F",Doctrine(s,o.Owner,"Reserve",Set("Reserve",25,0,100)),100);
-  int pursuit=Rule(tokens,"P",Set("Pursuit",60,0,300),300);
+  int pursuit=Rule(tokens,"P",PreferenceScore(PreferenceOf(s,o.Owner),"Pursuit",Set("Pursuit",60,0,300)),300);
   bool recall=false,ready=true;int cargo=-1,slow=-1,slowest=int.MaxValue,count=0,lowest=1000,gun=1000,parts=1000;
+  int trained=100,missing=0;
   int eta=0,brake=0,arrived=0;long convoy=-1;
   var path=new AiTravelPlanner();path.Reset(s,o.Owner);
   foreach(var g in o.Forces){
@@ -112,7 +102,7 @@ public static partial class Navy {
    if(g.Transport){cargo=loc;continue;}
    int f=g.Id;var p=Fleet(s,f);Service(s,f,p);
    if(p[Order]!=o.Id||p[26]!=o.Revision){
-    p[Order]=o.Id;p[Mode]=mode;p[26]=o.Revision;p[First]=Math.Max(1,s.fleetStore.ReadTotalHealth(f));p[Trip]=p[Out]=0;p[Anchor]=-1;
+    p[Order]=o.Id;p[Mode]=mode;p[26]=o.Revision;p[29]=home;p[30]=0;p[First]=Math.Max(1,s.fleetStore.ReadTotalHealth(f));p[Trip]=p[Out]=0;p[Anchor]=-1;
    }
    p[Loss]=loss;p[Reserve]=reserve;p[Radius]=pursuit;
    if(p[Fuel]<reserve*10||p[Ammo]<60||s.fleetStore.ReadTotalHealth(f)*100L<p[First]*(100-loss))p[Out]=1;
@@ -120,12 +110,14 @@ public static partial class Navy {
    if(p[Out]>0)recall=true;
    lowest=Math.Min(lowest,(int)p[Fuel]);gun=Math.Min(gun,(int)p[Ammo]);parts=Math.Min(parts,(int)p[Parts]);
    foreach(int id in s.FleetMembers[f]){
+    var crew=CrewOf(s,id);
+    if(crew!=null){trained=Math.Min(trained,CrewQuality(crew));missing+=Missing(crew);}
     int speed=s.unitStore.ReadSpeed(id);
     if(speed<slowest){slow=id;slowest=speed;brake=Ramp(s,id)*speed/8;}
     if(LogisticsSystem.IsFreighterType(s.unitStore.ReadType(id))){cargo=loc;convoy=f;}
    }
   }
-  string issue="";bool combat=false;int target=o.TargetHex;
+  string issue="";bool combat=false,landed=false;int target=o.TargetHex;
   if(mode==2&&cargo<0){issue="No cargo assigned";recall=true;}
   foreach(var g in o.Forces){
    if(g.Diverted)continue;
@@ -133,8 +125,9 @@ public static partial class Navy {
    int dst=recall||mode>=7?home:target;
    if(!g.Transport){
     int f=g.Id;var p=Fleet(s,f);
+    if(!s.Players[o.Owner].IsAI&&p[Goal]!=target&&target>=0)FleetCourse(s,o.Owner,f,target);
     dst=Destination(mode,here,home,target,recall,ref p[Trip]);
-    if(mode==2&&!recall&&cargo>=0&&convoy!=f&&here!=cargo)dst=cargo;
+    if(mode==2&&!recall&&cargo>=0&&convoy!=f&&here!=cargo&&here!=target)dst=cargo;
     if(mode==2&&convoy>=0&&convoy!=f&&!recall&&here==cargo&&FleetBattleOrders.Get(s,f).Kind==FleetBattleOrderKind.Auto&&
        FleetBattleOrders.CanSet(s,o.Owner,f,(int)FleetBattleOrderKind.Protect,(int)convoy))
      cs.TryAddSetFleetBattleOrderCommand(o.Owner,f,(int)FleetBattleOrderKind.Protect,(int)convoy);
@@ -154,6 +147,7 @@ public static partial class Navy {
     }
    }
    bool jumping=false;foreach(int unit in MilitaryOperations.Units(s,g))if(s.unitStore.ReadJumpRemainingTicks(unit)>0)jumping=true;
+   if(!g.Transport&&g.Id==convoy&&cargo==here&&!jumping)landed|=Manifest(s,o.Owner,g.Id,here,mode,target,home);
    if(here==dst&&!jumping){arrived++;continue;}
    ready=false;
    if(!jumping&&(g.OrderedHex!=dst||s.GameTick-g.LastOrderTick>=40)){
@@ -163,16 +157,18 @@ public static partial class Navy {
   if(count==0)issue="All forces diverted";
   if(combat)ready=false;
   string status=issue!=""?issue:recall?"Recall / reserves or losses":combat?"Engaged":ready?"On station":"Under way";
-  if(mode==2&&ready&&!recall&&cargo==target)status="Cargo delivered";
+  if(mode==2&&ready&&!recall&&cargo==target){
+   status=landed?(Cabinet(s,o.Owner)[Due]>0&&Cabinet(s,o.Owner)[Bill]==2?"Oxygen loaded / RESUPPLY to return":"Cargo delivered"):convoy<0?"Transport escorted":"No receipt / check stocks";
+
+  }
   if(mode==8&&ready)status="At base / shipyard needed";
   if(mode==7&&ready)status=lowest<1000||gun<1000||parts<1000?"Waiting for freight":"Stores full";
   if(mode==1&&ready&&count>0||mode==4&&ready&&arrived>0&&target!=home&&o.Forces.Count>0&&MilitaryOperationRules.ForceExists(s,o.Owner,o.Forces[0])&&MilitaryOperationRules.ForceHex(s,o.Forces[0])==home){
    o.Phase=OperationPhase.Paused;o.Revision++;status=mode==1?"Rendezvous complete":"Raid returned";
   }
-  var records=World(s.CombatControl);
-  string inbound="No ETA / reroute";
-  if(records.TryGetValue(DepotKey(home),out var depot)&&depot[0]==o.Owner&&depot[6]>s.GameTick)inbound="Freight ~"+(depot[6]-s.GameTick)+"t";
-  o.Status=$"{status} {arrived}/{count} | F{lowest/10} A{gun/10} R{parts/10} | {inbound} | ETA {eta}-{eta+Math.Max(1,brake)}t / #{slow} brake {brake}";
+  var depot=ForwardStock(s,o.Owner,target);
+  string inbound=depot==null?"No forward stores":"Crates "+(depot[2]+depot[3]+depot[4]+depot[5]+depot[6])+" / last #"+depot[9]+" "+(s.GameTick-depot[8])+"t ago";
+  o.Status=$"{status} {arrived}/{count} | F{lowest/10} A{gun/10} R{parts/10} | Crew {trained}% / short {missing} specialists | {inbound} | ETA {eta}-{eta+Math.Max(1,brake)}t / #{slow} brake {brake}";
   return OperationPhase.Paused;
  }
  public static ShipCombatRole Fit(ShipCombatRole role,GameState s,int id){
@@ -185,6 +181,17 @@ public static partial class Navy {
   return shortCount>0&&shortCount>=longCount?ShipCombatRole.Auto:role;
  }
  public static AiFleetCombatPlan Command(AiFleetCombatPlan plan,GameState s,short owner){
+  // A nearby friendly station is cover, not a standing order to pin every
+  // mobile warship. Keep manually issued orders and convoy cover separate.
+  if(plan.Order==FleetBattleOrderKind.Hold&&plan.Style==FleetCombatStyle.StandOff&&!plan.Retreat)
+   plan=plan with{Order=FleetBattleOrderKind.Auto,Style=FleetCombatStyle.Auto,Target=-1,Reason="Manoeuvre under station cover"};
+  var choice=DoctrinePlan(plan,s,owner);
+  // Named missions, escorts, withdrawals and siege orders retain their
+  // objective. Open ship combat uses the same Auto pilots as a human fleet.
+  if(choice.Retreat||choice.Order!=FleetBattleOrderKind.Auto||choice.Priority==FleetTactic.Siege)return choice;
+  return choice with{Formation=10,Style=FleetCombatStyle.Auto};
+ }
+ static AiFleetCombatPlan DoctrinePlan(AiFleetCombatPlan plan,GameState s,short owner){
   int f=plan.Fleet,hex=s.fleetStore.ReadFleetHex(f);
   if(!s.Players.TryGetValue(owner,out var who)||who.IsCrisis||hex<0)return plan;
   bool escape=Exit(s,owner,f,hex);
@@ -205,6 +212,11 @@ public static partial class Navy {
    dispersion=Math.Max(dispersion,Len(pos.X-centre.X,pos.Y-centre.Y)/U);
   }
   long braking=Math.Max(1,slow)*ramp/8;
+  var deployment=MissionOf(s,f);
+  if(deployment!=null&&deployment[0]==s.FleetGenerations.GetValueOrDefault(f)&&deployment[1]==owner&&deployment[Restoring]>0){
+   if(escape)return plan with{Retreat=true,Reason="Extract depleted force to safe port"};
+   return plan with{Retreat=false,Style=FleetCombatStyle.Evasive,Reason="No safe exit / conserve reserves"};
+  }
   if(plan.Retreat&&escape)return plan;
   if(escape&&plan.Style==FleetCombatStyle.Charge&&dispersion>braking+100-concentration)
    plan=plan with{Style=FleetCombatStyle.Screen,Order=FleetBattleOrderKind.Auto,Target=-1,Formation=4,Reason="Wait for the supporting wing"};
@@ -214,6 +226,12 @@ public static partial class Navy {
   if(!escape&&(plan.Style==FleetCombatStyle.Charge||plan.Style==FleetCombatStyle.SwarmOrbit||FleetBattleOrders.IsFlank(plan.Order))){
    plan=plan with{Style=FleetCombatStyle.Auto,Order=FleetBattleOrderKind.Auto,Priority=FleetTactic.Screen,Target=-1,Reason="No exit / keep the firing line"};
   }
+  int response=Response(s,f);
+  if(response==Press)return plan with{Style=FleetCombatStyle.Charge,Order=FleetBattleOrderKind.Auto,Formation=10,Target=-1,Reason="Pursue within weapons support"};
+  if(response==Displace||response==Leave)return plan with{Style=FleetCombatStyle.Evasive,Order=FleetBattleOrderKind.Auto,Formation=4,Target=-1,Reason=response==Leave?"Withdraw to friendly space":"No safe exit / cover damaged ships"};
+  if(response==Recover)return plan with{Style=FleetCombatStyle.Screen,Order=FleetBattleOrderKind.Auto,Formation=4,Target=-1,Reason="Break pursuit / regain firing position"};
+  if(mixed&&!escape&&plan.Order==FleetBattleOrderKind.Auto&&plan.Style!=FleetCombatStyle.Evasive)
+   return plan with{Style=FleetCombatStyle.Screen,Priority=FleetTactic.Screen,Formation=dispersion<Math.Max(100,braking+85)?10:4,Spacing=concentration>=65?0:1,Reason="No safe retreat / mobile screen around the main battery"};
   if(mixed&&plan.Order==FleetBattleOrderKind.Auto&&plan.Style==FleetCombatStyle.Screen){
    plan=plan with{Style=FleetCombatStyle.Auto,Formation=escort>=60?4:7,Spacing=concentration>=65?0:1,Reason="Mixed battery / preserve overlapping ranges"};
   }else if(plan.Style==FleetCombatStyle.StandOff)plan=plan with{Formation=7};

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "hs_review",
+  "start": "agenda",
+  "entry": {
+    "scope": "faction",
+    "faction_id": 0,
+    "repeat": "repeatable",
+    "cooldown_ticks": 720,
+    "trigger": {
+      "type": "tick_at_least",
+      "tick": 850
+    }
+  },
+  "steps": {
+    "agenda": {
+      "choices": [
+        {
+          "next": "close",
+          "text": "Keep the programme",
+          "preview": "Retain existing targets.",
+          "id": "keep"
+        },
+        {
+          "next": "close",
+          "text": "Rebase the targets",
+          "preview": "Cost 40 energy during an active term.",
+          "id": "revise"
+        }
+      ],
+      "text": "[HS/review]",
+      "fallback": "keep",
+      "title": "Annual estimates",
+      "kind": "choice"
+    },
+    "close": {
+      "text": "The treasury recorded the decision.",
+      "title": "Estimates tabled",
+      "kind": "end"
+    }
+  }
+}

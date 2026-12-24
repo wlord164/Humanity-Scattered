@@ -32,7 +32,7 @@ class Weave{
  var ignored=Meth(m,"ContentKeys",".cctor").Body.Instructions.FirstOrDefault(o=>o.Operand as string=="StartingPolicies");if(ignored!=null)ignored.Operand="BudgetCostRates";
  Integrate.Core(m);m.Write(play+rel+".next");File.Move(play+rel+".next",play+rel,true);
  }
- static void Client(bool qa){
+ static void Client(){
  string rel="/AssetPack.cap";Guard(game+rel,"265D567450ABDE42C77DD4BB4E35E78183FCF9083387476F3431D8A18A9AEB2B");
  using var source=File.OpenRead(game+rel);
  using var reader=new BinaryReader(source);source.Position=16;long start=reader.ReadInt64(),size=reader.ReadInt64();source.Position=start;
@@ -50,7 +50,6 @@ class Weave{
  Clip(22).Operand=(sbyte)34;Clip(21).Operand=(sbyte)33;
  fragment.Single(i=>i.OpCode==OpCodes.Ldstr&&(string)i.Operand==".").Operand="…";
 
- var upload=M("OrionModArtwork","Upload");if(qa)upload.IsAssembly=true;
  var tools=new TypeDefinition("HumanityScattered","Workshop",TypeAttributes.Abstract|TypeAttributes.Sealed|TypeAttributes.Public,m.TypeSystem.Object);m.Types.Add(tools);
  MethodDefinition Import(string name){
  var old=Meth(helper,"Bridge",name);
@@ -161,23 +160,14 @@ class Weave{
  g.Emit(OpCodes.Ldarg_0);g.Emit(OpCodes.Ldflda,shown);g.Emit(OpCodes.Ldarg_0);g.Emit(OpCodes.Ldflda,width);g.Emit(OpCodes.Call,Import("Tip"));g.Emit(OpCodes.Ret);
  g.Append(clearTip);g.Emit(OpCodes.Call,hide);g.Emit(OpCodes.Ret);
  }
- if(qa){
- var menu=m.GetType("OrionPort.MainMenuController").Methods.First(x=>x.HasBody&&x.Body.Instructions.Any(t=>t.Operand as string=="ORION main menu ready."));
- var log=menu.Body.Instructions.First(t=>t.Operand as string=="ORION main menu ready.");
- var before=log.Next.Next;var gen=menu.Body.GetILProcessor();
- gen.InsertBefore(before,gen.Create(OpCodes.Ldarg_0));gen.InsertBefore(before,gen.Create(OpCodes.Ldc_I4_1));gen.InsertBefore(before,gen.Create(OpCodes.Ldnull));gen.InsertBefore(before,gen.Create(OpCodes.Call,M("MainMenuController","SetPage")));
- foreach(var key in new[]{"HS/flag","HS/leader","HS/comms"})for(int i=0;i<50;i++){
- gen.InsertBefore(before,gen.Create(OpCodes.Ldstr,key+i+".png"));gen.InsertBefore(before,gen.Create(OpCodes.Call,find));gen.InsertBefore(before,gen.Create(OpCodes.Call,M("OrionModArtwork","Upload")));gen.InsertBefore(before,gen.Create(OpCodes.Pop));}
- gen.InsertBefore(before,gen.Create(OpCodes.Ldstr,"HS QA roster loaded"));gen.InsertBefore(before,gen.Create(OpCodes.Call,(MethodReference)log.Next.Operand));
- }
  Integrate.Client(m);using var ms=new MemoryStream();m.Write(ms);var data=ms.ToArray();
  using var pack=new FileStream(play+rel,FileMode.Open,FileAccess.ReadWrite,FileShare.None);
- using var writer=new BinaryWriter(pack);var length=source.Length;pack.Position=length;writer.Write((long)data.Length);writer.Write(data);pack.SetLength(pack.Position);pack.Position=16;writer.Write(length);writer.Write(data.Length+8L);Console.WriteLine("HS client "+data.Length);
+ using var writer=new BinaryWriter(pack);var length=source.Length;pack.Position=length;writer.Write((long)data.Length);writer.Write(data);pack.SetLength(pack.Position);pack.Position=16;writer.Write(length);writer.Write(data.Length+8L);
  foreach(string file in Directory.EnumerateFiles(home+"/Integration/Interface","*",SearchOption.AllDirectories)){
  var relpath=Path.GetRelativePath(home+"/Integration/Interface",file);
  Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(play,relpath)));
  File.Copy(file,Path.Combine(play,relpath),true);
  }
  }
- static void Main(string[] args){if(args[0]=="reference"){Link.Reference(args[1]+"/AssetPack.cap",args[2]+"/Api.dll",true);Link.Reference(args[1]+"/AppDependencies/ChronosSimulationCore.dll",args[2]+"/Sim.dll",false);return;}if(args.Contains("client"))Client(args.Contains("qa"));if(args.Contains("core"))Core();}
+ static void Main(string[] args){if(args[0]=="reference"){Link.Reference(args[1]+"/AssetPack.cap",args[2]+"/Api.dll",true);Link.Reference(args[1]+"/AppDependencies/ChronosSimulationCore.dll",args[2]+"/Sim.dll",false);return;}if(args.Contains("client"))Client();if(args.Contains("core"))Core();}
 }

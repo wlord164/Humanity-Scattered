@@ -1,22 +1,135 @@
-HUMANITY SCATTERED     /     STATE AND FLEET     /     0.2.0-foundation.1
+HUMANITY SCATTERED     /     THE LIVING GALAXY     /     0.3.0
 
-Use a new campaign in this private copy. The new save records require this
+Use a new campaign for this release. The new save records require this
 build. Keep earlier profiles separate. Use the same Flight.ini on reload.
 The launcher offers three rates under Fleet settings. Moderate is the default.
 Original restores the old clock rates while retaining new combat behaviour.
 
 Ship handling
-Free Flight is the default for mobile warships engaging another fleet.
+Every empire uses the same combat rules. Mobile warships use Free Flight
+by default against other fleets. Crews change combat roles underway.
+A role change no longer orders ships to assemble at a single point.
+An assigned formation can manoeuvre as a group. Hold still takes priority.
 Each pilot pursues a contact inside the fleet selected by the commander.
-Corvettes can cross the line, break away and re-engage. Destroyers intercept
-small craft. Heavy ships use slower, wider firing passes. A damaged ship
-can extend the range. Friendly and hostile pilots in free flight predict
+With automatic roles, corvettes flank and make crossing passes. Destroyers
+cut across incoming raiders and return to the screen. Battleships move
+laterally to bring guns to bear and favour open flanks. Motherships try to
+keep destroyers ahead of them. Damage can prompt a breakaway.
+Friendly and hostile pilots in free flight predict
 close approaches, then separate. A second clearance check works on the
 visible hulls. There is no ramming damage or vertical manoeuvring.
 
 The fleet still owns contact eligibility and screening. Pilots choose a ship
-to track and check the range of their own guns. Damage is shared within the
-target group under ORION's rules. A pilot cannot guarantee a kill on one hull.
+to track and check the range of their own guns. A valid Free Flight lock
+directs damage to that ship. Formations select an exposed hull within the
+eligible group. Native screening and defences still count.
+
+Flight dynamics and captain decisions
+The slower combat rate is automatic at every campaign pace. Heavier hulls have lower speed limits.
+Damage reduces thrust and turning
+authority. Penetrating hits can also disable equipment.
+
+Damage control
+Shields and armour absorb damage first. The direction of a penetrating
+hit affects which equipment suffers. A stern hit is especially dangerous
+to the drive. A bow hit can disrupt targeting or command. Side hits can
+disable weapons or weaken shield regeneration. The sectors approximate
+the layout of the ship. They do not simulate individual compartments.
+
+A DRIVE OUT ship coasts briefly. Its engines can restart at reduced
+power. Damaged jets slow turns. A MOUNT label identifies a damaged gun
+by number, starting at 1. After a shutdown it has occasional chances to
+fire on emergency power. Reactor faults slow charging and reduce thrust.
+Sensor damage impairs aim. Bridge damage delays new orders to the guns
+and slows tactical reassessment. Critical failures can trigger a break
+for cover under Auto. Explicit fleet orders retain priority.
+
+Return to a friendly operating shipyard out of combat. As hull repairs
+progress, the crew restores equipment. Full repair clears every fault.
+These rules apply to all empires and continue away from the camera.
+
+Battle camera
+In system view press F8 for automatic shots, F7 to cut ahead, and F8
+or Escape to return to your previous view. Cinema preserves your prior
+interface setting. It issues no orders. Wrecks drift and fade without
+collisions. Use normal view for the selection panel and damage labels.
+
+In Free Flight a ship carries velocity through a turn. Its bow can rotate
+while the main engines are idle. The bright aft plume shows acceleration.
+Small manoeuvring jets can fire during braking and sideways corrections.
+A capital ship takes longer to reverse course. Its broadside and weapon
+bearings use the actual simulated bow.
+
+Leave orders and combat style on Auto to see independent captains at work.
+Groups of three corvettes favour the same flank and can fly through after
+a burst to reload. Destroyers cut across a threat to a nearby capital ship
+and can chase a weak contact if their screen has support. Battleships choose
+less crowded firing lanes. Motherships seek cover behind a destroyer.
+
+Captains reassess nearby forces, incoming rounds and recent hull damage.
+When under pressure, they can compare three escape routes and rally behind
+an ally before trying another approach. Changing course after a gun fires
+can carry a hull clear of its shot. Fleet-level withdrawal, escort and
+formation orders take precedence over individual pursuit.
+
+Fleet doctrine
+Under Auto and the default style, admirals compare relative strength,
+the escort screen, enemy wing strength and signs of retreat. They can
+envelop a line, concentrate on the weaker flank, defend heavy hulls,
+withdraw under cover, break through a gap or intercept a retreat.
+A sufficiently large fleet can hold back part of its light force and
+release it when a screen fails or a pursuit opens. The commander gives
+each plan time to develop. Explicit orders still take priority.
+
+Independent fire
+Each ship checks for a shot on its own, in Free Flight and in formation.
+Turrets train and track separately. Secondary guns can choose another ship
+in the eligible group. Heat, capacitor charge and reloads limit each mount.
+Both sides follow the same rules. Saves keep active locks and weapon cycles.
+
+Laser crews stagger actual firing. A cold mount can take up to 13 extra
+ticks to settle. On a steady lock the delay is zero to three ticks. Only
+one bank per ship can begin a new laser burst per tick. Existing bursts
+can overlap. Small lasers pulse two to four times at intervals of one
+to three ticks. Larger beams track for up to nine
+combat ticks. A broken lock cuts the burst short. Kinetic guns reload
+independently. A capital ship crossing the target's bearing can wait up to
+three ticks to fire a local broadside. Missile racks launch singly or fire
+barrages of up to four. Each sequence divides one shot's power across
+its releases. Beam damage applies on each tick of actual contact.
+
+Shells and missiles
+Shells lead moving targets and then hold their line. Flight time uses
+68 map units per normal second for shells and 44 for missiles, rounded
+to 1 through 25 ticks. Missiles accelerate and steer within a turn limit.
+Large missile mounts act as heavy torpedo launchers with a longer transit,
+less steering authority and greater resistance to interception.
+A shell can miss. A seeker can lose lock. A missed round travels on briefly
+and fades. Only its designated target can take the shot. Hit envelopes
+use fixed gameplay dimensions independent of the display scale.
+Beams hit as they fire. Shells and missiles carry their damage until the
+arrival tick. Shield, armour, hull and combat reports change on impact.
+Shots keep their original targets and expire if those targets are lost,
+disengage, change fleets, leave the system or cease to be enemies. Saves
+retain pending shots. Damage continues to resolve on the galaxy map.
+
+Screening is evaluated at launch. Point defence mounts now reserve fire
+for incoming missiles. A ready defender can destroy an incoming missile or
+reduce its payload when the round passes within range. Heat and charge
+limit repeated interceptions. Tracers and fragments are visual effects.
+A busy scene can show fewer shots than the simulation resolves.
+
+Sustained combat
+On Auto and Free Flight, leave combat style on Auto for independent pilots.
+Commanders reassess firepower, hull losses, damage exchanged, progress,
+distance and possible exits every 20 ticks. A favourable pursuit has a
+distance limit set by Pursuit in Flight.ini. Set it to 0 to disable extended
+pursuit. An ineffective chase prompts a change of firing position.
+A losing force can request a retreat to friendly space. With no safe route
+it screens damaged ships and shifts its firing line. A retreat order takes
+time to execute and an enemy may still intercept the departing ships.
+Explicit orders, your formations, cargo escorts, active named operations
+and a no-retreat policy take priority over autonomous withdrawal.
 
 System view
 Flight.ini controls the display scale. Restart after changing it. ShipScale
@@ -29,8 +142,11 @@ ship. Distant contacts use the existing icons. Range and travel are unchanged.
 
 Fleet combat panel
 Cycle Formation to choose Line, Wedge, Column, Spread, Screen, Escort,
-Wings, Reserve, Echelon, Ring or Free Flight. The ten ordered formations
-keep native group positions and use visual hull stations. Cycle back to
+Wings, Reserve, Echelon, Ring or Free Flight. Under Auto, the launcher
+sets a common cohesion rule for the ten ordered layouts. Strict holds
+group stations. Flexible allows short sorties and a return to station.
+Independent releases pilots in combat. All apply to AI and human fleets.
+Free Flight leaves the local approach to each captain. Cycle back to
 Free Flight to release the pilots. Clear any Hold, Protect, Flank or direct
 move order as well. Retreat, staging and direct orders take priority.
 Stand-off, screen and evasive styles restrict pursuit. An immobile or
@@ -72,5 +188,9 @@ Mounts.csv maps shipset number, hull type and slot 0 through 7 to offsets
 relative to mesh centre in fractions of local size. Local +Z points forward.
 An exact shipset takes priority over *. Unknown types use native sockets.
 The last two values are the half arc and tracking speed in degrees per second.
-The visual director can pick a better facing mount. Combat resolves on the
-simulation tick. Displayed projectiles never deal a second hit.
+These values control visual sockets. Combat sectors depend on gun class
+and slot. The first large kinetic mount in slot 0 is a spinal weapon with
+a 24 degree half angle. Non-light guns in capital slots 1 and 2 cover
+opposite sides. Missile racks and defensive mounts can fire off axis.
+Combat resolves on the simulation tick. Displayed effects never deal
+a second hit.

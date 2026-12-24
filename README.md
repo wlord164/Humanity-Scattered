@@ -1,28 +1,40 @@
-# Humanity Scattered · State and Fleet · 0.2.0-foundation.1
+# Humanity Scattered 0.3.0 — The Living Galaxy
 
-A single-player overhaul for **ORION** set in a scattered human diaspora. Choose from 50 human nations or reshape their governments, economies, beliefs and flags. The galaxy map displays translucent flags inside borders. Hover to read a nation's name.
+A single-player overhaul for **ORION** on Windows x64. Lead one of fifty human successor states or edit a nation in the workshop. The same war can unfold in a fleet action, on a colony's roads and in the assembly at home.
 
-## Foundation build
+**[Download the Windows release](https://github.com/wlord164/Humanity-Scattered/releases/tag/v0.3.0)** · [Player guide](Files/Play-Humanity-Scattered.md) · [Field manual](Files/Living-Galaxy.md) · [Changes](CHANGELOG.md) · [Known issues](KNOWN-ISSUES.md)
 
-Start a **new campaign** for this development version. To resume an older campaign, launch its original installation. Each installation has its own Profile directory. Do not copy saves between versions.
+## Install
 
-- The darker fleet and empire screens share the launcher and workshop design.
-- Leave battle orders on **Auto** and choose **Free Flight** for independent pursuit and evasion. Select a formation to bring ships back under group control. The AI can also order a formation.
-- Use **Fleet settings** for campaign pace. Moderate is the default. Adjust ship, star and planet display sizes in Flight.ini, then restart.
-- [Fleet orders](Files/Fleet-Orders.txt) covers all ten formations, staging, supply and the eight named operations. [Build instructions](BUILD.md) explain how to make the installer from source.
+You need Steam **ORION 0.3.2, build 27602014**, the [Windows x64 .NET 10 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10), [WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) for the workshop and at least 10 GB of free space. Setup checks the original asset pack and simulation core. Keep Steam and other HS installations separate.
 
-Combat still assigns damage to a target group. Slow turns, follow-camera lag, AI survival and fast-forward consistency remain under review. For tactical comparisons, use normal game speed.
+1. Download **Humanity-Scattered-0.3.0-win-x64.zip** and the matching **.zip.sha256** file. Choose the Windows ZIP under release assets. GitHub's source archives require a [local build](BUILD.md).
+2. In PowerShell in the download folder, run the check below. Stop if the digest differs.
+3. Close ORION. Extract the ZIP into a **new writable folder outside Steam**. Keep the extracted files together. Run **Install.cmd**. If prompted, paste the Steam ORION folder path from Browse local files. You can also run `./Install.cmd "D:\Steam Library\steamapps\common\ORION"` with your own path.
+4. Setup verifies the payload and base build, builds a separate local game copy, checks all 50 nations and reloads an in-memory campaign. On success, open **Humanity Scattered → Launcher → Humanity Scattered.exe**. Keep Steam running. Select **Play Humanity Scattered**, then **HS / New Campaign**. Always start through this launcher.
 
-## Install on Windows x64
+```powershell
+$zip = 'Humanity-Scattered-0.3.0-win-x64.zip'
+if ((Get-FileHash -Algorithm SHA256 $zip).Hash -ne ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]) {
+    throw 'Checksum mismatch'
+}
+```
 
-Requires Steam **ORION 0.3.2 (build 27602014)**, the [.NET 10 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10) for Windows x64, [WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) for the workshop and 10 GB free.
+## Start playing
 
-1. Extract **Humanity-Scattered-0.2.0-foundation.1-win-x64.zip** into a fresh folder outside Steam. Keep the 0.1.0 installation and profile in place.
-2. Close ORION and run **Install.cmd**. If prompted, paste the ORION folder path from Steam’s **Browse local files**. Setup checks the build and creates a separate game copy.
-3. With Steam open, start **Humanity Scattered → Launcher → Humanity Scattered.exe**. Choose **Play Humanity Scattered** and **HS / New Campaign**.
+* **Your first government.** Try the Union of Socialist Republics. Decide whether to divert steel or charter oxygen tankers. Check the delegates before calling a vote. [State and Fleet](Files/State-and-Fleet.md) covers the budget, emergency and service register.
+* **Planetary operations.** Select a surveyed colony in system view, open Ground Operations and choose Field Map. Inspect a site, protect the route from port to capital and compare control with title. Temperate, Ocean, Desert, Glacial, Toxic and Jungle worlds support surface campaigns. Barren, Molten and Gas Giant bodies support orbital work only.
+* **Empire management.** Open Cabinet beside Field Map for shipping, industry, political support, national priorities, the home front, negotiations, guarantees and intelligence.
+* **Fleet action.** Use Operations watch to choose doctrine, sensors and convoy policy. Use the service register for promotions, crew, boarding and recovery. Press **F8** for the battle camera, **F7** to change shot and **Escape** to return. [Fleet orders](Files/Fleet-Orders.txt) covers formations, operations and pace.
 
-Use the launcher for every session. Back up **Humanity Scattered → Profile** before changing versions. Install updates in a fresh folder. The launcher’s update buttons rebuild local files only.
+## Compatibility and rollback
 
-[Player guide](Files/Play-Humanity-Scattered.md) · [Artwork credits](Files/Icon-Credits.md)
+| Campaign | Launcher |
+| --- | --- |
+| HS 0.3.0, schema 14 and generator 2 | This installation, matching roster and settings |
+| Older HS, including 0.1.0 and Foundation | Its original installation |
+| Vanilla ORION | Steam |
 
-Unofficial mod. ORION is required and is not included. Keep your generated game copy private.
+Start a fresh campaign. No conversion is provided. Back up **Humanity Scattered/Profile**, **Flight.ini** and custom work before changing versions. Do not move saves between installations. To roll back, close HS and launch the previous copy. Setup leaves previous folders in place. If installation is interrupted, keep the original profiles, check free space and start again from a fresh extraction. Launcher updates rebuild local files. They do not download new releases.
+
+This is an unofficial mod. ORION is required and remains the property of its rights holders. Keep the generated Play directory and Profile private. See [dependencies and build instructions](BUILD.md) and [artwork credits](Files/Icon-Credits.md).
