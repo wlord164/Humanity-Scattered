@@ -149,7 +149,7 @@ internal static class Interface {
         switch(name){
         case "main_menu_overview":n["PadLeft"]=56;n["PadTop"]=102;break;
         case "main_menu_identity":n["HeightValue"]=432;n["WidthValue"]=916;n["ChildGap"]=12;break;
-        case "main_menu_tagline":n["Visible"]=true;n["Text"]="THE LIVING GALAXY    /    0.3.0";n["StyleEnabled"]=false;n["FontSize"]=2.5;n["FontPath"]="ui/fonts/IBMPlexMono-SemiBold.ttf";Paint(n,"",Gold);break;
+        case "main_menu_tagline":n["Visible"]=true;n["Text"]="THE LIVING GALAXY    /    0.3.1";n["StyleEnabled"]=false;n["FontSize"]=2.5;n["FontPath"]="ui/fonts/IBMPlexMono-SemiBold.ttf";Paint(n,"",Gold);break;
         case "main_menu_wordmark":n["Text"]="HUMANITY SCATTERED";break;
         case "main_menu_wordmark_rule":n["WidthValue"]=692;n["HeightValue"]=3;n["StyleEnabled"]=false;Paint(n,"Bg",Mint);break;
         case "main_menu_description":n["Visible"]=false;break;

@@ -1,6 +1,6 @@
 # Field manual • The Living Galaxy
 
-**Humanity Scattered 0.3.0** · Windows x64 · Single player · ORION 0.3.2, Steam build 27602014
+**Humanity Scattered 0.3.1** · Windows x64 · Single player · ORION 0.3.2, Steam build 27602014
 
 For installation and the nation workshop, see [Getting started](Play-Humanity-Scattered.md). Start a **new campaign**. Keep your roster, pace and founding rules consistent throughout the campaign.
 
@@ -47,6 +47,8 @@ The least supplied member can limit a fleet. Check fuel, shells, missiles, spare
 
 
 ## Win a ground campaign
+
+A hostile station alone cannot prevent a landing. Cover the approaches and intercept loaded troop carriers before they arrive. AI opponents can prepare an invasion during an orbital battle and land under fire. Each carrier can convert up to 60 spare parts into 12 units of landing stores. Capturing a colony can leave orbital control and legal title in other hands.
 
 ### Read the map
 

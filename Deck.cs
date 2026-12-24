@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.IO.MemoryMappedFiles;
 using System.Collections.Generic;
 using System.Globalization;
 using Core.Simulation;
@@ -9,10 +10,28 @@ using V=Crayon.Vector2;
 using P=Crayon.Vector3;
 using Shot=OrionPort.OrbitalView.CombatShot;
 public static partial class Deck{
+ // The loader has already checked the path, file handle and 64 MiB limit.
+ // Map that same open file read-only. The native decoder consumes the span
+ // synchronously. The pointer is valid only while the view handle is held.
+ internal static unsafe StaticMesh.RuntimeGlbData StreamHull(FileStream input,int size,OrbitalView.ModelKey model,ulong limit,System.Threading.CancellationToken stop){
+  if(size<=0||size>67108864||input.Length!=size)throw new IOException("Model length changed.");
+  if(stop.IsCancellationRequested)return null;
+  using var mapping=MemoryMappedFile.CreateFromFile(input,null,0,MemoryMappedFileAccess.Read,HandleInheritability.None,true);
+  using var view=mapping.CreateViewAccessor(0,size,MemoryMappedFileAccess.Read);
+  var handle=view.SafeMemoryMappedViewHandle;
+  byte* first=null;
+  handle.AcquirePointer(ref first);
+  try{
+   if(stop.IsCancellationRequested)return null;
+   var data=new ReadOnlySpan<byte>(first+view.PointerOffset,size);
+   return StaticMesh.DecodeRuntimeGlb(data,model.Lod,model.AuthoredUv?1:10,
+    model.TextureSize,model.OriginalTransforms,limit,model.SharedMaterial!=null,model.GenerateMissingLod);
+  }finally{handle.ReleasePointer();}
+ }
  static readonly Dictionary<int,float[]> helm=new();
  static readonly Dictionary<int,int> sets=new();
  static readonly Dictionary<int,V> impulse=new();
- static readonly Dictionary<string,float[]> mounts=new();
+ static readonly Dictionary<(int,int,int),float[]> mounts=new();
  static float turn=1,hullFactor=1,starFactor=2,planetFactor=1.45f;
  public static float Sun(float n)=>n*starFactor;
  public static float WorldSize(float n)=>n*planetFactor;
@@ -31,10 +50,10 @@ public static partial class Deck{
  static void PrepareCombat(object unused){
   const System.Reflection.BindingFlags all=System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Static;
   try{
-   foreach(var t in new[]{typeof(Deck),typeof(OrbitalView),typeof(GroundInvasionPanel)})
+   foreach(var t in new[]{typeof(Deck),typeof(OrbitalView),typeof(GroundInvasionPanel),typeof(GameState).Assembly.GetType("Navy",true)})
     foreach(var m in t.GetMethods(all|System.Reflection.BindingFlags.DeclaredOnly)){
      if(t==typeof(GroundInvasionPanel)||m.Name=="ReliefPanel"||
-        m.Name is "FieldControls" or "ShowDesk" or "RenderDesk" or "PaintField" or "GroundLabels" or "ReportedForces" or
+        m.Name is "SurveyWorld" or "FieldReport" or "Province" or "ChartNumber" or "GroundName" or "FieldControls" or "ShowDesk" or "RenderDesk" or "PaintField" or "GroundLabels" or "ReportedForces" or
         "Prime" or "Dispatch" or "Guide" or "Consequence" or "Mount" or "Arc" or "Surface" or
         "EmitBeams" or "ContinueBeam" or "SpawnCombatRound" or "DrawCombatShots" or "ReadCombatEvents" or "AddImpact" or "SpawnDestruction" or
         "TryWeaponPosition" or "TryCombatActor" or "AddMuzzle" or "DrawOrbitalCombat" or "Highlights" or "UpdateActorPresentation")
@@ -49,7 +68,9 @@ public static partial class Deck{
    var p=line.Split(',');if(p.Length!=8||p[0].StartsWith("#"))continue;
    var a=new float[5];bool ok=true;
    for(int i=0;i<5;i++)if(!float.TryParse(p[i+3],NumberStyles.Float,CultureInfo.InvariantCulture,out a[i])||!float.IsFinite(a[i]))ok=false;
-   if(ok)mounts[p[0]+"/"+p[1]+"/"+p[2]]=a;
+   int group=-1;
+   if(ok&&(p[0]=="*"||int.TryParse(p[0],out group))&&int.TryParse(p[1],out int hull)&&int.TryParse(p[2],out int point))
+    mounts[(group,hull,point)]=a;
   }
   if(File.Exists(Path.Combine(dir,"Flight.ini")))foreach(string line in File.ReadLines(Path.Combine(dir,"Flight.ini"))){
    var p=line.Split('=');if(p.Length!=2||!int.TryParse(p[1],out int n))continue;
@@ -369,7 +390,7 @@ public static partial class Deck{
   if(!view._shipMotion.TryGetValue((k.Id,k.Generation),out var m))return value;
   var f=m._flight;
   if(impulse.TryGetValue(k.Id,out var a)&&a.Length()>.6f&&view._renderedHulls.TryGetValue(k,out var hull)){
-   P push=new P(a.X,a.Y,0).Normalized(),forward=hull.Rotation*new P(0,0,1);
+   P push=new P(a.X,a.Y,0)/a.Length(),forward=hull.Rotation*new P(0,0,1);
    if(P.Dot(push,forward)<.67f){
     float size=hull.Bounds.Size.Z*hull.Scale.Z;
     P head=hull.Position+hull.Rotation*(hull.Bounds.Center*hull.Scale)-push*(size*(P.Dot(push,forward)<-.7f?.46f:.19f));
@@ -379,9 +400,8 @@ public static partial class Deck{
   return value*f.Thrust;
  }
  static float[] Table(OrbitalView.ActorKey key,int slot){
-  string tail="/"+key.Type+"/"+(slot%8);
-  if(sets.TryGetValue(key.Id,out int set)&&mounts.TryGetValue(set+tail,out var row))return row;
-  mounts.TryGetValue("*"+tail,out var fallback);return fallback;
+  if(sets.TryGetValue(key.Id,out int set)&&mounts.TryGetValue((set,key.Type,slot%8),out var row))return row;
+  mounts.TryGetValue((-1,key.Type,slot%8),out var fallback);return fallback;
  }
  public static void Models(OrbitalView v){
   for(int i=0;i<v._visibleActors.Count;i++){var a=v._visibleActors[i];if(!a.Station)sets[a.Id]=a.Shipset;}

@@ -10,8 +10,8 @@ using System.IO;
 using System.Diagnostics;
 using System.Reflection;
 using System.Collections.Generic;
-[assembly: AssemblyVersion("0.3.0.0")]
-[assembly: AssemblyFileVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
+[assembly: AssemblyFileVersion("0.3.1.0")]
 [assembly: AssemblyTitle("Humanity Scattered")]
 [assembly: AssemblyProduct("Humanity Scattered")]
 [assembly: AssemblyDescription("Humanity Scattered • ORION launcher")]
@@ -143,7 +143,7 @@ class Home:Form {
  Home(){
   string plate=Root+@"\Integration\Interface\UIAssets\UI\Art\HS\hull.png";
   if(File.Exists(plate))using(var art=Image.FromFile(plate))schematic=new Bitmap(art);
-  Text="Humanity Scattered  /  0.3.0";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);BackColor=Color.Black;ClientSize=new Size(780,530);DoubleBuffered=true;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+  Text="Humanity Scattered  /  0.3.1";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);BackColor=Color.Black;ClientSize=new Size(780,530);DoubleBuffered=true;FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   status=new Label{Left=28,Top=463,Width=725,Height=48,Text="Separate HS profile   /   Single player   /   Steam required",Font=new Font("Consolas",10f),ForeColor=Color.FromArgb(173,204,187)};Controls.Add(status);
   ButtonAt("PLAY HUMANITY SCATTERED",28,145,724,delegate{Idle();TaskRun(()=>{Run("Forge","");StartGame();},"Validating nations and laws…","ORION started. Choose HS / New Campaign.");},true);
   ButtonAt("Empire and flag workshop",28,260,351,delegate{Idle();new Studio(0,false).ShowDialog(this);});
@@ -161,7 +161,7 @@ class Home:Form {
   Pixel(g,"HS",28,37,9);Pixel(g,"HUMANITY SCATTERED",157,45,3);
   if(schematic!=null)g.DrawImage(schematic,501,24,251,88);
   using(var f=new Font("Consolas",10.5f))using(var br=new SolidBrush(Color.FromArgb(255,191,104))){
-    g.DrawString("THE LIVING GALAXY / 0.3.0",f,br,155,80);
+    g.DrawString("THE LIVING GALAXY / 0.3.1",f,br,155,80);
     g.DrawString("NATIONS AND FLAGS",f,br,26,229);
     g.DrawString("INSTALLATION    /    ORION 0.3.2",f,br,397,229);
   }

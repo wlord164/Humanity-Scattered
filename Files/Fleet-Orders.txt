@@ -1,7 +1,7 @@
-HUMANITY SCATTERED     /     THE LIVING GALAXY     /     0.3.0
+HUMANITY SCATTERED     /     THE LIVING GALAXY     /     0.3.1
 
-Use a new campaign for this release. The new save records require this
-build. Keep earlier profiles separate. Use the same Flight.ini on reload.
+Start a fresh campaign in the separate installation. Keep earlier profiles
+with their original launcher. Use the same Flight.ini on reload.
 The launcher offers three rates under Fleet settings. Moderate is the default.
 Original restores the old clock rates while retaining new combat behaviour.
 

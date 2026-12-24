@@ -92,6 +92,14 @@ static class Integrate{
     }
    }
   }
+  foreach(string phase in new[]{"Prepare","Land","RouteFleet"}){
+   var plan=l.Find("GroundModule",phase);Wide(plan);
+   foreach(var orbitCheck in Calls(plan,"ClearForLanding").ToArray()){
+    var hex=Var(plan,orbitCheck.Previous);
+    if(phase=="RouteFleet")After(plan,orbitCheck,Arg(1),Load(hex),Arg(2),Arg(3),l.Call("CoverApproach"));
+    else After(plan,orbitCheck,Arg(1),Load(hex),l.Call("AssaultOrbit"));
+   }
+  }
   var flank=l.Find("FleetBattleOrders","Set");Wide(flank);
   var rangeCall=Calls(flank,"Between").Single();
   var targetId=Var(flank,rangeCall.Previous.Previous);
@@ -103,6 +111,11 @@ static class Integrate{
   var unit=motion.Body.Instructions.Single(i=>i.OpCode==OpCodes.Newobj&&i.Operand is MethodReference c&&c.DeclaringType.Name=="ChronosUnitPose");
   var stateLocal=motion.Body.Variables.Single(i=>i.VariableType.FullName=="Core.Simulation.GameState");
   After(motion,unit,Load(stateLocal),l.Call("Orient"));
+  var table=motion.Body.Instructions.Single(i=>i.OpCode==OpCodes.Newobj&&i.Operand is MethodReference c&&
+   c.DeclaringType is GenericInstanceType g&&g.GenericArguments.Last().Name=="ChronosUnitPose");
+  After(motion,table,Instruction.Create(OpCodes.Dup),Arg(0),Arg(1),Arg(2),l.Call("ReservePoses"));
+  var snapshot=motion.Body.Instructions.Single(i=>i.OpCode==OpCodes.Newobj&&i.Operand is MethodReference c&&c.DeclaringType==motion.DeclaringType);
+  After(motion,snapshot,Instruction.Create(OpCodes.Dup),Arg(0),l.Call("RecordPoses"));
   Connect(l,m);
   const string ns="Chronos.Simulation.Narrative.NarrativeSystem";
   var trigger=l.Find(ns,"Eligible",3);Wide(trigger);
@@ -302,6 +315,19 @@ static class Integrate{
  public static void Client(Mono.Cecil.ModuleDefinition m){
   var l=new Link(m,"Deck","Deck");
   const string v="OrionPort.OrbitalView";
+  // Change only the validated data read. Keep the engine's path checks,
+  // exception handling, cancellation cleanup and native publication.
+  var decode=l.Find(v,"DecodeModel");Wide(decode);
+  var allocate=Calls(decode,"AllocateUninitializedArray").Single();
+  var raw=allocate.Previous.Previous.Previous;
+  var length=Var(decode,raw);
+  var input=decode.Body.Variables.Single(x=>x.VariableType.FullName=="System.IO.FileStream");
+  var decoded=Calls(decode,"DecodeRuntimeGlb").Single();
+  if(length.VariableType.FullName!="System.Int64"||allocate.Previous.Previous.OpCode!=OpCodes.Conv_I4)
+   throw new InvalidDataException("Unexpected model read");
+  var read=decode.Body.Instructions.SkipWhile(i=>i!=raw).TakeWhile(i=>i!=decoded.Next).ToArray();
+  Before(decode,raw,Load(input),Load(length),Instruction.Create(OpCodes.Conv_I4),Arg(0),Arg(1),Arg(2),l.Call("StreamHull"));
+  foreach(var removed in read)decode.Body.Instructions.Remove(removed);
   const string designer="OrionPort.ShipDesignerPanel";
   var quote=l.Find("OrionPort.FleetRefitPanel","UpdateRows");Wide(quote);
   var groupRow=quote.Body.Variables.Single(local=>local.VariableType.FullName=="Core.Simulation.FleetRefitPlan/Group");

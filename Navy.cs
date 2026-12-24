@@ -202,11 +202,16 @@ public static partial class Navy {
 
   return new LocalPoint(p[AimX],p[AimY]);
  }
+ // Simulation-only scratch. Nothing from the previous step enters steering.
+ static readonly ConditionalWeakTable<CombatControlState,Dictionary<int,LocalPoint>> velocities=new();
+ static readonly ConditionalWeakTable<CombatControlState,Dictionary<int,int>> flightRanks=new();
+ static readonly ConditionalWeakTable<CombatControlState,List<int>> flying=new();
  public static void Pilots(GameState s,List<int> fleets){
   if(fleets.Count==0)return;
   var d=World(s.CombatControl);var u=s.unitStore;
-  var velocity=new Dictionary<int,LocalPoint>();
-  var active=new List<int>();var grid=new Dictionary<long,List<int>>();
+  var velocity=velocities.GetOrCreateValue(s.CombatControl);velocity.Clear();
+  var active=flying.GetOrCreateValue(s.CombatControl);active.Clear();
+  var grid=new Dictionary<long,List<int>>();
   int previous=-1;
   foreach(int f in fleets){
    if(f==previous||!Free(s,f)||!s.FleetMembers.TryGetValue(f,out var members))continue;
@@ -252,7 +257,7 @@ public static partial class Navy {
   }
   // Count pending rounds once across all fleets, before any steering.
   var hazards=SalvoThreats(s);
-  var ranks=new Dictionary<int,int>();int rankInFleet=0;previous=-1;
+  var ranks=flightRanks.GetOrCreateValue(s.CombatControl);ranks.Clear();int rankInFleet=0;previous=-1;
   foreach(int id in active){
    var pilot=d[id];int fleet=(int)pilot[OwnerFleet];
    if(previous!=fleet){previous=fleet;rankInFleet=0;}

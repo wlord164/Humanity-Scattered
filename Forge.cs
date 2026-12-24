@@ -17,7 +17,7 @@ partial class Forge {
  static void Generate(){
  var index=Read(Data+"/Nations.json");var options=index["opts"];var people=index["people"];
  var customs=File.Exists(Profile+"/Designs.json")?Read(Profile+"/Designs.json"):null;
- Write(Mod+"/orion.mod.json",new {id=Id,name="Humanity Scattered",author="Humanity Scattered",description="The Living Galaxy. Fifty human successor states, fleet command, politics and procedural planetary warfare.",version="0.3.0",gameVersion="0.3.2",modApiVersion="1.0.0",contentPath="content"});
+ Write(Mod+"/orion.mod.json",new {id=Id,name="Humanity Scattered",author="Humanity Scattered",description="The Living Galaxy. Fifty human successor states, fleet command, politics and procedural planetary warfare.",version="0.3.1",gameVersion="0.3.2",modApiVersion="1.0.0",contentPath="content"});
  var order=new[]{Id};Write(Profile+"/orion_mods.json",new{EnabledModIds=order,LoadOrder=order,KnownModIds=order});
  foreach(string dir in new[]{"Politics/Governments","Politics/Policies","Politics/Doctrines","Ethics","Politics/Faiths"}){
  foreach(var p in Directory.GetFiles(Def+dir,"*.json")){

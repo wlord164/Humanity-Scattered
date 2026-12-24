@@ -81,6 +81,7 @@ public static partial class Navy {
   return null;
  }
  internal static short UnmanagedBattle(short owner,GameState s,int p)=>owner>=0&&ArmyAt(s,p)?[Invader]==owner?(short)-1:owner;
+ static int LandingStores(int[] stores)=>Math.Min(stores[Spare],60)/5;
  internal static void TouchDown(GameState s,Command cmd){
   int p=cmd.PlanetId;short o=cmd.Owner,d=OccupationRules.PlanetController(s,p);
   if(!Eligible(s,o)||!Eligible(s,d))return;
@@ -99,7 +100,7 @@ public static partial class Navy {
   }
   int wave=count-Headcount(b,0);if(wave<=0)return;
   var r=ShipStores(s,cmd.EntityId);if(r!=null){
-   int parts=Math.Min(r[Spare],60)/5;r[Spare]-=parts*5;r[RepairUse]+=parts*5;b[InStores]+=parts;
+   int parts=LandingStores(r);r[Spare]-=parts*5;r[RepairUse]+=parts*5;b[InStores]+=parts;
   }
   b[Landed]+=wave;
   int fire=InvasionSystem.DefenseBonusPermille(ps,p)+a[Trenches+node]*3;

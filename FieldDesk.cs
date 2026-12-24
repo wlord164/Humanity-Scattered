@@ -8,7 +8,10 @@ public static partial class Deck {
  static bool deskOpen;
  static int focusSite=2,focusGroup,lastField=-1,lastFieldTick=-1,fieldStamp,fieldSlot,fieldPin;
  static ulong lastImage,chartEpoch;
- static byte[] chartPixels;
+ // Owned by the client UI thread. Both rasters are completely repainted
+ // before upload, and only the handles live for the current image epoch.
+ static readonly byte[] chartPixels=new byte[ChartWidth*ChartHeight*4];
+ static readonly byte[] reliefPixels=new byte[384*192*4];
  static float deskDelay;
  static MethodInfo boardRead,nameRead;
  static string deskNote="";
@@ -53,7 +56,7 @@ public static partial class Deck {
    var m=(int[])reliefRead.Invoke(null,new object[]{s,p});
    if(reliefImage==0||reliefKey!=m[1]||reliefEpoch!=GameUI.ImageEpoch){
     ClearRelief();
-    var rgba=new byte[384*192*4];
+    var rgba=reliefPixels;
     for(int n=0;n<4608;n++){
      int c=Province(m,n);
      for(int j=0;j<16;j++){
@@ -105,7 +108,6 @@ public static partial class Deck {
   bool moving=false;
   for(int i=0;i<8;i++)if(board[3][16*i]!=0)moving=true;
   if(!changed&&!moving&&tick/6==lastFieldTick/6)return;
-  chartPixels??=new byte[ChartWidth*ChartHeight*4];
   PaintField(board,site,group,chartPixels);
   ulong next=GameUI.LoadRgba(chartPixels,ChartWidth,ChartHeight,false);
   if(next==0){deskNote="Map texture unavailable.";return;}
